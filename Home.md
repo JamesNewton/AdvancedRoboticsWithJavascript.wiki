@@ -24,3 +24,8 @@ Day 1: Introductions:
 - [Making a Job for a Robot](https://drive.google.com/open?id=0B6PCkmO9RJLJUzZJbGJZVGtHb3c) (video 35 min)
 
 - Your first DDE program (self-paced study 30 min)
+
+## Day 2: Javascript:
+The nice thing about Udacity is that it's setup just like a college course and you can actually get a "nanoDegree" for a LOT less than a full college costs. And a lot faster. Sign up for an account using your gmail / google account, then start the Intro to Javascript course before. If you get done with it, go on to the object oriented course. 
+- https://www.udacity.com/course/intro-to-javascript--ud803
+- https://www.udacity.com/course/object-oriented-javascript--ud711
