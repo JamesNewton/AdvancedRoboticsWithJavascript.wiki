@@ -1,0 +1,20 @@
+Welcome to the Advanced Robotics With Javascript wiki!
+
+## Schedule
+Day 1: Introductions:
+- Robots, Automation, and Jobs. 
+> - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. 
+
+- Impact on Economy ["Humans Need Not Apply"](https://www.youtube.com/watch?v=7Pq-S557XQU) (video 15 min) (discuss 15 min)
+> - Automation will replace human jobs at an increasing rate. At a low rate, humans compensate, moving into jobs that require more smarts than the machines can provide. At a faster rate, moving humans into higher IQ jobs becomes harder; education takes time and costs money. At some point, humans won't be smarter.
+> - But thinking that robots are taking our jobs is wrong. It's not robots; it's robot owners. The robots don't care; they aren't human and don't suffer human motivations. They don't want to live, or have money, or do work unless they are programmed to want those things. 
+
+- Impact on Government ["Rules for Rulers"](https://www.youtube.com/watch?v=rStL7niR7gs) (video 20 min) (discuss 15 min)
+> - When the "means of production" (the robots) are held in the hands of a few, democracy is impossible. If everyone owns a robot, democracy is assured.
+
+- Dexter and [Ending Scarcity](https://youtu.be/JAiHGA_I-P4) (video 3 min) (discussion 15 min)
+> - Putting a robot in the hands of every person could resolve this mechanized malediction. 
+
+- [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video 35 min)
+
+- Your first DDE program (self-paced study 30 min)
