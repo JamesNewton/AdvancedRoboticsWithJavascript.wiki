@@ -15,7 +15,10 @@ Day 1: Introductions:
 
 - Dexter and [Ending Scarcity](https://youtu.be/JAiHGA_I-P4) (video 3 min) (discussion 15 min)
 > - Putting a robot in the hands of every person could resolve this mechanized malediction. 
+> - Do you want to be a person with a robot making things to sell or trade, or [John Henry](https://www.youtube.com/watch?v=VoRnce4nUAo)?
 
-- [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video 35 min)
+- The Dexter Robot Arm. [Demos](https://youtu.be/t5glGbEb8d4) [Painting](https://www.facebook.com/ZSparkyThoughts/videos/214948589158880/) (video 8 min) (Live demo 10 min)
+
+- Let's start learning to program a robot using [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video 35 min)
 
 - Your first DDE program (self-paced study 30 min)
