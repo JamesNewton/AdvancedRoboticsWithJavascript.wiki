@@ -1,19 +1,22 @@
 Welcome to the Advanced Robotics With Javascript wiki!
 
-Conditions for the course:
+# Conditions for the course:
+
+## Schedule
 This course will be 4 weeks long, and later classes will build very quickly on classes early in the course. Missing even one day will be devastating, but you can always make up the material by following the directions here. 
 
-Students should be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
+We will work 3 hours each day, from 12:30 to 3:30 pm with a short break after 1.5 hours.
 
-If you have questions or problems, raise an issue: Click on "Issues" above, then click the green "New Issue" button, and type the question under "Write" where it says "Leave a comment", then provide the shortest possible summary of the question in "Title". Check "Preview" to review what you wrote and then click the big friendly green "Submit new issue" button.
-
-#Schedule
 Session I: 6/24/19 to 6/28/19 1 week<BR>
 Session II: 7/1/19 to 7/3/19 (*3 days)<BR>
 Session III: 7/8/19 to 7/12/19 1 week<BR>
 Session IV: 7/15/19 to 7/19/19 1 week<BR>
 
-We will work 3 hours each day, from 12:30 to 3:30 pm with a short break after 1.5 hours.
+## Eligibility
+Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
+
+If you have questions or problems, raise an issue: Click on "Issues" above, then click the green "New Issue" button, and type the question under "Write" where it says "Leave a comment", then provide the shortest possible summary of the question in "Title". Check "Preview" to review what you wrote and then click the big friendly green "Submit new issue" button.
+
 
 Most of the class content will be available online, here. However, in class your instructor will add notes, answer questions, and guide your work. 
 
