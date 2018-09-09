@@ -45,9 +45,9 @@ Because the class will have up to 15 or even 20 students, it will be very import
 
 - The Dexter Robot Arm. [Demos](https://youtu.be/t5glGbEb8d4) [Painting](https://www.facebook.com/ZSparkyThoughts/videos/214948589158880/) (video 8 min) (Live demo 10 min)
 
-_Add wny do we need to program a robot? I literally had some serious well-meaning adult
+_Fry: "Add wny do we need to program a robot? I literally had some serious well-meaning adult
 ask me this question. Answering it will give good motivation for learning
-how to program. (I have an answer)_
+how to program. (I have an answer)"_ _Newton: "Please add"_
 
 - Let's start learning to program a robot using [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video 35 min)
 
