@@ -15,8 +15,7 @@ Session IV: 7/15/19 to 7/19/19 1 week<BR>
 ## Eligibility
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
 
-If you have questions or problems, raise an issue: Click on "Issues" above, then click the green "New Issue" button, and type the question under "Write" where it says "Leave a comment", then provide the shortest possible summary of the question in "Title". Check "Preview" to review what you wrote and then click the big friendly green "Submit new issue" button.
-
+If you have questions or problems, please do not hesitate to [raise an issue](Questions-Help)
 
 Most of the class content will be available online, here. However, in class your instructor will add notes, answer questions, and guide your work. 
 
