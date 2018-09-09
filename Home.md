@@ -21,7 +21,7 @@ Most of the class content will be available online, here. However, in class your
 
 Because the class will have up to 15 or even 20 students, it will be very important that you raise your hand if you have questions, and wait for the instructor or an assistant. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO help them!
 
-#TODO:
+# TODO / Questions we need to resolve:
 - Is there some "certificate" at the end?
 - Is there some validation of a student as to how they get the certificate?
 
@@ -81,14 +81,14 @@ _Fry: "Show window is more fundamental but nothing really to do with Jobs. Teach
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
 ## Day 2: Writing a Job and Running it on Dexter
-_TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from stratch_
+_TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch._
 
 ## Day 3: Finding a Problem Dexter can Solve
 _TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._
 
 # Week 3
 ## End Effectors
-_TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates. 
+_TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
 
 ## CAD
 - http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
