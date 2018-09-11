@@ -86,6 +86,8 @@ That's what a Job is in DDE. The instructions are collected in a "do list" in th
 - [Show window, Human Interaction](https://drive.google.com/open?id=0B6PCkmO9RJLJdnRQM2Q2b1F6Wm8) (video instruction, 40 min)
 _Fry: "Show window is more fundamental but nothing really to do with Jobs. Teach it first?" Newton: "Good question. Maybe skip it to use available time on more important ideas?"_
 
+**Units:** Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet. A tenth of a meter (e.g. 0.1) is about 4 inches. A hundredth of a meter (e.g. 0.01) is about a half inch (actually closer to 0.4 inches). And a thousandth of a meter (e.g. 0.001) is tiny, about a half of a tenth of an inch.
+
 # Week 2 _Note: This is a 3 day week._
 ## Day 1: Debugging
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
