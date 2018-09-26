@@ -109,5 +109,6 @@ _TODO: How end effectors help a robot get work done. How Dexter accepts end effe
 - http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
 
 ## See also:
+- https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
 - https://www.udacity.com/course/object-oriented-javascript--ud711
 - https://www.pluralsight.com/guides/introduction-to-asynchronous-javascript More about Javascript being non-blocking or asynchronous.
