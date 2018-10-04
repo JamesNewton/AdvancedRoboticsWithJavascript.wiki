@@ -35,18 +35,19 @@ Because the class will have up to 15 or even 20 students, it will be very import
 > - But thinking that robots are taking our jobs is wrong. It's not robots; it's robot owners. The robots don't care; they aren't human and don't suffer human motivations. They don't want to live, or have money, or do work unless they are programmed to want those things. 
 
 - Impact on Government ["Rules for Rulers"](https://www.youtube.com/watch?v=rStL7niR7gs) (video 20 min) (discuss 15 min)
-> - "Basic Income" ain't hapn'n. 
-> - When the "means of production" (the robots) are held in the hands of a few, ["democracy"](Defining-Democracy) or any form of government that is good for the governed, is impossible. If everyone owns a robot, ["democracy"](Defining-Democracy) is assured, or at least the governed have more power.
+> - "Basic Income" could theoretically redistribute wealth, but is politically (and even morally for some) unpopular. 
+> - When the "means of production" (the robots) are held in the hands of a few, ["democracy"](Defining-Democracy) or any form of government that is good for the governed, is improbable. If everyone owns a robot, people are freer to pursue their dreams and the pressure is off of government to redistribute wealth.
 
 - Dexter and [Ending Scarcity](https://youtu.be/JAiHGA_I-P4) (video 3 min) (discussion 15 min)
 > - Putting a robot in the hands of every person could resolve this mechanized malediction. 
-> - Do you want to be a person with a robot making things to sell or trade, or [John Henry](https://www.youtube.com/watch?v=VoRnce4nUAo)?
+> - Do you want to be a person with a robot making things for yourself, to sell or trade, or [John Henry](https://www.youtube.com/watch?v=VoRnce4nUAo)?
 
 - The Dexter Robot Arm. [Demos](https://youtu.be/t5glGbEb8d4) [Painting](https://www.facebook.com/ZSparkyThoughts/videos/214948589158880/) (video 8 min) (Live demo 10 min)
 
-_Fry: "Add wny do we need to program a robot? I literally had some serious well-meaning adult
-ask me this question. Answering it will give good motivation for learning
-how to program. (I have an answer)"_ _Newton: "Please add"_
+Making the things needed for a comfortable lifestyle is complex. To manage that
+complexity and the uncertainties of diverse manufacturing environments, we need
+to give our personal manufacturing robots the smarts to make small decisions.
+This is best done by writing programs to control the robots.
 
 - Let's start learning to program a robot using [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video 35 min)
 - [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour)
@@ -107,6 +108,20 @@ _TODO: How end effectors help a robot get work done. How Dexter accepts end effe
 
 ## CAD
 - http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
+
+## Machine Vision
+
+# Week 4
+Student Projects 
+  Leveraging what students learned about 
+   - moving the robot
+   - manipulating end effectors
+   - machine vision (and perhaps other sensing techniques)
+   - conditional "decision making" by the robot
+   - User Interface/Human Instructions
+to make a Job that accomplishes an automation goal.
+End up with a "demo" that they can show family and friends.
+   
 
 ## See also:
 - https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
