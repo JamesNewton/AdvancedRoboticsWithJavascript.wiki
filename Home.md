@@ -119,6 +119,7 @@ Student Projects
    - machine vision (and perhaps other sensing techniques)
    - conditional "decision making" by the robot
    - User Interface/Human Instructions
+
 to make a Job that accomplishes an automation goal.
 End up with a "demo" that they can show family and friends.
    
