@@ -53,7 +53,7 @@ This is best done by writing programs to control the robots.
 - [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour)
 
 ## Day 2: Javascript crash course, types / variables, and conditionals:
-The nice thing about Udacity is that it's setup just like a real college course and you can actually get a "nanoDegree" for a LOT less than a full college costs. And a lot faster. We will just do one class but if you like it, you can go one. Sign up for an account using your gmail / google account, then start the Intro to Javascript course before. If you get done with it, go on to the object oriented course listed under "See also". 
+The nice thing about Udacity is that it's setup just like a real college course and you can actually get a "nanoDegree" for a LOT less than a full college costs. And a lot faster. We will just do one class but if you like it, you can go on. Sign up for an account using your gmail / google account, then start the Intro to Javascript course before. If you get done with it, go on to the object oriented course listed under "See also". 
 - https://www.udacity.com/course/intro-to-javascript--ud803
 This course is supposed to take 2 weeks, but I know from experience that you can complete it in a couple of days in a classroom environment. 
 
@@ -82,6 +82,9 @@ That's what a Job is in DDE. The DoList is a language in DDE for controlling rob
 
 - Your first DDE program (self-paced study 30 min) At this point, you should have all the tools we need to write jobs, but this is a chance for you to see that you can write a job, and run it on the simulator, and even on the real robot. Tomorrow we will start learning Javascript, as it relates to general programming (vs it's more common use in web pages) and that will give you the tools to really develop your own useful jobs. _TODO: Write a simple starting job that can be easily entered by students and run, then modified and used. Note: This is coming at the end of the day, and if we don't get to it, it's not a great loss._
 
+Let's define "Robot": A machine that can perform the instructions in its instruction set. Different robots have different instruction sets. E.g. a light switch has two instructions. A sewing machine has many complex instructions.
+
+We can think of people as "robots" under this definition as people too have "instruction sets" that they are capable of. BUT people have very large instruction sets, with quite complex instructions AND each person has at least slightly different things that they can and can't do. And human instruction sets are very fuzzy and hard to follow.
 
 - [Human Instructions](https://drive.google.com/open?id=0B6PCkmO9RJLJdjBIQWUzRWVXbk0) (video instruction, 1 hour)
 - [Show window, Human Interaction](https://drive.google.com/open?id=0B6PCkmO9RJLJdnRQM2Q2b1F6Wm8) (video instruction, 40 min)
