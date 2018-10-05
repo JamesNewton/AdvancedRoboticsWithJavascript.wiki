@@ -96,11 +96,12 @@ So if you change the first digit to the right of the decimal point, you are movi
 
 # Week 2 _Note: This is a 3 day week._
 ## Day 1: Debugging
+- Debugging Javascript _TODO: Short tutorial, (45 min)_
+- Writing Jobs _TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch. (45 min)_
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
-- [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
 ## Day 2: Writing a Job and Running it on Dexter
-_TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch._
+- [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
 ## Day 3: Finding a Problem Dexter can Solve
 _TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._
