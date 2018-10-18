@@ -171,10 +171,10 @@ Can Dexter (for each discuss why and why not):
 
 # Week 3 / Second half
 
-Student Projects 
-  Leveraging what students learned about 
+**Second Half: Student Projects**
+  Leveraging what students learn about 
    - moving the robot
-   - manipulating end effectors
+   - manipulating / end effectors
    - machine vision (and perhaps other sensing techniques)
    - conditional "decision making" by the robot
    - User Interface/Human Instructions
@@ -183,12 +183,12 @@ Goals:
 - To make a Job that accomplishes an automation goal.
 - End up with a "demo" that they can show family and friends.
 
-**End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
 
 ## Day 1: Javascript to make physical objects: OpenJSCAD.org
 - http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
 
 ## Day 2: Designing your end effector / starting to print
+**End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
 
 ## Day 3: Printing  / debugging your end effector
 
