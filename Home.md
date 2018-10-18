@@ -98,14 +98,15 @@ So if you change the first digit to the right of the decimal point, you are movi
 Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
 1. Understand the code
 2. Common bugs:
-- "==" is not "=". Put constant first. 
-- Mismatched parentheses. 
-- 0 index vs 1 index
-- things that look like each other. . vs , and : vs ;. rn vs m. 
+- "==" is not "=". `if (a = 'one')` _assigns_ 'one' to a and is True. `if (a == 'one')` _compaires_ a to 'one' returning true or false. To avoid this mistake, always put the constant first in a comparison. e.g. `if ('one' = a)` will throw a compile error, catching your mistake. 
+- Mismatched parentheses. It's easy to forget a closing `)` or `}` or to get them in the wrong order. And it can be VERY difficult to find once you have messed it up. Use the highlighting feature: Click on the opening or closing character, and look for the highlight of the matching one. If it isn't where you expect, check inside that block.
+- 0 index vs 1 index. Arrays in Javascript are indexed from ZERO not ONE. The "first" item in an array is at array[0]
+- Things that look like each other. . vs , and : vs ;. rn vs m. Lint helps. Careful slow reading is also good.
+
 3. Sources of bugs
-- bad documentation. It's a bug!
-- wrong algorithm.
-- sloppy additions
+- bad documentation. It's a bug and it causes bugs! Report / fix bad documentation. Including your own comments in your code.
+- wrong algorithm. 
+- sloppy additions.
 
 Tools in DDE to help debug
 - Lint: Little red marks and underlines in the editor window. A little over active. But can help when you can't see the error yourself
@@ -115,13 +116,33 @@ Tools in DDE to help debug
 <BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + ( i + 1 ) + "_A2D_SIN") }` just change it to 
 <BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + out( i + 1 ) + "_A2D_SIN") }` and eval the line. 
 
-- Comment out sections. Never use /* */ in code so the \*/ doesn't stop your commenting out parts. Use // in code and /* */ to debug by removing parts to focus on problem areas.
+- Comment out sections. Never use /* \*/ in code so the \*/ doesn't stop your commenting out parts. Use // in code and /* \*/ to debug by removing parts to focus on problem areas.
 - 
 
 Writing Jobs _TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch. (45 min)_
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
 
-## Day 2: Writing a Job and Running it on Dexter
+## Day 2: Writing an Advanced Job and Running it on Dexter
+
+*Kinematics* We tend to think of our world in 3 dimensions. X, Y, and Z called cartesian coordinates. Which way is Z? Which way is X? or Y? Any way you want them to be. But a common convention is that Z is up / down, X is right / left, and Y is out / back. But Dexter, and other robotic arms of the anthropomorphic type, have joints that can only move through angles. So we have to convert XYZ to Joint Angles, J1, J2, J3, J4, and J5. 
+
+For only one joint, in only 2 dimensions, it's not too hard; it's called [Rectangular to Polar conversion](https://www.youtube.com/watch?v=u_BOn-q7KGs) and you can try this function in DDE: `function r2p(x, y) { return [Math.hypot(x, y), Math.atan(x / y) * (180 / Math.PI)] }`. E.g. `out(r2p(4,5))` Results in a desired length of 5 and an angle of 36.87 degrees. So if we could expand or contract the length of an arm segment, we could figure out how to get to any 2d point with one joint.
+
+When you add more joints (instead of sliding segments) and work in 3D it gets a LOT more complex. If you have time you can watch this video about [a 2 joint arm's kinematics](https://robotacademy.net.au/lesson/inverse-kinematics-for-a-2-joint-robot-arm-using-algebra/). A 5 joint arm like Dexter uses [rather complex code](https://github.com/cfry/dde/blob/0b19a506c68e1de111676db1867b1b0ffd20e631/math/Kin.js#L1201). If you want to write Kinematics, don't drop math classes!
+
+Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, direction, config)` wait a minute... what is "direction" and "config"? 
+
+**config** For most points within the reachability of Dexter, there are multiple ways in which Dexter can get there. For example, This picture shows all the ways Dexter might get to the same point (on the sloped face of the grey cube).
+<BR><img src="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/docs/Configurations.png?raw=true">
+<BR>There is also a [(really big) version that shows them all seperated](https://raw.githubusercontent.com/cfry/dde/master/doc/coor_images/Configurations.png). `config` helps you specify your preference as to how Dexter configures its joints to get to the indicated x, y, z. There are 3 independent boolean values to determining this configuration. They are:
+- **base-rotation** LEFT means J1, the base joint has a negative value, ie it is to the right if you are facing Dexters front. Looking down from the top at Dexter this would mean its rotated counter clockwise. The opposite direction is RIGHT or clockwise.
+- **J3-position** Joint 3 can be thought of as Dexter's elbow. The elbow can be either UP i.e. away from the table or DOWN, closer to the table.
+- **J4 Position** Joint 4 can be thought of as Dexter's wrist. It can be pointing either IN, towards the base, or OUT, away from the base.
+
+**Direction** controls what direction the last part of the arm is pointing. It will be at X, Y, Z, but should it be pointing straight down? [0, 0, -1] does that. Or should it be pointed out? [0, 1, 0] does that. Or maybe you want it pointed in? [0, -1, 0]. See how it works? It's an _extra_ XYZ on top of the main one, but limited to just 0, 1, or -1 to indicate direction, but not position. You can also use an array of 2 values, which will be used as pitch and roll angles, but be careful not to use 90 as one of the angles because it will cause a "singularity"
+
+**Singularity** This word is used to mean exactly the opposite of what you would think. "Singular" means there is only one, that it is unique, and special. Just like each of you. "Always remember, you are unique... just like everyone else." but "Singularity" is defined as "a point at which a function takes an infinite value" and it means that there is more than one way to get to the point. If you specify [90,90] there are an infinite number of ways to get to that orientation.
+
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
 ## Day 3: Finding a Problem Dexter can Solve
