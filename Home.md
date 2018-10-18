@@ -158,25 +158,19 @@ Dexter has fantastic precision. Which is even ["load adaptive"](https://www.yout
 Dexter has very little "stiffness". It's isn't terribly strong (it's "light industrial") with up to a 1kg load (about 2 lbs) at 1 meter (about 3 feet). 
 
 Can Dexter (for each discuss why and why not):
-- Make art? Can it make _unique_ art? (hint: `Math.random()`) Can it make _customized_ art? (hint: variables, dialog boxes, data files)
+- Make art? [^](https://twitter.com/vanarman/status/1052442883452821505) [^](http://www.cloudpainter.com/blog/2018/8/8/tysons-corner-solo-exhibition-and-robot-art-installation) Can it make _unique_ art? (hint: `Math.random()`) Can it make _customized_ art? (hint: variables, dialog boxes, data files)
 - Operate a camera?
 - Collect / sort parts?
 - Assemble parts?
 - Make parts? e.g. 3D printing, CNC machining, [laser cutting](https://www.youtube.com/watch?v=EBtrPWhsQyk).
 - Grow food?
-- Build a shelter?
-- Reproduce itself?
+- Build a shelter? 
+- Reproduce itself? Print a motor and wind it's coils? Run cables? 3D print parts? Assemble a Dexter?
 
-# Week 3
-## End Effectors
-_TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
+**Homework:** What problem can you solve with Dexter and an End Effector?
 
-## CAD
-- http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
+# Week 3 / Second half
 
-## Machine Vision
-
-# Week 4
 Student Projects 
   Leveraging what students learned about 
    - moving the robot
@@ -185,11 +179,37 @@ Student Projects
    - conditional "decision making" by the robot
    - User Interface/Human Instructions
 
-to make a Job that accomplishes an automation goal.
-End up with a "demo" that they can show family and friends.
-   
+Goals: 
+- To make a Job that accomplishes an automation goal.
+- End up with a "demo" that they can show family and friends.
 
+**End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
+
+## Day 1: Javascript to make physical objects: OpenJSCAD.org
+- http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
+
+## Day 2: Designing your end effector / starting to print
+
+## Day 3: Printing  / debugging your end effector
+
+## Day 4: Printing / debugging / Intro to Machine Vision
+
+## Day 5: Printing / Machine Vision examples
+
+# Week 4
+
+## Day 1: Define the problem to be solved (how the arm needs to move)
+
+## Day 2: First version of the job
+
+## Day 3: Debug the Job
+
+## Day 4: Run the job and fine tune
+
+## Day 5: Presentations and demos
+   
 ## See also:
 - https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
 - https://www.udacity.com/course/object-oriented-javascript--ud711
 - https://www.pluralsight.com/guides/introduction-to-asynchronous-javascript More about Javascript being non-blocking or asynchronous.
+- https://skillsmatter.com/skillscasts/12157-introduction-to-openjscad
