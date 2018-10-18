@@ -95,8 +95,30 @@ So if you change the first digit to the right of the decimal point, you are movi
 
 # Week 2 _Note: This is a 3 day week._
 ## Day 1: Debugging
-- Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
-- Writing Jobs _TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch. (45 min)_
+Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
+1. Understand the code
+2. Common bugs:
+- "==" is not "=". Put constant first. 
+- Mismatched parentheses. 
+- 0 index vs 1 index
+- things that look like each other. . vs , and : vs ;. rn vs m. 
+3. Sources of bugs
+- bad documentation. It's a bug!
+- wrong algorithm.
+- sloppy additions
+
+Tools in DDE to help debug
+- Lint: Little red marks and underlines in the editor window. A little over active. But can help when you can't see the error yourself
+- Eval selected part. (don't select a part if you want to eval the entire thing). Won't help if the thing you eval depends on other things that haven't been defined in the part you are evaling.
+- `out()` You can wrap this around just about anything to see what it's returning. e.g. To see what `i+1` actually is in:
+<BR>`var sin=[];`
+<BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + ( i + 1 ) + "_A2D_SIN") }` just change it to 
+<BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + out( i + 1 ) + "_A2D_SIN") }` and eval the line. 
+
+- Comment out sections. Never use /* */ in code so the \*/ doesn't stop your commenting out parts. Use // in code and /* */ to debug by removing parts to focus on problem areas.
+- 
+
+Writing Jobs _TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch. (45 min)_
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
 
 ## Day 2: Writing a Job and Running it on Dexter
