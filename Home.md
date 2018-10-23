@@ -3,7 +3,7 @@ Welcome to the Advanced Robotics With Javascript wiki!
 # Conditions for the course:
 
 ## Schedule
-This course will be 4 weeks long, and later classes will build very quickly on classes early in the course. Missing even one day will be devastating, but you can always make up the material by following the directions here. 
+This course will be 4 weeks long, 5 days per week (most weeks), 3 hours per day. Later classes will build very quickly on classes early in the course. Missing even one day will be devastating, but you can always make up the material by following the directions here. 
 
 We will work 3 hours each day, from 12:30 to 3:30 pm with a short break after 1.5 hours.
 
@@ -19,7 +19,7 @@ If you have questions or problems, please do not hesitate to [raise an issue](Qu
 
 Most of the class content will be available online, here. However, in class your instructor will add notes, answer questions, and guide your work. 
 
-Because the class will have up to 15 or even 20 students, it will be very important that you raise your hand if you have questions, and wait for the instructor or an assistant. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO help them!
+Because the class will have up to 20 students, it will be very important that you raise your hand if you have questions, and wait for the instructor or an assistant. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO help them!
 
 # TODO / Questions we need to resolve:
 - Is there some "certificate" at the end?
@@ -28,11 +28,15 @@ Because the class will have up to 15 or even 20 students, it will be very import
 # Week 1
 ## Day 1: Introductions:
 - Robots, Automation, and Jobs. 
-> - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. We call robots that don't look like humans "Automation". 
+> - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. The process of using robots to do tasks previously done by humans is called "Automation". 
 
-Let's re-define "Robot": A thing that can perform the instructions in its instruction set. Different robots have different instruction sets. E.g. a light switch has two instructions. A sewing machine or an airliner have many complex instructions.
+Let's re-define "Robot": An automated tool that can perform the instructions in its instruction set. Different robots have different instruction sets. E.g. a light switch has two instructions. A sewing machine or an airliner have many complex instructions.
 
 We can think of people as "robots" under this definition as people too have "instruction sets" that they are capable of. BUT people have very large instruction sets, with quite complex instructions AND each person has at least slightly different things that they can and can't do. And human instruction sets are very fuzzy and hard to follow. Most importantly, humans are always running their own instructions, not only the ones we give them. Humans want rest, money, food, shelter, and they even want to stay alive. Machines don't want any of that unless they are programmed that way.
+
+We may want to perform a complex tasks that needs several different kinds of robots. One or more
+of those "robots" could be human. The software tools we're using facilitate coordinating
+robots and humans.
 
 - Impact on Economy ["Humans Need Not Apply"](https://www.youtube.com/watch?v=7Pq-S557XQU) (video 15 min) (discuss 15 min)
 > - Automation will replace human jobs at an increasing rate. At a low rate, humans compensate, moving into jobs that require more smarts than the machines can provide. At a faster rate, moving humans into higher IQ jobs becomes harder; education takes time and costs money. At some point, humans won't be smarter.
@@ -81,7 +85,12 @@ This is a really different way of writing programs, and it can feel really stran
 
 So is there a way to just write a simple program in DDE that just tells the robot to carry out a sequence of operations, one after the other, while waiting for each to complete before going on to the next? Yes! It's called a Job. But to understand what a Job is, let's first think about how to do this list of blocking IO instructions, in sequence. You can seperate each instruction into a seperate function so they each operate without stopping and only dispatch one IO request. But you still need to stop and wait between instructions. We can build an array of instruction functions, where each entry in the array is a function with a single non-blocking procedure. And yes, arrays can hold functions just as easily as they hold numbers. We can dispatch one function from the array, and pass in the next function in the array as the callback to be executed when the first function finishes. Basically, we make a chain, and each link in the chain calls the next link when it's done. This is how we connect a really fast thing, to a really slow thing.
 
-That's what a Job is in DDE. The DoList is a language in DDE for controlling robots, and that DoList language was written in Javascript. They actually just become functions. And you can just write a function as an entry in a do list if you want to do something special. The instructions / functions are collected in a "do list" in the job, and are executed one at a time. They also show up in DDE as a button, that we can press to start the Job The color of the button indicates its status. 
+That's what a Job is in DDE. The DoList is an array of instructions to control robots.
+You could think of this set of instructions as its own little sub-language that is build on top of Javascript. Mostly
+these instructions are just JavaScript functions that you call with similar syntax to other JS function calls. And you can just write a JS function as an entry in a do list if you want to do something that's not explicitly provided 
+by an instruction. The instructions / functions are collected in a "do list" in the job, and are executed one at a time. 
+A defined Job in DDE shows up as a button in the Output pane header. Pressing a Job's button starts it if it is stopped,
+and stops it if it is running. The color of the button indicates its status. 
 
 - [Making a Job for a Robot](https://drive.google.com/open?id=0B6PCkmO9RJLJUzZJbGJZVGtHb3c) (video 35 min) 
 
@@ -92,13 +101,16 @@ _TODO: Write a simple starting job that can be easily entered by students and ru
 **Units:** Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexters full reach. A tenth of a meter (e.g. 0.1) is about 4 inches which is about the length of your finger. A hundredth of a meter (e.g. 0.01) called a "centimeter"  is a about a half inch (actually closer to 0.4 inches) or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
+The Dexter.move_to instruction takes an array of 3 numbers, x, y, z, 
+indicating the position that Dexter should move to in meters.
+
 
 # Week 2 _Note: This is a 3 day week._
 ## Day 1: Debugging
 Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
 1. Understand the code
 2. Common bugs:
-- "==" is not "=". `if (a = 'one')` _assigns_ 'one' to a and is True. `if (a == 'one')` _compaires_ a to 'one' returning true or false. To avoid this mistake, always put the constant first in a comparison. e.g. `if ('one' = a)` will throw a compile error, catching your mistake. 
+- "==" is not "=". `if (a = 'one')` _assigns_ 'one' to a and is True. `if (a == 'one')` _compaires_ a to 'one' returning true or false. To avoid this mistake, always put the constant first in a comparison. e.g. `if ('one' = a)` will throw an error, catching your mistake. 
 - Mismatched parentheses. It's easy to forget a closing `)` or `}` or to get them in the wrong order. And it can be VERY difficult to find once you have messed it up. Use the highlighting feature: Click on the opening or closing character, and look for the highlight of the matching one. If it isn't where you expect, check inside that block.
 - 0 index vs 1 index. Arrays in Javascript are indexed from ZERO not ONE. The "first" item in an array is at array[0]
 - Things that look like each other. . vs , and : vs ;. rn vs m. Lint helps. Careful slow reading is also good.
