@@ -100,14 +100,11 @@ and stops it if it is running. The color of the button indicates its status.
 
 - Your first DDE program (self-paced study 30 min) At this point, you should have all the tools we need to write jobs, but this is a chance for you to see that you can write a job, and run it on the simulator, and even on the real robot. 
 
-_TODO: Write a simple starting job that can be easily entered by students and run, then modified and used. Note: This is coming at the end of the day, and if we don't get to it, it's not a great loss._
+In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. Notice there are two different ways to move the arm. You can copy those lines, and add new positions for the arm to move into. The Dexter.move_all_joints instruction takes 5 joint angles. The Dexter.move_to instruction takes an array of 3 numbers, x, y, z, indicating the position that Dexter should move to in meters.
 
 **Units:** Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexters full reach. A tenth of a meter (e.g. 0.1) is about 4 inches which is about the length of your finger. A hundredth of a meter (e.g. 0.01) called a "centimeter"  is a about a half inch (actually closer to 0.4 inches) or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
-The Dexter.move_to instruction takes an array of 3 numbers, x, y, z, 
-indicating the position that Dexter should move to in meters.
-
 
 # Week 2 _Note: This is a 3 day week._
 ## Day 1: Debugging
@@ -133,10 +130,10 @@ Tools in DDE to help debug
 <BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + out( i + 1 ) + "_A2D_SIN") }` and eval the line. 
 
 - Comment out sections. Never use /* \*/ in code so the \*/ doesn't stop your commenting out parts. Use // in code and /* \*/ to debug by removing parts to focus on problem areas.
-- 
 
-Writing Jobs _TODO: Find good sample jobs that are simple and easy for students to modify, challenge them to modify those jobs in specific ways, then challenge them to write a job from scratch. (45 min)_
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
+
+In DDE, select File / New, then go to Jobs / Insert example... / and then go through each of the sample jobs. Skip the serial port example, as you don't have an Arduino or other USB connected device to talk to. On each sample, make some small change and post your version of it to your github repo. If your change causes a problem, see if you can fix it. (45 min)
 
 ## Day 2: Writing an Advanced Job and Running it on Dexter
 
