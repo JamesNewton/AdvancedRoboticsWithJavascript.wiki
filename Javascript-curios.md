@@ -11,3 +11,4 @@ You can try these in the console of your browser while in debug mode, or eval th
 
 **`true == 1` and `false == 0`** so `true - true == false`. True and false are just numbers. Anything that comes out 0 is false, and anything that isn't zero is true. 
 
+![JavaScript cheatsheet](https://github.com/iLoveCodingOrg/javascript-cheatsheet/blob/master/js-cheatsheet.png)
