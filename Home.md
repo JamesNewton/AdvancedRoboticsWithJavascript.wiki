@@ -9,10 +9,10 @@ This course will be 4 weeks long, 5 days per week (most weeks), 3 hours per day.
 
 We will work 3 hours each day, from 12:30 to 3:30 pm with a short break after 1.5 hours.
 
-Session I: 6/24/19 to 6/28/19 1 week<BR>
-Session II: 7/1/19 to 7/3/19 (*3 days)<BR>
-Session III: 7/8/19 to 7/12/19 1 week<BR>
-Session <a href="#week_4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
+Session <a href="#week-1">I:</a> 6/24/19 to 6/28/19 1 week<BR>
+Session <a href="#week-2">II:</a> 7/1/19 to 7/3/19 (*3 days)<BR>
+Session <a href="#week-3">III:</a> 7/8/19 to 7/12/19 1 week<BR>
+Session <a href="#week-4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
 
 ## Eligibility
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
