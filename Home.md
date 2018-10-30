@@ -229,6 +229,17 @@ Goals:
 ## Day 4: Run the job and fine tune
 
 ## Day 5: Presentations and demos
+
+## Underlying Themes
+This course focuses on Robotics. But you could think of Robotics as the MOTIVATING force
+to learn many other topics, such as Math, Physics, Economics, User Interface and Programming.
+We will touch upon some of these directly, but others only as questions arise.
+We want to leave in enough time to let student questions and interest drive the
+level of detail that we dive into topics that would, seem, at first blush, to
+be NOT related to robotics. The interdisciplinary nature of robotics provides
+a great vehicle for more conventional subjects that tend NOT to get students excited.
+We hope to get students excited about some of those subjects.
+
    
 ## See also:
 - https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
