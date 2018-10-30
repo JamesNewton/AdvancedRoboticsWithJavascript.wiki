@@ -12,7 +12,7 @@ We will work 3 hours each day, from 12:30 to 3:30 pm with a short break after 1.
 Session I: 6/24/19 to 6/28/19 1 week<BR>
 Session II: 7/1/19 to 7/3/19 (*3 days)<BR>
 Session III: 7/8/19 to 7/12/19 1 week<BR>
-Session IV: 7/15/19 to 7/19/19 1 week<BR>
+Session <a href="#week_4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
 
 ## Eligibility
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
@@ -28,7 +28,7 @@ Because the class will have up to 20 students, it will be very important that yo
 - Is there some validation of a student as to how they get the certificate?
 
 # Week 1
-## Day 1: Introductions:
+## Week 1 Day 1: Introductions:
 - Robots, Automation, and Jobs. 
 > - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. The process of using robots to do tasks previously done by humans is called "Automation". 
 
@@ -63,26 +63,26 @@ This is best done by writing programs to control the robots.
 <BR>This is self paced instruction. Follow along with the video, going as fast or slow as is comfortable for you. Make sure you are understanding everything. Play parts that don't make sense over again. If you still have a question, raise your hand. Be sure to actually do what you are seeing in the video on your own computer. 
 - [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) This is also self paced, but it's complex and you may not finish it all in time today. If you can watch it on your own time, we very much recommend that. We will pick it up again later in the course.
 
-## Day 2: Javascript crash course, types / variables, and conditionals:
+## Week 1 Day 2: Javascript crash course, types / variables, and conditionals:
 The nice thing about Udacity is that it's setup just like a real college course and you can actually get a "nanoDegree" for a LOT less than a full college degree would cost you. And a lot faster. We will just do one class but if you like it, you can go on on your own. Sign up for an account using your gmail / google account, then start the Intro to Javascript course from the link below. Again, this is self paced; go as fast as you can, stop and raise your hand if you have questions. If you get done with it, go on to the [object oriented Javascript](https://www.udacity.com/course/object-oriented-javascript--ud711) course listed under "See also". 
 - https://www.udacity.com/course/intro-to-javascript--ud803
 This course is supposed to take 2 weeks, but I know from experience that you can complete it in a couple of days in a classroom environment. 
 
 > - Today, we need to complete lessons 1, 2, and 3. HURRY!
 
-## Day 3: Javascript Loops and functions
+## Week 1 Day 3: Javascript Loops and functions
 - https://www.udacity.com/course/intro-to-javascript--ud803
 > - Lessons 4 and 5.
 
 If you have time, watch more of [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
-## Day 4: Javascript Arrays and Objects
+## Week 1 Day 4: Javascript Arrays and Objects
 - https://www.udacity.com/course/intro-to-javascript--ud803
 > - Lessons 6 and 7.
 
 If you have time, watch more of [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
-## Day 5: Javascript in DDE
+## Week 1 Day 5: Javascript in DDE
 The key point about Javascript as applied to robotics, is that Javascript can't _pause_. There is no way to get a Javascript program to stop and wait for something to happen, then continue. All Javascript programs run straight through, then just end. Obviously, that's a problem when you need a program to send a message out to some other device (such as a web site or a motor on a robot arm) and wait for a response (data / web page, or a signal that the motor has moved to the desired angle) but it's also maybe a good thing (this can be argued, every language makes choices). Javascript was designed to run in a browser, and if the program has stopped running, because it's waiting for something, the browser is frozen. Humans don't like programs that freeze. And that applies to DDE as well. We don't want it to stop working, just because it's waiting for the robot to finish doing something. We don't want input / output operations to _block_ the operation of our programs. Javascript is a _non-blocking_ language and modern languages on moderns computers are blazingly fast. But input / output operations DO take time; lots of time compared to the speed of a program. Physical movement (e.g. of a robot arm) takes GOBS of time.
 
 So how do we get around that? With callbacks. Callbacks are named or unnamed functions that are passed into a request that might take time. The request doesn't stop and wait, it just makes the request, and passes in the function, saying "Hey, [minion](https://medium.freecodecamp.org/javascript-callbacks-explained-using-minions-da272f4d9bcd), go do this and when you get done, run this function." Then the main program just goes on, or maybe that is the end of the function. 
@@ -109,7 +109,7 @@ In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
 
 # Week 2 _Note: This is a 3 day week._
-## Day 1: Debugging
+## Week 2 Day 1: Debugging
 Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
 1. Understand the code
 2. Common bugs:
@@ -137,7 +137,7 @@ Tools in DDE to help debug
 
 In DDE, select File / New, then go to Jobs / Insert example... / and then go through each of the sample jobs. Skip the serial port example, as you don't have an Arduino or other USB connected device to talk to. On each sample, make some small change and post your version of it to your github repo. If your change causes a problem, see if you can fix it. (45 min)
 
-## Day 2: Writing an Advanced Job and Running it on Dexter
+## Week 2 Day 2: Writing an Advanced Job and Running it on Dexter
 
 *Kinematics* We tend to think of our world in 3 dimensions. X, Y, and Z called cartesian coordinates. Which way is Z? Which way is X? or Y? Any way you want them to be. But a common convention is that Z is up / down, X is right / left, and Y is out / back. But Dexter, and other robotic arms of the anthropomorphic type, have joints that can only move through angles. So we have to convert XYZ to Joint Angles, J1, J2, J3, J4, and J5. 
 
@@ -160,7 +160,7 @@ Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, 
 
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
-## Day 3: Finding a Problem Dexter can Solve
+## Week 2 Day 3: Finding a Problem Dexter can Solve
 _TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._ [Post Scarcity Life](https://www.whycantwe.org/post-scarcity-life) may provide some ideas.
 
 
@@ -189,7 +189,7 @@ Can Dexter (for each discuss why and why not):
 
 **Homework:** What problem can you solve with Dexter and an End Effector?
 
-# Week 3 / Second half
+# Week 3 
 
 **Second Half: Student Projects**
   Leveraging what students learn about 
@@ -204,7 +204,7 @@ Goals:
 - End up with a "demo" that they can show family and friends.
 
 
-## Day 1: Javascript to make physical objects: OpenJSCAD.org
+## Week 3 Day 1: Javascript to make physical objects: OpenJSCAD.org
 
 http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
 - Primitives
@@ -212,31 +212,31 @@ http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new
 - Combinations
 - Making objects that can be 3D printed
 
-## Day 2: Designing your end effector / starting to print
+## Week 3 Day 2: Designing your end effector / starting to print
 **End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
 
-## Day 3: Printing  / debugging your end effector
+## Week 3 Day 3: Printing  / debugging your end effector
 ### Iterative design: The 4 F's
 - Fail
 - First
 - Fast
 - Fix
 
-## Day 4: Printing / debugging / Intro to Machine Vision
+## Week 3 Day 4: Printing / debugging / Intro to Machine Vision
 - [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html)
 - DDE Machine Vision Examples
 
-## Day 5: Printing / Machine Vision examples
+## Week 3 Day 5: Printing / Machine Vision examples
 
 # Week 4
 
-## Day 1: Define the problem to be solved (how the arm needs to move)
+## Week 4 Day 1: Define the problem to be solved (how the arm needs to move)
 
-## Day 2: First version of the job
+## Week 4 Day 2: First version of the job
 
-## Day 3: Debug the Job
+## Week 4 Day 3: Debug the Job
 
-## Day 4: Run the job and fine tune
+## Week 4 Day 4: Run the job and fine tune
 
 ## Day 5: Presentations and demos
 
