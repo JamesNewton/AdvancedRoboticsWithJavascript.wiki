@@ -163,6 +163,13 @@ Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, 
 ## Day 3: Finding a Problem Dexter can Solve
 _TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._
 
+### Current Limitations of Robotic systems. 
+- Compared to a human, a robot arm typically doesn't have the same strength at the end effector ("fingers") for the same size and weight. A robot may be horrifically strong, but it will take up a large space with massive support systems. Or it might be impossibly delicate and small, but then will have very little strength. The human arm is still a champion for being able to get into small spaces, manipulate objects, and have reasonable strength. e.g. The Dexter arm can lift at most 1 kg at 1 meter extension. Humans can lift ~5 times as much. [The record is 20 kg for 1:17 (using 2 arms)](https://www.youtube.com/watch?v=UFvn7mp2NVk)
+- Manipulating many different types of objects in any orientation is easy for humans, but robots typically have to be re-trained / re-programmed for each type of object and will fail if the object isn't oriented as expected.
+- As you learned about Kinematics, figuring out which pose to use to reach for an object can be challenging for a robot. Humans generally don't have any problems planning a path to reach around things and through things.
+
+[A few fun fails](https://www.youtube.com/watch?v=b1tc6OMGmOQ)
+
 [Post Scarcity Life](https://www.whycantwe.org/post-scarcity-life) may provide some ideas.
 
 **Accuracy vs Precision** Accuracy: If you average all your attempts, how well they center on the target. Precision: How close your attempts come to the same point, even if that point is nowhere near the target. This video makes it very clear:
