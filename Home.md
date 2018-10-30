@@ -161,23 +161,21 @@ Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, 
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
 ## Day 3: Finding a Problem Dexter can Solve
-_TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._
+_TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._ [Post Scarcity Life](https://www.whycantwe.org/post-scarcity-life) may provide some ideas.
+
 
 ### Current Limitations of Robotic systems. 
-- Compared to a human, a robot arm typically doesn't have the same strength at the end effector ("fingers") for the same size and weight. A robot may be horrifically strong, but it will take up a large space with massive support systems. Or it might be impossibly delicate and small, but then will have very little strength. The human arm is still a champion for being able to get into small spaces, manipulate objects, and have reasonable strength. e.g. The Dexter arm can lift at most 1 kg at 1 meter extension. Humans can lift ~5 times as much. [The record is 20 kg for 1:17 (using 2 arms)](https://www.youtube.com/watch?v=UFvn7mp2NVk)
+[A few fun fails](https://www.youtube.com/watch?v=b1tc6OMGmOQ)
+- Compared to a human, a robot arm typically doesn't have the same strength at the end effector ("fingers") for the same size and weight. A robot may be horrifically strong, but it will take up a large space with massive support systems. Or it might be impossibly delicate and small, but then will have very little strength. The human arm is still a champion for being able to get into small spaces, manipulate objects, and have reasonable strength. e.g. The Dexter arm isn't terribly strong (it's "light industrial") with up to a 1kg load (about 2 lbs) at 1 meter (about 3 feet). Humans can lift ~5 times as much. [The record is 20 kg for 1:17 (using 2 arms)](https://www.youtube.com/watch?v=UFvn7mp2NVk)
 - Manipulating many different types of objects in any orientation is easy for humans, but robots typically have to be re-trained / re-programmed for each type of object and will fail if the object isn't oriented as expected.
 - As you learned about Kinematics, figuring out which pose to use to reach for an object can be challenging for a robot. Humans generally don't have any problems planning a path to reach around things and through things.
-
-[A few fun fails](https://www.youtube.com/watch?v=b1tc6OMGmOQ)
-
-[Post Scarcity Life](https://www.whycantwe.org/post-scarcity-life) may provide some ideas.
 
 **Accuracy vs Precision** Accuracy: If you average all your attempts, how well they center on the target. Precision: How close your attempts come to the same point, even if that point is nowhere near the target. This video makes it very clear:
 [What's the difference between accuracy and precision? - Matt Anticole](https://www.youtube.com/watch?v=hRAFPdDppzs)
 
 Dexter has fantastic precision. Which is even ["load adaptive"](https://www.youtube.com/watch?v=OuJmxC54G1c). Dexter's Accuracy is less impressive, but not bad. 
 
-Dexter has very little "stiffness". It's isn't terribly strong (it's "light industrial") with up to a 1kg load (about 2 lbs) at 1 meter (about 3 feet). 
+**Stiffness vs Compliance** Stiffness is how much an object resists deformation in response to an applied force. Compliance is the opposite. Dexter has very little inherent "stiffness", but can sense deformation and resist it with great precision.
 
 Can Dexter (for each discuss why and why not):
 - Make art? [^](https://twitter.com/vanarman/status/1052442883452821505) [^](http://www.cloudpainter.com/blog/2018/8/8/tysons-corner-solo-exhibition-and-robot-art-installation) Can it make _unique_ art? (hint: `Math.random()`) Can it make _customized_ art? (hint: variables, dialog boxes, data files)
@@ -207,14 +205,26 @@ Goals:
 
 
 ## Day 1: Javascript to make physical objects: OpenJSCAD.org
-- http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
+
+http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
+- Primitives
+- Transformations
+- Combinations
+- Making objects that can be 3D printed
 
 ## Day 2: Designing your end effector / starting to print
 **End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
 
 ## Day 3: Printing  / debugging your end effector
+### Iterative design: The 4 F's
+- Fail
+- First
+- Fast
+- Fix
 
 ## Day 4: Printing / debugging / Intro to Machine Vision
+- [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html)
+- DDE Machine Vision Examples
 
 ## Day 5: Printing / Machine Vision examples
 
@@ -240,7 +250,6 @@ be NOT related to robotics. The interdisciplinary nature of robotics provides
 a great vehicle for more conventional subjects that tend NOT to get students excited.
 We hope to get students excited about some of those subjects.
 
-   
 ## See also:
 - https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
 - https://www.udacity.com/course/object-oriented-javascript--ud711
