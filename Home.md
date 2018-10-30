@@ -222,8 +222,44 @@ http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new
 - Fast
 - Fix
 
-## Week 3 Day 4: Printing / debugging / Intro to Machine Vision
-- [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html)
+## Week 3 Day 4: Intro to Machine Vision
+(we will also continue to debug and print end effectors)
+
+Believe it or not, Javascript in the browser is more than fast enough to do machine vision [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html). Your computers may not have webcams, but you can use still pictures as sources to do images processing. 
+
+To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Then we could move the tube around to see light from all the different points. We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. 
+
+When it reaches a lens, like the one in your eye, or a camera, it is deflected slightly. The deflection is different, depending on where the ray of light strikes the lens. Rays on the outside are defected more, those near the center, less. As a result, more 
+
+what's a pixel, 
+
+what's a color, 
+
+Then we can start with the "machine vision" examples of
+MODIFYING PICTURES  (this is the opposite of machine vision
+but is in the opencv software.
+Maybe we don't call it machine vision we call it
+"Digital Images"
+in which we can get use to changing a picture from color to gray,
+then to black and white, The concept of contrast,
+the concept (high level) of SIMPLIFY to derive value ie
+REMOVE data unitl you get to the very minimal amount that
+you need to get a job done (we don't need, color, heck
+we don't even need gray scale, we just need b&w.
+Then we can 'read a pixel value (and get back "true or false" (while or black).
+And then we've done our first "ANALYSIS" (ie machine vision.)
+I like getting just ONE BIT out of picture,
+ie ghet th b & w from teh center pixel
+OR
+get the average of all pixels in gray, then is the number more or less than 128?
+We could use this as a "lights on in the room" detector,
+the very simplest machine vision.
+Then the nest day we can move on to the fancier stuff:
+blob detection, object detection using the "difference of 2 pictures"
+a background and a "with object in it" algorithm that
+you and I discussed way back when. We can call the DDE
+fn that does this.
+
 - DDE Machine Vision Examples
 
 ## Week 3 Day 5: Printing / Machine Vision examples
