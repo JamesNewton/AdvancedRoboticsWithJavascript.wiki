@@ -227,7 +227,11 @@ http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new
 
 Believe it or not, Javascript in the browser is more than fast enough to do machine vision [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html). Your computers may not have webcams, but you can use still pictures as sources to do images processing. 
 
-To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Then we could move the tube around to see light from all the different points. We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. 
+To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Don't be confused... light is coming from that point and going off in many different directions, but only one ray connects from that point, and manages to go all the way down the tube to our sensor. All the other rays of light from that point are wasted; we don't sense them. 
+
+Then we could move the tube around to see light from all the different points. We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. Then _only_ the light from points at the top will fall on sensors at the bottom. Our sensors can be made smaller and smaller to increase resolution, but they must be very sensitive.
+
+<img src="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/docs/pinholev-vs-lens.png?raw=true">
 
 When it reaches a lens, like the one in your eye, or a camera, it is deflected slightly. The deflection is different, depending on where the ray of light strikes the lens. Rays on the outside are defected more, those near the center, less. As a result, more 
 
