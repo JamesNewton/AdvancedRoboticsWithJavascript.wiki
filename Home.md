@@ -227,25 +227,23 @@ http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new
 
 Believe it or not, Javascript in the browser is more than fast enough to do machine vision [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html). Your computers may not have webcams, but you can use still pictures as sources to do images processing. 
 
-To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Don't be confused... light is coming from that point and going off in many different directions, but only one ray connects from that point, and manages to go all the way down the tube to our sensor. All the other rays of light from that point are wasted; we don't sense them. 
+To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Don't be confused... light is coming from that point and going off in many different directions, but only one ray comes from that point, and manages to go all the way down the tube to our sensor. All the other rays of light from that point are wasted; we don't sense them. 
 
-Then we could move the tube around to see light from all the different points. We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. Then _only_ the light from points at the top will fall on sensors at the bottom. Our sensors can be made smaller and smaller to increase resolution, but they must be very sensitive.
+We could move the tube around to see light from all the different points and so build up an image. Each tube and sensor measuring one point of light from the world would generate a single **pic**ture **el**ement aka pixel. ("Pickel" was taken, "Pictel" was hard to say.) We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. Then _only_ the light from points at the top will fall on sensors at the bottom. Our sensors can be made smaller and smaller to increase resolution, but they must be very sensitive. Again, that point is the source of many rays of light, but only one makes it through the pinhole to the sensor.
 
-<img src="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/docs/pinholev-vs-lens.png?raw=true">
+<img src="https://raw.githubusercontent.com/JamesNewton/AdvancedRoboticsWithJavascript/master/docs/pinhole-vs-lens.png">
 
-When it reaches a lens, like the one in your eye, or a camera, it is deflected slightly. The deflection is different, depending on where the ray of light strikes the lens. Rays on the outside are defected more, those near the center, less. As a result, more 
+To improve the amount of light we collect from each point, we can use a lens. When a ray of light reaches a lens, like the one in your eye, or a camera, it is deflected slightly. The deflection is different, depending on where the ray of light strikes the lens. Rays on the outside are defected more, those near the center, less. If you think about rays of light from a point, the ones that hit the outside of the lens, and the inside, will all end up on the same sensor. Of course, the disadvantage is that they only _focus_ or hit the correct sensor, when the lens is the right distance from the sensors. 
 
-what's a pixel, 
+What's color?
 
-what's a color, 
+Between all the pixels and colors, each image includes a stunning amount of data. Quite often, we don't need all that to get our work done, and having too much information slows us down. So we can modify the images to remove unneeded data. We can also modify the pictures to highlight important data. 
 
-Then we can start with the "machine vision" examples of
-MODIFYING PICTURES  (this is the opposite of machine vision
-but is in the opencv software.
-Maybe we don't call it machine vision we call it
-"Digital Images"
-in which we can get use to changing a picture from color to gray,
-then to black and white, The concept of contrast,
+In DDE, we can open a picture and convert it from color to grey. To see this in DDE, save your work, File / New, then Insert / Machine vision / Show Grey. Evaluate the program and Choose picture, then press "Show Image" to see both the original and the modified version. Close the dialog and look at the code. 
+
+Modify the program to convert the picture to black and white, instead of just Grey. Post your program in your github repo. 
+
+The concept of contrast,
 the concept (high level) of SIMPLIFY to derive value ie
 REMOVE data unitl you get to the very minimal amount that
 you need to get a job done (we don't need, color, heck
