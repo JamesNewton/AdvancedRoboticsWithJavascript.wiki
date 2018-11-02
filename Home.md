@@ -108,6 +108,9 @@ In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. 
 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
 
+Extra: If you have time, this is a really good video / article about the recent changes to JavaScript which make it easier to write programs that wait for things:<BR> 
+https://tylermcginnis.com/async-javascript-from-callbacks-to-promises-to-async-await/
+
 # Week 2 _Note: This is a 3 day week._
 ## Week 2 Day 1: Debugging
 Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
@@ -235,9 +238,9 @@ We could move the tube around to see light from all the different points and so 
 
 To improve the amount of light we collect from each point, we can use a lens. When a ray of light reaches a lens, like the one in your eye, or a camera, it is deflected slightly. The deflection is different, depending on where the ray of light strikes the lens. Rays on the outside are defected more, those near the center, less. If you think about rays of light from a point, the ones that hit the outside of the lens, and the inside, will all end up on the same sensor. Of course, the disadvantage is that they only _focus_ or hit the correct sensor, when the lens is the right distance from the sensors. 
 
-What's color?
-
 Between all the pixels and colors, each image includes a stunning amount of data. Quite often, we don't need all that to get our work done, and having too much information slows us down. So we can modify the images to remove unneeded data. We can also modify the pictures to highlight important data. 
+
+What's color?
 
 In DDE, we can open a picture and convert it from color to grey. To see this in DDE, save your work, File / New, then Insert / Machine vision / Show Grey. Evaluate the program and Choose picture, then press "Show Image" to see both the original and the modified version. Close the dialog and look at the code. 
 
