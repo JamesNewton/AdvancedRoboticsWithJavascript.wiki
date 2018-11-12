@@ -28,3 +28,4 @@ function main() {
 
 See also:
 - https://joostn.github.io/OpenJsCad/
+- https://github.com/johnwebbcole/jscad-utils
