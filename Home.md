@@ -111,7 +111,8 @@ So if you change the first digit to the right of the decimal point, you are movi
 Extra: If you have time, this is a really good video / article about the recent changes to JavaScript which make it easier to write programs that wait for things:<BR> 
 https://tylermcginnis.com/async-javascript-from-callbacks-to-promises-to-async-await/
 
-# Week 2 _Note: This is a 3 day week._
+# Week 2 
+_Note: This is a 3 day week._
 ## Week 2 Day 1: Debugging
 Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
 1. Understand the code
