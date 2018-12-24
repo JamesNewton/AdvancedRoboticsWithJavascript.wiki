@@ -210,11 +210,22 @@ Goals:
 
 ## Week 3 Day 1: Javascript to make physical objects: OpenJSCAD.org
 
+### Making objects that can be 3D printed
+- **Avoid supports** by: 1. Branching out at 45 degrees, 2. Bridge overhangs between two supports, 3. Orienting part for printing. FDM printers can't extrude in the air, they have to have something under them to support the hot plastic. But they can overhang a little bit, so you can work out into the air at about 45 degrees (half the filament on the edge, the other half in the air). If you need more than that, the slicer software will have to print a breakaway part up from the bottom (or from whatever is under that point) to support your part. Those waste plastic, leave a mark when you break them away, and slow down the print. It's often best to just build in your own 45 degree support. "All strength comes from triangles." Or you can setup the part so there are structures on either side, and the filament can be strung or "bridge" between them. Or turn the part so it can be printed from the (new) bottom up. e.g. Turn the "T" on it's side.<br>![](https://www.onshape.com/hs-fs/hubfs/Blog_Assets/Top_5_Tips_for_Designing_for_3D_printing/image03.png?width=960&name=image03.png)
+<br>Another option is to break the part up into multiple parts that are printed flat, then joined together after printing.
+- **Account for the spread of the filament.** Have a "fudge" variable that is added to make all interior spaces a little wider and subtracted from the exterior. Be sure to use it anywhere that you need precision. Then you can adjust your print by changing that fudge value until it exactly compensates for the amount the filament is being squished. 
+- **Slow down narrow, tall, objects.** Anything that prints two quickly won't have time to cool and harden before the next layer is applied. Some slicers are smart enough to pause between layers, some have settings you can add for this ("minimum layer time") but if that isn't possible, you can add another object; either a duplicate if you need two, or a simple "tower" so that the print head has to go back and forth between the two for each layer, which slows it down.
+- **Know your filament width** The nozzle in the print head extrudes plastic at some fixed diameter. If you design a part with sections that are narrower than that, they won't print. If you have parts that are smaller than 2 filament diameters, you are only going to get one. 
+
+### OpenJSCAD.org
 http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
-- Primitives
-- Transformations
-- Combinations
-- Making objects that can be 3D printed
+- Primitives (`square()`, `cube()`, `circle()`, `cylinder()`, `sphere()`) _Note: square and cube should really be rectangle and cuboid as the sides don't have to be the same length_
+- Transformations (`translate()`, `rotate()`, `scale()`) Parameter is typically `[X,Y,Z]` e.g. `const ellipse = circle().scale([1,2,1])` or `const log = cylinder().rotate([0,90,0])`
+- Combinations (`union() {shapes, ...}`, `difference() {starting_shape, subtracted_shape, ...}`, `intersection() {shapes...}`)
+- Parameters
+All of this is at:<br>
+https://openjscad.org/dokuwiki/doku.php?id=jscad_quick_reference
+<br>As we go through the examples, DO type them in and see what they do. Instead of just `const rect = square()` change the return statement to return the item. e.g. `return rect`.
 
 ## Week 3 Day 2: Designing your end effector / starting to print
 **End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
