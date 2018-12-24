@@ -219,13 +219,39 @@ Goals:
 
 ### OpenJSCAD.org
 http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
-- Primitives (`square()`, `cube()`, `circle()`, `cylinder()`, `sphere()`) _Note: square and cube should really be rectangle and cuboid as the sides don't have to be the same length_
-- Transformations (`translate()`, `rotate()`, `scale()`) Parameter is typically `[X,Y,Z]` e.g. `const ellipse = circle().scale([1,2,1])` or `const log = cylinder().rotate([0,90,0])`
-- Combinations (`union() {shapes, ...}`, `difference() {starting_shape, subtracted_shape, ...}`, `intersection() {shapes...}`)
-- Parameters
+- **Primitives** (`square()`, `cube()`, `circle()`, `cylinder()`, `sphere()`) _Note: square and cube should really be rectangle and cuboid as the sides don't have to be the same length_
+- **Transformations** (`translate()`, `rotate()`, `scale()`) Parameter is typically `[X,Y,Z]` e.g. `const ellipse = circle().scale([1,2,1])` or `const log = cylinder().rotate([0,90,0])`
+- **Combinations** (`union() {shapes, ...}`, `difference() {starting_shape, subtracted_shape, ...}`, `intersection() {shapes...}`)
+- **Parameters** You can setup a "control panel" to easily change things via sliders, input fields, etc... by adding a function called `getParameterDefinitions` as follows:
+
+````
+function getParameterDefinitions() {
+    return [
+        { name: 'length', type: 'int', initial: 150, caption: 'Length?' }, 
+        { name: 'width', type: 'int', initial: 100, caption: 'Width?' },
+    ];
+}
+````
+The parameters are evaluated and values are passed into the main function. Be sure to declare the main function properly.
+````
+function main(params) {
+  var l = params.length;
+  var w = params.width;
+...
+}
+````
+
 All of this is at:<br>
 https://openjscad.org/dokuwiki/doku.php?id=jscad_quick_reference
 <br>As we go through the examples, DO type them in and see what they do. Instead of just `const rect = square()` change the return statement to return the item. e.g. `return rect`.
+
+In your github repo, create an object and link it in the ReadMe.md file like this: <br>
+https://openjscad.org/#https://raw.githubusercontent.com/ _yourUserName_ / _yourRepoName_ /master/ _yourFileName_ .jscad
+<br>e.g.<br>
+https://openjscad.org/#https://raw.githubusercontent.com/JamesNewton/HybridDiskEncoder/master/encoderdisk.jscad
+<br>actually opens this file for editing<br>
+https://github.com/JamesNewton/HybridDiskEncoder/blob/master/encoderdisk.jscad
+
 
 ## Week 3 Day 2: Designing your end effector / starting to print
 **End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
