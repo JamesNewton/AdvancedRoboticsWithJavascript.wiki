@@ -38,10 +38,10 @@ Because the class will have up to 20 students, it will be very important that yo
 - Robots, Automation, and Jobs. 
 > - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. The process of using robots to do tasks previously done by humans is called "Automation". 
 
----
+--
 Let's re-define "Robot": An automated tool that can perform the instructions in its instruction set. Different robots have different instruction sets. E.g. a light switch has two instructions. A sewing machine or an airliner have many complex instructions.
 
----
+--
 We can think of people as "robots" under this definition as people too have "instruction sets" that they are capable of. BUT people have very large instruction sets, with quite complex instructions AND each person has at least slightly different things that they can and can't do. And human instruction sets are very fuzzy and hard to follow. Most importantly, humans are always running their own instructions, not only the ones we give them. Humans want rest, money, food, shelter, and they even want to stay alive. Machines don't want any of that unless they are programmed that way.
 
 We may want to perform a complex tasks that needs several different kinds of robots. One or more
