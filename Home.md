@@ -37,20 +37,23 @@ Because the class will have up to 20 students, it will be very important that yo
 ## Week 1 Day 1: Introductions:
 - Robots, Automation, and Jobs. 
 > - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. The process of using robots to do tasks previously done by humans is called "Automation". 
-
 --
+
 Let's re-define "Robot": An automated tool that can perform the instructions in its instruction set. Different robots have different instruction sets. E.g. a light switch has two instructions. A sewing machine or an airliner have many complex instructions.
-
 --
+
 We can think of people as "robots" under this definition as people too have "instruction sets" that they are capable of. BUT people have very large instruction sets, with quite complex instructions AND each person has at least slightly different things that they can and can't do. And human instruction sets are very fuzzy and hard to follow. Most importantly, humans are always running their own instructions, not only the ones we give them. Humans want rest, money, food, shelter, and they even want to stay alive. Machines don't want any of that unless they are programmed that way.
+--
 
 We may want to perform a complex tasks that needs several different kinds of robots. One or more
 of those "robots" could be human. The software tools we're using facilitate coordinating
 robots and humans.
+--
 
 - Impact on Economy ["Humans Need Not Apply"](https://www.youtube.com/watch?v=7Pq-S557XQU) (video 15 min) (discuss 15 min)
 > - Automation will replace human jobs at an increasing rate. At a low rate, humans compensate, moving into jobs that require more smarts than the machines can provide. At a faster rate, moving humans into higher IQ jobs becomes harder; education takes time and costs money. At some point, humans won't be smarter.
 > - But thinking that robots are taking our jobs is wrong. It's not robots; it's robot owners. The robots don't care; they aren't human and don't suffer human motivations. They don't *want* to rest, or have a weekend, or make money... they don't even "want" to stay alive(!) unless they are programmed to want those things. 
+--
 
 - Impact on Government ["Rules for Rulers"](https://www.youtube.com/watch?v=rStL7niR7gs) (video 20 min) (discuss 15 min)
 > - "Basic Income" could theoretically redistribute wealth, but is politically (and even morally for some) unpopular. 
