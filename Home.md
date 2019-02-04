@@ -1,10 +1,10 @@
-Welcome to the Advanced Robotics With Javascript wiki!
+## Welcome to the Advanced Robotics With Javascript!
+
+[Presentation](https://jamesnewton.github.io/class/presentAdvBotwJS.html), [Source](https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/wiki)
 
 This course is a serious and complex introduction to Robotics, automation, and the challenges of programming the real world. We will use Javascript as the primary language for all sections of the course because it happens to be the language of choice for the robot arm we will use, and because it has a wider application than probably any other language currently being used. The "Dexter" robotic arm from Haddington Dynamics will be available for demos and to test student programs. Students will learn to use Javascript to write programs that get data from the real world, describe motions, and design physical objects. By the end of the course, students will have completed a project of their own choosing, and demonstrated the ability to code reality.
 
 ---
-
-# Conditions for the course:
 
 ## Schedule
 This course will be 4 weeks long, 5 days per week (most weeks), 3 hours per day. Later classes will build very quickly on classes early in the course. Missing even one day will be devastating, but you can always make up the material by following the directions here. 
@@ -15,6 +15,8 @@ Session <a href="#week-1">I:</a> 6/24/19 to 6/28/19 1 week<BR>
 Session <a href="#week-2">II:</a> 7/1/19 to 7/3/19 (*3 days)<BR>
 Session <a href="#week-3">III:</a> 7/8/19 to 7/12/19 1 week<BR>
 Session <a href="#week-4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
+
+---
 
 ## Eligibility
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
