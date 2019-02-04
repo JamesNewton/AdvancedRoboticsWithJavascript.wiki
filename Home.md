@@ -48,13 +48,15 @@ We can think of people as "robots" under this definition as people too have "ins
 We may want to perform a complex tasks that needs several different kinds of robots. One or more
 of those "robots" could be human. The software tools we're using facilitate coordinating
 robots and humans.
+
 ---
 
 ### Impact on Economy
 ["Humans Need Not Apply"](https://www.youtube.com/watch?v=7Pq-S557XQU) (video 15 min) (discuss 15 min)
 > - Automation will replace human jobs at an increasing rate. At a low rate, humans compensate, moving into jobs that require more smarts than the machines can provide. At a faster rate, moving humans into higher IQ jobs becomes harder; education takes time and costs money. At some point, humans won't be smarter.
 > - But thinking that robots are taking our jobs is wrong. It's not robots; it's robot owners. The robots don't care; they aren't human and don't suffer human motivations. They don't *want* to rest, or have a weekend, or make money... they don't even "want" to stay alive(!) unless they are programmed to want those things. 
---
+
+---
 
 ### Impact on Government 
 ["Rules for Rulers"](https://www.youtube.com/watch?v=rStL7niR7gs) (video 20 min) (discuss 15 min)
@@ -67,6 +69,8 @@ robots and humans.
 
 - The Dexter Robot Arm. [Demos](https://youtu.be/t5glGbEb8d4) [Painting](https://www.facebook.com/ZSparkyThoughts/videos/214948589158880/) (video 8 min) (Live demo 10 min)
 
+---
+
 Making the things needed for a comfortable lifestyle is complex. To manage that
 complexity and the uncertainties of diverse manufacturing environments, we need
 to give our personal manufacturing robots the smarts to make small decisions.
@@ -76,6 +80,8 @@ This is best done by writing programs to control the robots.
 <BR>This is self paced instruction. Follow along with the video, going as fast or slow as is comfortable for you. Make sure you are understanding everything. Play parts that don't make sense over again. If you still have a question, raise your hand. Be sure to actually do what you are seeing in the video on your own computer. 
 - [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) This is also self paced, but it's complex and you may not finish it all in time today. If you can watch it on your own time, we very much recommend that. We will pick it up again later in the course.
 
+---
+
 ## Week 1 Day 2: Javascript crash course, types / variables, and conditionals:
 The nice thing about Udacity is that it's setup just like a real college course and you can actually get a "nanoDegree" for a LOT less than a full college degree would cost you. And a lot faster. We will just do one class but if you like it, you can go on on your own. Sign up for an account using your gmail / google account, then start the Intro to Javascript course from the link below. Again, this is self paced; go as fast as you can, stop and raise your hand if you have questions. If you get done with it, go on to the [object oriented Javascript](https://www.udacity.com/course/object-oriented-javascript--ud711) course listed under "See also". 
 - https://www.udacity.com/course/intro-to-javascript--ud803
@@ -83,11 +89,15 @@ This course is supposed to take 2 weeks, but I know from experience that you can
 
 > - Today, we need to complete lessons 1, 2, and 3. HURRY!
 
+---
+
 ## Week 1 Day 3: Javascript Loops and functions
 - https://www.udacity.com/course/intro-to-javascript--ud803
 > - Lessons 4 and 5.
 
 If you have time, watch more of [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
+
+---
 
 ## Week 1 Day 4: Javascript Arrays and Objects
 - https://www.udacity.com/course/intro-to-javascript--ud803
@@ -95,16 +105,28 @@ If you have time, watch more of [How to think like a computer](https://youtu.be/
 
 If you have time, watch more of [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
+---
+
 ## Week 1 Day 5: Javascript in DDE
 The key point about Javascript as applied to robotics, is that Javascript can't _pause_. There is no way to get a Javascript program to stop and wait for something to happen, then continue. All Javascript programs run straight through, then just end. Obviously, that's a problem when you need a program to send a message out to some other device (such as a web site or a motor on a robot arm) and wait for a response (data / web page, or a signal that the motor has moved to the desired angle) but it's also maybe a good thing (this can be argued, every language makes choices). Javascript was designed to run in a browser, and if the program has stopped running, because it's waiting for something, the browser is frozen. Humans don't like programs that freeze. And that applies to DDE as well. We don't want it to stop working, just because it's waiting for the robot to finish doing something. We don't want input / output operations to _block_ the operation of our programs. Javascript is a _non-blocking_ language and modern languages on moderns computers are blazingly fast. But input / output operations DO take time; lots of time compared to the speed of a program. Physical movement (e.g. of a robot arm) takes GOBS of time.
 
+---
+
+### Javascript Callbacks
 So how do we get around that? With callbacks. Callbacks are named or unnamed functions that are passed into a request that might take time. The request doesn't stop and wait, it just makes the request, and passes in the function, saying "Hey, [minion](https://medium.freecodecamp.org/javascript-callbacks-explained-using-minions-da272f4d9bcd), go do this and when you get done, run this function." Then the main program just goes on, or maybe that is the end of the function. 
 
 This is a really different way of writing programs, and it can feel really strange if you aren't used to it. Most programs are "synchronous" meaning they execute instructions one after the other, in sequence. Javascript is "asynchronous" meaning that callbacks can _fire_ whenever the IO operation is finished. And this can also be confusing because there is no way to know in what order the callbacks will happen. You have to be a little smarter about how you code things to account for all this. So if you set x to 1 write a function to add 10 to x, and another function to multiply x time 20, then you call both of them you can't really know if the result will be 220 or 30. ( (1 + 10) * 20 or 1 * 20 + 10 ). To see how that might be useful, think about having two Dexters working together, and DDE is controlling both of them. Sometimes Robot A can be working on something at the same time that Robot B is working to get more work done faster. Sometimes they can work separately, sometimes they have to cooperate; Robot A may need to stop until Robot B catches up. But most of the time, you just want Robot A to do one thing after another, waiting to start the next movement until after the current movement is completed.
 
+---
+
+### DDE Jobs
 So is there a way to just write a simple program in DDE that just tells the robot to carry out a sequence of operations, one after the other, while waiting for each to complete before going on to the next? Yes! It's called a Job. But to understand what a Job is, let's first think about how to do this list of blocking IO instructions, in sequence. You can seperate each instruction into a seperate function so they each operate without stopping and only dispatch one IO request. But you still need to stop and wait between instructions. We can build an array of instruction functions, where each entry in the array is a function with a single non-blocking procedure. And yes, arrays can hold functions just as easily as they hold numbers. We can dispatch one function from the array, and pass in the next function in the array as the callback to be executed when the first function finishes. Basically, we make a chain, and each link in the chain calls the next link when it's done. This is how we connect a really fast thing, to a really slow thing.
 
 That's what a Job is in DDE. The DoList is an array of instructions to control robots.
+
+---
+
+### Languages in Languages
 You could think of this set of instructions as its own little sub-language that is build on top of Javascript. Mostly
 these instructions are just JavaScript functions that you call with similar syntax to other JS function calls. And you can just write a JS function as an entry in a do list if you want to do something that's not explicitly provided 
 by an instruction. The instructions / functions are collected in a "do list" in the job, and are executed one at a time. 
@@ -113,7 +135,10 @@ and stops it if it is running. The color of the button indicates its status.
 
 - [Making a Job for a Robot](https://drive.google.com/open?id=0B6PCkmO9RJLJUzZJbGJZVGtHb3c) (video 35 min) 
 
-- Your first DDE program (self-paced study 30 min) At this point, you should have all the tools we need to write jobs, but this is a chance for you to see that you can write a job, and run it on the simulator, and even on the real robot. 
+---
+
+### Your first DDE program 
+(self-paced study 30 min) At this point, you should have all the tools we need to write jobs, but this is a chance for you to see that you can write a job, and run it on the simulator, and even on the real robot. 
 
 In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. Notice there are two different ways to move the arm. You can copy those lines, and add new positions for the arm to move into. The Dexter.move_all_joints instruction takes 5 joint angles. The Dexter.move_to instruction takes an array of 3 numbers, x, y, z, indicating the position that Dexter should move to in meters.
 
