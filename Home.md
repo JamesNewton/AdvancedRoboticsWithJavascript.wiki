@@ -63,21 +63,20 @@ robots and humans.
 > - "Basic Income" could theoretically redistribute wealth, but is politically (and even morally for some) unpopular. 
 > - When the "means of production" (the robots) are held in the hands of a few, ["democracy"](Defining-Democracy) or any form of government that is good for the governed, is improbable. If everyone owns a robot, people are freer to pursue their dreams and the pressure is off of government to redistribute wealth.
 
-- Dexter and [Ending Scarcity](https://youtu.be/JAiHGA_I-P4) (video 3 min) (discussion 15 min)
+Dexter and [Ending Scarcity](https://youtu.be/JAiHGA_I-P4) (video 3 min) (discussion 15 min)
 > - Putting a robot in the hands of every person could resolve this mechanized malediction. 
 > - Do you want to be a person with a robot making things for yourself, to sell or trade, or [John Henry](https://www.youtube.com/watch?v=VoRnce4nUAo)?
 
-- The Dexter Robot Arm. [Demos](https://youtu.be/t5glGbEb8d4) [Painting](https://www.facebook.com/ZSparkyThoughts/videos/214948589158880/) (video 8 min) (Live demo 10 min)
+The Dexter Robot Arm. [Demos](https://youtu.be/t5glGbEb8d4) [Painting](https://www.facebook.com/ZSparkyThoughts/videos/214948589158880/) (video 8 min) (Live demo 10 min)
 
 ---
 
-Making the things needed for a comfortable lifestyle is complex. To manage that
-complexity and the uncertainties of diverse manufacturing environments, we need
-to give our personal manufacturing robots the smarts to make small decisions.
-This is best done by writing programs to control the robots.
+### Programming
+Making the things needed for a comfortable lifestyle is complex. To manage that complexity and the uncertainties of diverse manufacturing environments, we need to give our personal manufacturing robots the smarts to make small decisions. This is best done by writing programs to control the robots.
 
 - Let's start learning to program a robot using [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video ~35 min)
 <BR>This is self paced instruction. Follow along with the video, going as fast or slow as is comfortable for you. Make sure you are understanding everything. Play parts that don't make sense over again. If you still have a question, raise your hand. Be sure to actually do what you are seeing in the video on your own computer. 
+
 - [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) This is also self paced, but it's complex and you may not finish it all in time today. If you can watch it on your own time, we very much recommend that. We will pick it up again later in the course.
 
 ---
