@@ -34,6 +34,7 @@ Because the class will have up to 20 students, it will be very important that yo
 - Is there some validation of a student as to how they get the certificate?
 
 ---
+name: week-1
 
 # Week 1
 ## Week 1 Day 1: Introductions:
