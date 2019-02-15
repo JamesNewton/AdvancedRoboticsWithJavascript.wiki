@@ -300,6 +300,20 @@ https://github.com/JamesNewton/HybridDiskEncoder/blob/master/encoderdisk.jscad
 - Fast
 - Fix
 
+### Fail
+Of course success is the goal, but success through luck is not reproducible. Failure along with success teaches us the reality of the world and allows us to better predict successful actions in the future. If you try something and luck out, you don't know WHY it worked. You can try to reproduce those exact conditions, but you don't know which conditions are important and which are not. 
+
+More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
+
+### First
+Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
+
+### Fast
+Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
+
+### Fix
+Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
+
 ## Week 3 Day 4: Intro to Machine Vision
 (we will also continue to debug and print end effectors)
 
