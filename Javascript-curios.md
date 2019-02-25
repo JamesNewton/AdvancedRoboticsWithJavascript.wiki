@@ -12,3 +12,7 @@ You can try these in the console of your browser while in debug mode, or eval th
 **`true == 1` and `false == 0`** so `true - true == false`. True and false are just numbers. Anything that comes out 0 is false, and anything that isn't zero is true. 
 
 ![JavaScript cheatsheet](https://github.com/iLoveCodingOrg/javascript-cheatsheet/blob/master/js-cheatsheet.png)
+
+See also:
+- https://stackoverflow.com/questions/762011/whats-the-difference-between-using-let-and-var-to-declare-a-variable-in-jav <BR>
+![var, let, const](https://scontent.fsan1-1.fna.fbcdn.net/v/t1.0-9/52757205_1934392933353403_6781349126652035072_n.jpg?_nc_cat=111&_nc_ht=scontent.fsan1-1.fna&oh=bf6fac6bb63949b4676e62a89a45f3dd&oe=5CF0D9ED)
