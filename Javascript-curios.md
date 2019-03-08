@@ -11,6 +11,21 @@ You can try these in the console of your browser while in debug mode, or eval th
 
 **`true == 1` and `false == 0`** so `true - true == false`. True and false are just numbers. Anything that comes out 0 is false, and anything that isn't zero is true. 
 
+### Advanced:
+
+Guess at the output of this script:
+````
+var x ={x:'x'},
+    y ={y:'y'},
+    z ={z:'z'};
+x[y] = 'y';
+x[z] = 'z';
+console.log(x[y]);
+````
+Nope, it prints out `z`. Why? Well, you have to think about the type of the variables. `{}` makes an object. And `[key]` creates an entry with the string representation of the key. For example, `x['y']='y'` actually does what you expect; x becomes `{x:'x', y:'y'}`. But take a look at `console.log(y.toString());`; that is what is being used to create the key: `[Object object]` because y is an object, and that is how Javascript converts objects to strings. So what x actually becomes is `{x:"x","[object Object]":"y"}` Note that you have to put `[Object object]` in quotes because it has a space in the middle, but the result is the same. So that is an object with a key of 'x' which has a value of 'x' and a key of '[Object object]' which has a value of 'y'. Now, when you do the `x[z] = 'z';` you are replacing the '[Object object]' keys value. So the result of that is `{x:"x","[object Object]":"z"}`
+
+***
+
 ![JavaScript cheatsheet](https://github.com/iLoveCodingOrg/javascript-cheatsheet/blob/master/js-cheatsheet.png)
 
 See also:
