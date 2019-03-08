@@ -1,5 +1,15 @@
 You can try these in the console of your browser while in debug mode, or eval them in DDE.
 
+**`true == 1` and `false == 0`** so `true - true == false`. True and false are just numbers. Anything that comes out 0 is false, and anything that isn't zero is true. Inside a computer, /everything/ is a number, even strings, or objects, or programs. Everything. The job of a language developer is to turn human ideas into numbers with the least surprise. Let's see how the developers of Javascript did:
+
+**`9 + "1"` returns `91` but `9 - "1"` returns `8`.** LOL. I love this one. This happens because the "+" operator has two different meanings to humans: Add and Concatenate. Add is just good old math adding 2 numbers. Concatenate is tacking one thing after another; like "9" + "1" is "91". So if "+" gets handed a number and a string, should it add or concatenate? Well... every number can be converted to a string, but not every string can be converted to a number, so... 9 gets converted to "9" and the "1" gets tacked on. But why the 8 as a result in the second case? Well, minus only knows how to subtract or negate numbers. So it tries to convert "1" to a number, and when that works, it continues and returns 8. Now, -'s other function is negate, so if you like you can do `9- -"1"` and get 10. But not `9 --"1"` because -- is decrement. By the way, `9 - "A"` or anything else that can't be converted to a number returns `NaN` ("Not A Number"). Best just use parseInt() or parseFloat(). e.g. `9 + parseInt("1")` will always get you 10. And `0.1 + parseFloat("0.2")` will... oh.. no it won't. LOL. See the next item:
+
+**`(0.1+0.5==0.6)` will return `true` but `(0.1+0.2==0.3)` will return `false`.** This actually makes perfect sense once you understand that computers do math in binary and humans read numbers in decimal. Converting from one to the other introduces small errors. And some values cause more errors than others. 0.2 is a really difficult value. `0.1+0.2` ends up becoming `0.30000000000000004` which is why it doesn't equal 0.3. This video does more to explain why: 
+<BR>https://www.youtube.com/watch?v=PZRI1IfStY0
+<BR>To get around this, you must round your answers. `Math.round((0.1+0.2)*1000)/1000` gives you 0.3
+
+**`[]+[]` returns `""`.** So 2 empty arrays become an empty string. This is because the "+" operator only knows how to work on two things: Numbers and strings. So when you hand it something else, it tries to convert it to a string. An empty array gets converted to an empty string, and two of them concatenated together are still empty. 
+
 **String.indexOf(substring) does not bool well** The indexOf method for a string object returns an integer value, starting from zero, indicating the beginning of the substring within the String object. If the substring is not found, a -1 is returned. If the substring matches the start of the string, 0 is returned, and so on. 
 
 You might try to use this to test if a substring is present in a string, but note that -1 is NOT false (only 0 is) so `text.indexOf("t")` is false if the first character in the string is "t" but true if the second (or following) character is "t" and it is true if "t" is not found in the string.
@@ -17,16 +27,7 @@ if (~strvar.indexOf(substring)) { //substring was found
 if (!~strvar.indexOf(substring)) { //substring was NOT found 
 ````
 
-**`(0.1+0.5==0.6)` will return `true` but `(0.1+0.2==0.3)` will return `false`.** This actually makes perfect sense once you understand that computers do math in binary and humans read numbers in decimal. Converting from one to the other introduces small errors. And some values cause more errors than others. 0.2 is a really difficult value. `0.1+0.2` ends up becoming `0.30000000000000004` which is why it doesn't equal 0.3. This video does more to explain why: 
-<BR>https://www.youtube.com/watch?v=PZRI1IfStY0
-
 **`Math.max()` returns `-Infinity` and `Math.min()` returns `Infinity`.** Seems a bit backwards huh? So first, you have to realize this is not how these were supposed to be used; something like `Math.max(1,2,3)` is more reasonable and does, in fact, return 3. But how do you write a program to find the maximum of a set of numbers? At some point, you need to have a line like `if (current_max < next_value) current_max = next_value;` right? And you call that for each value you get and the biggest one shakes out. But what value do you _start_ `current_max` off with? If you set it to 10, then called your function with 1, 2, 3 what would happen? So how about starting at zero? Well, `Math.max(-1,-2,-3)` will give you zero instead of -3 then. So you need to start with a REALLY small number... like... negative infinity. And if you don't pass it any numbers, it just returns that starting value. [A longer version](https://charlieharvey.org.uk/page/why_math_max_is_less_than_math_min)
-
-**`9 + "1"` returns `91` but `9 - "1"` returns `8`.** LOL. I love this one. This happens because the "+" operator has two different meanings: Add, and Concatenate. Add is just good old math adding 2 numbers. Concatenate is tacking one thing after another; like "9" + "1" is "91". So if "+" gets handed a number and a string, should it add or concatenate? Well... every number can be converted to a string, but not every string can be converted to a number, so... 9 gets converted to "9" and the "1" gets tacked on. But why the 8 as a result in the second case? Well, minus only knows how to subtract numbers. So it tries to convert "1" to a number, and when that works, it continues and returns 8. Now, -'s other function is negate, so if you like you can do `9- -"1"` and get 10. But not `9 --"1"` because -- is decrement. By the way, `9 - "A"` or anything else that can't be converted to a number returns `NaN` ("Not A Number"). Best just use parseInt() or parseFloat(). e.g. `9 + parseInt("1")` will always get you 10. 
-
-**`[]+[]` returns `""`.** So 2 empty arrays become an empty string. This is because the "+" operator only knows how to work on two things: Numbers and strings. So when you hand it something else, it tries to convert it to a string. An empty array gets converted to an empty string, and two of them concatenated together are still empty. 
-
-**`true == 1` and `false == 0`** so `true - true == false`. True and false are just numbers. Anything that comes out 0 is false, and anything that isn't zero is true. 
 
 ### Advanced:
 
