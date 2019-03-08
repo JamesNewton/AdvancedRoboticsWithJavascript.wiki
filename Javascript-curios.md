@@ -1,6 +1,6 @@
 You can try these in the console of your browser while in debug mode, or eval them in DDE.
 
-**String.indexOf(substring) does not bool well** The indexOf method for a string object returns an integer value indicating the beginning of the substring within the String object. If the substring is not found, a -1 is returned.
+**String.indexOf(substring) does not bool well** The indexOf method for a string object returns an integer value, starting from zero, indicating the beginning of the substring within the String object. If the substring is not found, a -1 is returned. If the substring matches the start of the string, 0 is returned, and so on. 
 
 You might try to use this to test if a substring is present in a string, but note that -1 is NOT false (only 0 is) so if   (text.indexOf("t")) is false if the first character in the string is "t" but true if the second (or following) character is "t" and it is true if "t" is not found in the string.
 ````Javascript
