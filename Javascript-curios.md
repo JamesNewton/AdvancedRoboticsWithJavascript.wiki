@@ -10,6 +10,14 @@ You can try these in the console of your browser while in debug mode, or eval th
 
 **`[]+[]` returns `""`.** So 2 empty arrays become an empty string. This is because the "+" operator only knows how to work on two things: Numbers and strings. So when you hand it something else, it tries to convert it to a string. An empty array gets converted to an empty string, and two of them concatenated together are still empty. 
 
+**value vs reference** variables have values. Some types of variables have a value which is a reference to another thing, which might have a name or not. For example: `x = 10` sets the value of x to 10. No worries. `y = x` sets y to the value x currently holds, so y is also 10. If we say `y = 20` then y is now 20, but x is still 10. No surprises.
+
+Lets try again with something less "primitive". `x = {value: 10}` sets the value of x to an address which references a new object, {} makes block objects, containing a label "value" which has the value 10. x.value is 10, but x "is" {value:10} or at least points to the thing that is. Now, `y = x` will show `y.value == 10` and y points to this {value:10} thing. But if we do `y.value = 20` and then look at x.value, we will find it has now become 20. Why? Because "thing" was only made once. Both x and y only pointed to it. There was only ever one .value and we changed it's value via y. We did NOT change y. 
+
+If we want a completely independent y from our x, we need to duplicate, or "clone" the object. And that, is a bloody nightmare:<br>
+https://stackoverflow.com/questions/728360/how-do-i-correctly-clone-a-javascript-object
+<br>But for general use in most cases, `y = JSON.parse(JSON.stringify(x))` is a good bet. [JSON is worth learning. ](https://www.json.org/)
+
 **String.indexOf(substring) does not bool well** The indexOf method for a string object returns an integer value, starting from zero, indicating the beginning of the substring within the String object. If the substring is not found, a -1 is returned. If the substring matches the start of the string, 0 is returned, and so on. 
 
 You might try to use this to test if a substring is present in a string, but note that -1 is NOT false (only 0 is) so `text.indexOf("t")` is false if the first character in the string is "t" but true if the second (or following) character is "t" and it is true if "t" is not found in the string.
