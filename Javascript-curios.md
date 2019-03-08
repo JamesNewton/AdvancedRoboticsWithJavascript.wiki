@@ -1,5 +1,22 @@
 You can try these in the console of your browser while in debug mode, or eval them in DDE.
 
+**String.indexOf(substring) does not bool well** The indexOf method for a string object returns an integer value indicating the beginning of the substring within the String object. If the substring is not found, a -1 is returned.
+
+You might try to use this to test if a substring is present in a string, but note that -1 is NOT false (only 0 is) so if   (text.indexOf("t")) is false if the first character in the string is "t" but true if the second (or following) character is "t" and it is true if "t" is not found in the string.
+````Javascript
+if ("test".indexOf("t")) {console.log("true")}
+undefined
+if ("test".indexOf("e")) {console.log("true")}
+true
+if ("test".indexOf("z")) {console.log("true")}
+true
+````
+Turns out when used with a number, the Tilde operator (bitwise not) effective does `~N => -(N+1)`. This expression evaluates to 0 only when `N == -1`. We can leverage this by putting ~ in front of the `indexOf(...)` function to do a boolean check if an item exists in a String or an Array.
+````Javascript
+if (~strvar.indexOf(substring)) { //substring was found 
+if (!~strvar.indexOf(substring)) { //substring was NOT found 
+````
+
 **`(0.1+0.5==0.6)` will return `true` but `(0.1+0.2==0.3)` will return `false`.** This actually makes perfect sense once you understand that computers do math in binary and humans read numbers in decimal. Converting from one to the other introduces small errors. And some values cause more errors than others. 0.2 is a really difficult value. `0.1+0.2` ends up becoming `0.30000000000000004` which is why it doesn't equal 0.3. This video does more to explain why: 
 <BR>https://www.youtube.com/watch?v=PZRI1IfStY0
 
