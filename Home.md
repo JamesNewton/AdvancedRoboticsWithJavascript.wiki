@@ -291,7 +291,19 @@ https://github.com/JamesNewton/HybridDiskEncoder/blob/master/encoderdisk.jscad
 
 
 ## Week 3 Day 2: Designing your end effector / starting to print
-**End Effectors** _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
+ _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
+
+#### End Effectors
+These are the things that actually contact objects in the world and (hopefully) get work done. The human analog is your fingers, but probably a better example is a tool held in your fingers because robots can often change their end effectors, in the same way you can change which tool you are holding. 
+
+#### Tool interface
+The thing at the end of the robot arm that holds an end effector. On the Dexter HD the tool interface is called the "SpanMount" and you can [download the STL file for it from Thingiverse](https://www.thingiverse.com/download:5594033). 
+
+![Dexter HD Tool Interface](https://cdn.thingiverse.com/renders/00/05/09/0f/7f/8fc3f282d7f24598f2e653b965b39de3_preview_featured.jpg)
+
+End effectors slid onto the tool interface over that diamond shaped rail in the center. The two small holes on the right hold a servo in place, and the shaft of the servo is centered over that large single hole on the right. On the servo shaft, a part called the "SpanDriver" ( [STL](https://www.thingiverse.com/download:5594001) ) is attached and comes up through that hole to make contact with the end effector. This can be made to slide into a slot in a part of the end effector to make it move. 
+
+#### Caleb's animation
 
 ## Week 3 Day 3: Printing  / debugging your end effector
 ### Iterative design: The 4 F's
