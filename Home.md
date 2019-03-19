@@ -2,7 +2,7 @@
 
 [Presentation](https://jamesnewton.github.io/class/presentAdvBotwJS.html), [Source](https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/wiki)
 
-This course is a serious and complex introduction to Robotics, automation, and the challenges of programming the real world. We will use Javascript as the primary language for all sections of the course because it happens to be the language of choice for the robot arm we will use, and because it has a wider application than probably any other language currently being used. The "Dexter" robotic arm from Haddington Dynamics will be available for demos and to test student programs. Students will learn to use Javascript to write programs that get data from the real world, describe motions, and design physical objects. By the end of the course, students will have completed a project of their own choosing, and demonstrated the ability to code reality.
+This course is a serious and complex introduction to Robotics, automation, and the challenges of programming the real world. We will use Javascript as the primary language for all sections of the course because it happens to be the language of choice for the robot arm we will use, and because it has a wider application than probably any other language currently being used. The "Dexter" robotic arm from [Haddington Dynamics](http://www.hdrobotic.com) will be available for demos and to test student programs. Students will learn to use Javascript to write programs that get data from the real world, describe motions, and design physical objects. By the end of the course, students will have completed a project of their own choosing, and demonstrated the ability to code reality.
 
 ---
 
