@@ -40,9 +40,10 @@ You know when your parents tell you that everything is going to be ok, but then 
 [More Reward Hacking](https://www.youtube.com/watch?v=46nsTFfsBuc)
 - Another way to hack the utility function is to keep it from observing what's wrong in the world. "What do you mean? Of course I already got you tea!" This is commonly used by politicians. "How can there be global warming, if I'm cold?", "Fake News!", "The American people do not want a handout!".
 - [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) is an adage named after economist Charles Goodhart, which has been phrased by Marilyn Strathern as "When a measure becomes a target, it ceases to be a good measure." You can give students a test, and get a pretty good idea of what they have learned. But if you then use that to decide if they pass or fail, advance and graduate or repeat and drop out, then they will try to cheat. Or just study how to take tests.[^](https://blog.prepscholar.com/what-do-sat-scores-measure-iq-income)
-<br><br>More than that, if the person affected by the measure has more Empowerment, they are more likely to pervert the measure. Ranking teachers based on their students test scores leads to teachers teaching the test, and ignoring those parts of the course which are not checked by the test questions. 
+<br><br>More than that, if the person affected by the measure has more Empowerment, they are more likely to pervert the measure. Ranking teachers based on their students test scores leads to teachers teaching the test, and ignoring those parts of the course which are not checked by the test questions. Ranking schools that way leads to them kicking out low performing students to raise the schools averages. 
 <br><br>So a smart general AI is very likely to be able to hack it's reward (utility) function. Even small AI's have done this already.
 - And a smart enough AI can probably just find a way to directly change the system measuring how well it's achieving it's goal. e.g. it can just adjust the utility function to always return max reward. This is called "wireheading" after the idea that you could put a wire in your head that stimulates the pleasure center all the time and just feel good without having to do anything. In humans, the real version is drug addiction. In robots, its a lot easier to just reconnect a wire. 
 
-
+[What can we do about reward hacking?](https://www.youtube.com/watch?v=13tZ9Yia71c)
+- well... 
 
