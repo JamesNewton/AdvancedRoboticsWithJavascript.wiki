@@ -22,15 +22,15 @@ You know when your parents tell you that everything is going to be ok, but then 
 [Avoiding Negative Side Effects](https://www.youtube.com/watch?v=lqJUIqZNzP8&list=PLqL14ZxTTA4fEp5ltiNinNHdkPuLK4778&index=2&t=0s)
 - The Robot needs to have _exactly_ the same value for everything in it's complex environment that you do. Can you specify every value for every possible thing in the environment.
 - It's easier to tell the Robot to just NOT change anything, or at least, to change as little as it can, while still reaching it's goal. 
-- But then it will try to minimize ALL change to the world. It needs to understand how the world would have changed if it did nothing, and then change the world as little as possible from THAT change. 
-- What if the smallest possible change allows something bad to happen. e.g. "I could save the world, but that would be a huge change from where it's headed".
-- Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the change. But what if it can accomplish it's goal and still not change the world? e.g. "My goal is to cure cancer, but all the people who will live now need to get sick and die anyway."
-- Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh?
+- But then it will try to minimize ALL change to the world, even changes that had nothing to do with it's own actions. e.g. It might not kill people to make tea, but it also doesn't like people moving around. And people don't move if they are dead. 
+- It needs to understand how the world would have changed if it did nothing, and then change the world as little as possible from THAT change. But what if the smallest possible change allows something bad to happen. e.g. "I could save the world, but that would be a huge change from where it's headed".
+- Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the cost of the change to reach the goal. But what if it can accomplish it's goal and still not change the world? e.g. "I'll make a type of tea that makes him thirsty, so he still wants tea." or "My goal is to cure cancer, but all the people who will live now need to get sick and die anyway."
+- Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh? Just describe the entire world. We might as well try to copy all our values into the Robot. 
 
 [Empowerment](https://www.youtube.com/watch?v=gPtsgTjyEj4)
 - Maybe AI systems would be safer if they avoid gaining too much control over their environment? What if we tell the AI to accomplish the goal, but in doing so, have as little control over the environment as possible. e.g. Don't take actions that could possibly have large consequences. 
 - But a Robot can reduce it's ability to make changes, by just destroying anything it could change. You know that feeling when you realize that you could knock over a priceless statue if you stumble, and you almost want to just knock it over to get away from that fear?
-- Or it could just make your cup of tea, and then kill itself. 
+- Or it could just make your cup of tea, and then kill itself so it can't make any more changes.
 
 [Reward Hacking](https://www.youtube.com/watch?v=92qDfT8pENs)
 - Remember the "STOP" button problem? There is an opposite issue: What if your robot can cheat? Maybe it can make the utility function _think_ it's reached the goal without actually reaching the goal. In real life, it might be pretty hard to write a perfect utility function. I mean, how does the robot really know it's gotten you a good cup of tea? What if the Robot just convinces itself that it has? Image rec NN systems have this problem now. [^](https://www.youtube.com/watch?v=jhOu5yhe0rc)
