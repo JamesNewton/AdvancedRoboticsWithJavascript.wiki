@@ -22,6 +22,8 @@ Things we might cover if there is time:
 - It's easier to tell the Robot to just NOT change anything, or at least, to change as little as it can, while still reaching it's goal. 
 - But then it will try to minimize ALL change to the world. It needs to understand how the world would have changed if it did nothing, and then change the world as little as possible from THAT change. 
 - What if the smallest possible change allows something bad to happen. e.g. "I could save the world, but that would be a huge change from where it's headed".
+- Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the change. Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh?
+
 
 
 
