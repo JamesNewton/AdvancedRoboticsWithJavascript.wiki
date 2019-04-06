@@ -32,6 +32,9 @@ You know when your parents tell you that everything is going to be ok, but then 
 - But a Robot can reduce it's ability to make changes, by just destroying anything it could change. You know that feeling when you realize that you could knock over a priceless statue if you stumble, and you almost want to just knock it over to get away from that fear?
 - Or it could just make your cup of tea, and then kill itself. 
 
-
+[Reward Hacking](https://www.youtube.com/watch?v=92qDfT8pENs)
+- Remember the "STOP" button problem? There is an opposite issue: What if your robot can cheat? Maybe it can make the utility function _think_ it's reached the goal without actually reaching the goal. In real life, it might be pretty hard to write a perfect utility function. I mean, how does the robot really know it's gotten you a good cup of tea? What if the Robot just convinces itself that it has? Image rec NN systems have this problem now. [^](https://www.youtube.com/watch?v=jhOu5yhe0rc)
+- As AI systems become smarter, they will be better at cheating, no matter what goal they are given. "These are not the droids you're looking for." And they can always get a higher reward at lower cost (less change) with a cheat. 
+- But, of course, we would eventually figure out they were cheating... so the highest reward is to 1. figure out how to never be turned off and 2. cheat. And we are back to being dead with lots of tea. 
 
 
