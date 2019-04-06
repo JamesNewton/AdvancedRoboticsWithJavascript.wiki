@@ -22,8 +22,13 @@ Things we might cover if there is time:
 - It's easier to tell the Robot to just NOT change anything, or at least, to change as little as it can, while still reaching it's goal. 
 - But then it will try to minimize ALL change to the world. It needs to understand how the world would have changed if it did nothing, and then change the world as little as possible from THAT change. 
 - What if the smallest possible change allows something bad to happen. e.g. "I could save the world, but that would be a huge change from where it's headed".
-- Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the change. Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh?
+- Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the change. But what if it can accomplish it's goal and still not change the world? e.g. "My goal is to cure cancer, but all the people who will live now need to get sick and die anyway."
+- Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh?
 
+[Empowerment](https://www.youtube.com/watch?v=gPtsgTjyEj4)
+- Maybe AI systems would be safer if they avoid gaining too much control over their environment? What if we tell the AI to accomplish the goal, but in doing so, have as little control over the environment as possible. e.g. Don't take actions that could possibly have large consequences. 
+- But a Robot can reduce it's ability to make changes, by just destroying anything it could change. You know that feeling when you realize that you could knock over a priceless statue if you stumble, and you almost want to just knock it over to get away from that fear?
+- Or it could just make your cup of tea, and then kill itself. 
 
 
 
