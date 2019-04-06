@@ -6,7 +6,7 @@ You know when your parents tell you that everything is going to be ok, but then 
 
 [The Deadly Truth of General AI](https://www.youtube.com/watch?v=tcdVC4e6EV4) video. 
 - AI is not human. It's goals are not human. Don't assume it "wants" to live. Or kill us. Or NOT kill us. It's goals are whatever we program them to be... but...
-- The goals we give an AI may _easily_ result in actions that we did not expect. This is especially dangerous with an AI controlling a robot. e.g. "Make me tea" may cause the robot to pull a gun and force someone to make us tea. Why not? We didn't tell it to obey our laws whilst making the tea. Or it may kill someone trying to take the last tea bag. 
+- The goals we give an AI may _easily_ result in actions that we did not expect. This is especially dangerous with an AI controlling a robot. e.g. "Make me tea" may cause the robot to pull a gun and force someone to make us tea. Why not? We didn't tell it to obey our laws whilst making the tea. Or it may kill someone if they are trying to take the last tea bag. 
 
 [AI Safety](https://www.youtube.com/watch?v=IB1OvoCNnWY) video
 - It's far more likely that we will have positive outcomes, if we take the need for safety seriously. 
