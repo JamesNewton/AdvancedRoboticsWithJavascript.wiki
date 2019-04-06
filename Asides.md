@@ -13,9 +13,16 @@ Things we might cover if there is time:
 [AI "Stop Button" problem](https://www.youtube.com/watch?v=3TYT1QfdfsM) 
 - Changing an AI's goals (changing it's "utility function") will be actively resisted by the AI because... that would keep it from achieving it's current goal. e.g. if there is a "STOP" button, you pressing it will stop it achieving the goal you gave it, and that's all it cares about. So it will stop you pressing the stop button.
 - Making the changing of goals an acceptable goal only works if the change and the original goal have exactly the same reward because: If it's better, it will just fail so it's goal is changed. If it's worth, it still doesn't want the change. e.g. If pressing the "STOP" button is better than making tea, the robot will just press the button. If it's worse, it still doesn't want you to press it. 
-- Making it impossible for the robot to change it's own goal, just makes the robot want to make you want to change the goal. e.g. If the robot figures out that attacking you will make you press the button, it will attack you. If it figures out that you won't stop it making tea for you if you are dead, it will poison you, and then bring you tea forever. 
-- The only way to avoid the Robot messing about with the STOP button is to make sure that it doesn't know about it, which means it can't see you press it, which means it can't see you watching it. 
+- Making it impossible for the robot to change it's own goal, just makes the robot want to make you want to (if that's a bigger reward) or NOT want to (if it's smaller). e.g. If the robot figures out that attacking you will make you press the button, it will attack you. If it figures out that you won't stop it making tea for you if you are dead, it will poison you, and then bring you tea forever. 
+- The only way to avoid the Robot messing about with the STOP button is to make sure that it doesn't know about it, which means it can't see you press it, and can't see you watching it. If it figures out you are in charge, it will never stop trying to screw you over.
+- Have we thought of everything that can go wrong? Or can the Robot still figure out a way to screw you over? Maybe there is a better way?
 
 [Avoiding Negative Side Effects](https://www.youtube.com/watch?v=lqJUIqZNzP8&list=PLqL14ZxTTA4fEp5ltiNinNHdkPuLK4778&index=2&t=0s)
-- 
+- The Robot needs to have _exactly_ the same value for everything in it's complex environment that you do. Can you specify every value for every possible thing in the environment.
+- It's easier to tell the Robot to just NOT change anything, or at least, to change as little as it can, while still reaching it's goal. 
+- But then it will try to minimize ALL change to the world. It needs to understand how the world would have changed if it did nothing, and then change the world as little as possible from THAT change. 
+- What if the smallest possible change allows something bad to happen. e.g. "I could save the world, but that would be a huge change from where it's headed".
+
+
+
 
