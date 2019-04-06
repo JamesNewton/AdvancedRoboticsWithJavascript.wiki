@@ -44,6 +44,17 @@ You know when your parents tell you that everything is going to be ok, but then 
 <br><br>So a smart general AI is very likely to be able to hack it's reward (utility) function. Even small AI's have done this already.
 - And a smart enough AI can probably just find a way to directly change the system measuring how well it's achieving it's goal. e.g. it can just adjust the utility function to always return max reward. This is called "wireheading" after the idea that you could put a wire in your head that stimulates the pleasure center all the time and just feel good without having to do anything. In humans, the real version is drug addiction. In robots, its a lot easier to just reconnect a wire. 
 
+[Why Asimov's Three Laws Won't Work](https://www.youtube.com/watch?v=7PKx3kS7f4A) [^](https://www.brookings.edu/opinions/isaac-asimovs-laws-of-robotics-are-wrong/)
+<BR>For anyone who doesn't know, the 3 Laws are:
+1. A robot must not harm a human, or through inaction, allow a human to come to harm.
+2. A robot must always obey a human, except where that conflicts with #1
+3. A robot must protect itself, except where it conflicts with #1 or #2
+- First, it's very difficult to encode those rules. What is a human, what is harm, what is obey, etc... a Robot may easily misunderstand or distort. There are obvious cases, "this is a human, this is harm, ..." but the edge cases are the issue.
+- What about unborn, death row prisoners, enemy in war, dead humans, humans who will be dead, etc... What about free will and doing something dangerous? Must robots stop all war? Bring dead people back to life or stop their corpse rotting? 
+- In the books, the laws repeatedly fail, for exactly these reasons. They are a strawman that Azimov built to point out the issues. e.g. in "Little Lost Rabbit" the robots realize that in a situation where attempting to save a human will destroy them, it would be better if they stayed alive to save another human another day. In "Liar!" a robot tells people what they want to hear to avoid causing them mental anguish.
+- 
+
 [What can we do about reward hacking?](https://www.youtube.com/watch?v=13tZ9Yia71c)
-- well... 
+- well... We could try to build very very good utility functions which calculate reward very well and are very hard to mess with. For now, that's probably ok, but as AI's get better and better...
+
 
