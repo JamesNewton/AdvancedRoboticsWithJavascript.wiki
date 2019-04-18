@@ -39,6 +39,8 @@ typeof(typeof(12)) is "string". Because "number" is a string. And the typeof 12 
 
 **`Math.max()` returns `-Infinity` and `Math.min()` returns `Infinity`.** Seems a bit backwards huh? So first, you have to realize this is not how these were supposed to be used; something like `Math.max(1,2,3)` is more reasonable and does, in fact, return 3. But how do you write a program to find the maximum of a set of numbers? At some point, you need to have a line like `if (current_max < next_value) current_max = next_value;` right? And you call that for each value you get and the biggest one shakes out. But what value do you _start_ `current_max` off with? If you set it to 10, then called your function with 1, 2, 3 what would happen? So how about starting at zero? Well, `Math.max(-1,-2,-3)` will give you zero instead of -3 then. So you need to start with a REALLY small number... like... negative infinity. And if you don't pass it any numbers, it just returns that starting value. [A longer version](https://charlieharvey.org.uk/page/why_math_max_is_less_than_math_min)
 
+** `'cat' && 'dog'` ** what does that return? Why? How might that be useful?
+
 ### Advanced:
 
 Guess at the output of this script:
