@@ -46,7 +46,7 @@ typeof(typeof(12)) is "string". Because "number" is a string. And the typeof 12 
 `'cat' || 'dog'` what does that return? Why? How might that be useful?
 
 hints: && is logical AND which needs to know that both values are true. || is logical OR and doesn't need to know the second value if the first is true. 'cat' and 'dog' both evaluate to true. 
-- `var attrib = obj && obj.attribute || 'default'`
+- `var attrib = obj && obj.subobject && obj.subobject.attribute || 'default'` if attribute is just one level down, use `var attrib = obj ? obj.attribute : 'default'`
 - `var thing = getThing(parameter) || reporterror(message)` Keeps the focus on the expected action but still handles occasional errors. e.g.
 - `var contents = fs.open('filename') || process.exit(1)` (actually only useful in node)
 
