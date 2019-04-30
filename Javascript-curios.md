@@ -68,5 +68,6 @@ Nope, it prints out `z`. Why? Well, you have to think about the type of the vari
 ![JavaScript cheatsheet](https://github.com/iLoveCodingOrg/javascript-cheatsheet/blob/master/js-cheatsheet.png)
 
 See also:
+- http://codingstorytime.com/ An excellent set of stories that teach Javascript by <a href="https://www.facebook.com/moyarich">Moya Penniless</a>
 - https://stackoverflow.com/questions/762011/whats-the-difference-between-using-let-and-var-to-declare-a-variable-in-jav <BR>
 ![var, let, const](https://scontent.fsan1-1.fna.fbcdn.net/v/t1.0-9/52757205_1934392933353403_6781349126652035072_n.jpg?_nc_cat=111&_nc_ht=scontent.fsan1-1.fna&oh=bf6fac6bb63949b4676e62a89a45f3dd&oe=5CF0D9ED)
