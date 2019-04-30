@@ -64,3 +64,6 @@ You know when your parents tell you that everything is going to be ok, but then 
 - well... We could try to build very very good utility functions which calculate reward very well and are very hard to mess with. For now, that's probably ok, but as AI's get better and better...
 
 
+## Programming Games
+
+- https://codecombat.com
