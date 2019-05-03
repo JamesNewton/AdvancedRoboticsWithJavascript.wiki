@@ -121,7 +121,7 @@ This is a really different way of writing programs, and it can feel really stran
 ### DDE Jobs
 So is there a way to just write a simple program in DDE that just tells the robot to carry out a sequence of operations, one after the other, while waiting for each to complete before going on to the next? Yes! It's called a Job. But to understand what a Job is, let's first think about how to do this list of blocking IO instructions, in sequence. You can seperate each instruction into a seperate function so they each operate without stopping and only dispatch one IO request. But you still need to stop and wait between instructions. We can build an array of instruction functions, where each entry in the array is a function with a single non-blocking procedure. And yes, arrays can hold functions just as easily as they hold numbers. We can dispatch one function from the array, and pass in the next function in the array as the callback to be executed when the first function finishes. Basically, we make a chain, and each link in the chain calls the next link when it's done. This is how we connect a really fast thing, to a really slow thing.
 
-That's what a Job is in DDE. The DoList is an array of instructions to control robots.
+That's what a Job is in DDE. The `do_list` is an array of instructions to control robots.
 
 ---
 
