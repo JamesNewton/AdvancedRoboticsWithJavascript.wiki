@@ -7,7 +7,7 @@ It's a mistake to assume a general AI would care about things we care about; in 
 
 And as AI's become faster and deeper and "smarter", figuring out how to order them to NOT do any of the bad things becomes increasingly difficult and success (without side effects) becomes increasingly unlikely. We have seen many times that children raised by apparently loving parents grow to become mass murderers or worse. But they were all limited by human intelligence... and AI's will not be.
 
-For more on this critical topic, see: [AISafety]
+For more on this critical topic, see: [AISafety](AISafety)
 
 ## Programming Games
 
