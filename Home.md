@@ -138,21 +138,26 @@ and stops it if it is running. The color of the button indicates its status.
 
 ### do_list as a Queue
 
-Now... Do NOT think of the do_list as a program. It technically _is_ a program, but it doesn't include a lot of the things we expect a program to have. 
-- There is no way to return values from the instructions in the form `var variable = functionCall(parameter)` like you can in regular Javascript. However, instructions on the do list CAN affect the state of the job, or global variables, or whatever. 
-- The do_list is "self modifying" in the sense that instructions (like function calls) can add items to the do_list by returning instructions. The returned instructions are inserted into the do_list just after the function. Most languages don't allow self modification
-- The do_list can't really do conditional statements, except via function calls and self modification. There is a `go_to` and a `loop` and the loop can accept a conditional statement, but that is just a fixed number of times to loop or a call to a function which returns true, false, or a number. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in it you test the condition, then return the instructions it should execute. You can label a point in the queue and then goto that label. 
-- The "world" state as modified by the do_list is available after the job completes. Most programs destroy all internal state variables when they end. You can go back and inspect the Job, and see it's final state, including the final do_list.
+Don't think of the do\_list as a program. It technically _is_ a program, but it doesn't include a lot of the things we expect: 
+- There is no way to return values from the instructions in the form `var variable = functionCall(parameter)` like regular Javascript. However, instructions on the do list CAN affect the state of the job, global variables, etc... 
+- The do\_list is "self modifying". Instructions (like function calls) can add items to the do\_list by returning them. The returned instructions are inserted into the do\_list just after the function. Most languages don't allow self modification
 
-The do_list is really a queue. A list of instructions to do. functions can be on the queue ("execute this function when it's turn comes up") and they can return more instructions to put on the queue. 
+---
+
+### do_list as a Queue (continued)
+
+- The do\_list can't really do conditional statements, except via function calls and self modification. There is a `go_to` and a `loop` and the loop can accept a conditional statement, but that is just a fixed number of times to loop or a call to a function which returns true, false, or a number. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in it you test the condition, then return the instructions it should execute. You can label a point in the queue and then goto that label. 
+- The "world" state as modified by the do\_list is available after the job completes. Most programs destroy all internal state variables when they end. You can go back and inspect the Job, and see it's final state, including the final do\_list.
+
+The do\_list is really a queue. A list of instructions to do. functions can be on the queue ("execute this function when it's turn comes up") and they can return more instructions to put on the queue. 
 
 ---
 
 ### DDE Job Workflow
 
 So the basic workflow is:
-- Queue up some instructions for the robot to do on the do_list of a Job.
-- Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the do_list queue. Those new instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or goto other points in the queue.
+- Queue up some instructions for the robot to do on the do\_list of a Job.
+- Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the do\_list queue. Those new instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or goto other points in the queue.
 
 ---
 
