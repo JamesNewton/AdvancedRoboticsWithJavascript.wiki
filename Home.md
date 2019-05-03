@@ -123,6 +123,16 @@ So is there a way to just write a simple program in DDE that just tells the robo
 
 That's what a Job is in DDE. The `do_list` is an array of instructions to control robots.
 
+Now... Do NOT think of the do_list as a program. It technically _is_ a program, but it doesn't have a lot of the things we expect a program to have. 
+- There is no way to return values. Instructions on the do list can affect the state of the job, or global variables, or whatever, but they can't return values. 
+- The do_list can't really do conditional statements. There is a go_to and a loop and the loop can accept a conditional statement, but that is either just a fixed number of times to loop or a call to a function which returns true, false, or a number. So the _function_ is a program, not the loop instruction on the do_list.
+
+The do_list is really a queue. A "stack" of instructions to do. functions can be on the queue ("execute this function when it's turn comes up") and they can return more instructions to put on the queue. 
+
+So the basic workflow is:
+- Queue up some instructions for the robot to do.
+- Call a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the queue. Those instructions can be other functions, which will be executed when they come around on the queue. 
+
 ---
 
 ### Languages in Languages
