@@ -121,7 +121,7 @@ This is a really different way of writing programs, and it can feel really stran
 ### DDE Jobs
 So is there a way to just write a simple program in DDE that just tells the robot to carry out a sequence of operations, one after the other, while waiting for each to complete before going on to the next? Yes! It's called a Job. But to understand what a Job is, let's first think about how to do this list of blocking IO instructions, in sequence. You can seperate each instruction into a seperate function so they each operate without stopping and only dispatch one IO request. But you still need to stop and wait between instructions. We can build an array of instruction functions, where each entry in the array is a function with a single non-blocking procedure. And yes, arrays can hold functions just as easily as they hold numbers. We can dispatch one function from the array, and pass in the next function in the array as the callback to be executed when the first function finishes. Basically, we make a chain, and each link in the chain calls the next link when it's done. This is how we connect a really fast thing, to a really slow thing.
 
-That's what a Job is in DDE. The `do_list` is an array of instructions to control robots.
+That's what a Job is in DDE. The `do_list` part of the `Job` is an array of instructions to command the robots.
 
 ---
 
@@ -136,12 +136,12 @@ and stops it if it is running. The color of the button indicates its status.
 
 ---
 
-### do_list vs program
+### do_list as a Queue
 
 Now... Do NOT think of the do_list as a program. It technically _is_ a program, but it doesn't include a lot of the things we expect a program to have. 
-- There is no way to return values from the instructions. Instructions on the do list can affect the state of the job, or global variables, or whatever, but they can't return values in the form `var variable = functionCall(parameter)`. 
+- There is no way to return values from the instructions in the form `var variable = functionCall(parameter)` like you can in regular Javascript. However, instructions on the do list CAN affect the state of the job, or global variables, or whatever. 
 - The do_list is "self modifying" in the sense that instructions (which can be function calls) can add additional items to the do_list. Functions do this by returning instructions. The returned instructions are inserted into the do_list just after the function. Self modification is generally not a characteristic of programs in most languages.
-- The do_list can't really do conditional statements, except via function calls and self modification. There is a go_to and a loop and the loop can accept a conditional statement, but that is either just a fixed number of times to loop or a call to a function which returns true, false, or a number. So the _function_ is returning a value, not the loop instruction on the do_list. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in the function you test the condition, then return the instructions it should execute as a result. 
+- The do_list can't really do conditional statements, except via function calls and self modification. There is a go_to and a loop and the loop can accept a conditional statement, but that is either just a fixed number of times to loop or a call to a function which returns true, false, or a number. So the _function_ is returning a value, not the loop instruction on the do_list. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in the function you test the condition, then return the instructions it should execute as a result. You can label a point in the queue and then goto that label. 
 - The "world" state as modified by the do_list is available even after the job completes. Most programs destroy all internal state variables when they end. This is a nice feature because you can go back and inspect the Job, and see it's final state, including the final do_list.
 
 The do_list is really a queue. A list of instructions to do. functions can be on the queue ("execute this function when it's turn comes up") and they can return more instructions to put on the queue. 
@@ -151,8 +151,8 @@ The do_list is really a queue. A list of instructions to do. functions can be on
 ### DDE Job Workflow
 
 So the basic workflow is:
-- Queue up some instructions for the robot to do.
-- Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the queue. Those instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or goto other points in the queue.
+- Queue up some instructions for the robot to do on the do_list of a Job.
+- Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the do_list queue. Those new instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or goto other points in the queue.
 
 ---
 
