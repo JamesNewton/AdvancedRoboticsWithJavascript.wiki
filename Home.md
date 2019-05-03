@@ -35,8 +35,42 @@ Because the class will have up to 20 students, it will be very important that yo
 
 ---
 ## Week 1 Day 1: Introductions:
-- Robots, Automation, and Jobs. 
+- Robots, Automation, Humans, and Jobs. 
 > - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. The process of using robots to do tasks previously done by humans is called "Automation". 
+
+Automation moves jobs from human to robot. We do that by programming, and connecting that program to the real world. 
+
+---
+
+## History:
+
+1804. [Jacquard loom](https://en.wikipedia.org/wiki/Jacquard_loom) by Joseph Marie Jacquard is the first to use punched cards to direct the machine. First "programming" job created. 
+
+1840's [Chuck Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) conceives of the "Analytical Engine", to be programmed by punch card, and "Touring Complete" for the printing of mathematical tables. [Ada Lovelace](https://en.wikipedia.org/wiki/Ada_Lovelace) documents it, publishes the first computer program, and hacks the machine to show it could generate music and do other more interesting things.
+
+1922 [Kathleen Booth](https://en.wikipedia.org/wiki/Kathleen_Booth) writes the first assembly language, to change human readable instructions into the numbers machines can execute.
+
+---
+
+### History: 50s and 60s
+
+1954 [John Backus](https://en.wikipedia.org/wiki/John_Backus) leads a team at IBM to develop the first commercially available high level language, FORTRAN: FORmula TRANslation. As the name implies, it focused on math.
+
+1950's ["Amazing" Grace_Hopper](https://en.wikipedia.org/wiki/Grace_Hopper) writes the first linker (enabling programs to be written in sections) and gives us the first general purpose computer language, COBOL: COmmon Business Oriented Language. 
+
+1958 [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)) invents LISP: LISt Processor, which heavily influenced the underlying engine of Javascript.
+
+1960's [Margaret Hamilton](https://en.wikipedia.org/wiki/Margaret_Hamilton_(scientist)) leads the software team for the Apollo II (first landing on the moon) and saves that landing by insisting on the inclusion of a process monitor to catch overloads caused by incorrect operation by the Astronauts. She is the first to advocate for software development to be considered a profession.
+
+---
+
+### History: 1970 and the Internet
+
+1970's [Tim Berners-Lee](https://en.wikipedia.org/wiki/Tim_Berners-Lee) invents the World Wide Web. Three women later solve the problems required to make it actually work. [Radia_Perlman](https://en.wikipedia.org/wiki/Radia_Perlman) solved network routing, [Sally_Floyd](https://en.wikipedia.org/wiki/Sally_Floyd) managed network congestion issues, and [Elizabeth_J._Feinler](https://en.wikipedia.org/wiki/Elizabeth_J._Feinler) guided the development of ARPANET, whois, DNS, RFC's and other infrastructure which became the modern internet. 
+
+1970's "SmallTalk" a message based, object oriented programming language is developed at Xerox PARC by Alan Kay, Dan Ingalls, Adele Goldberg, Ted Kaehler, Scott Wallace, and others.
+
+1995 "Javascript" (which is not Java) is added to Netscape Navigator (which later grows to become FireFox). It is based on Scheme (based on LISP), Self (based on SmallTalk), and only _looks_ like Java. Sort of. 
 
 ---
 
