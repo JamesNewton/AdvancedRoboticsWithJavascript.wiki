@@ -16,24 +16,16 @@
 
 [AI "Stop Button" problem](https://www.youtube.com/watch?v=3TYT1QfdfsM) (20 min, skip?)
 - Changing an AI's goals (changing it's "utility function") will be actively resisted by the AI because... that would keep it from achieving it's current goal. e.g. if there is a "STOP" button, you pressing it will stop it achieving the goal you gave it, and that's all it cares about. So it will stop you pressing the stop button, if it can.
-
 - The changing of its goal will only be acceptable to an AI if the change and the original goal have exactly the same reward because: If check is the higher reward, it will just fail in it's current goal so it's goal is changed. If change is a lower reward, it still doesn't want the change. e.g. If pressing the "STOP" button is better than making tea, the robot will just press the button. If it's worse, it won't want you to press it. 
-
 - Making it impossible for the robot to change it's own goal just makes the robot want to make you want to change it (if that's a bigger reward) or make you NOT want to change it (if it's smaller). e.g. If the robot figures out that attacking you will make you press the button, it will attack you. If it figures out that you won't stop it making tea for you if you are dead, it will poison you, and then bring you tea forever. 
-
 - The only way to avoid the Robot messing about with the STOP button is to make sure that it doesn't know about it, which means it can't see you press it, and can't see you watching it. If it figures out you are in charge, it will never stop trying to screw you over. But it's going to figure it out at some point. You made it smart right? And you wondered why you never see God. 
 
-[Avoiding Negative Side Effects](https://www.youtube.com/watch?v=lqJUIqZNzP8)
-- For the AI to stop trying to mess with you, it needs to have _exactly_ the same reward value for everything in it's environment that you do. Can you specify every value for every possible thing in the environment.
-
-- It's easier to tell the Robot to just NOT change anything, or at least, to change as little as it can, while still reaching it's goal. 
-
+[Avoiding Negative Side Effects](https://www.youtube.com/watch?v=lqJUIqZNzP8) "Don't change anything"
+- The basic problem is that we've given the AI ONE goal, or a few goals, and we haven't told it anything about the value of other things in the world. By not telling it to care about everything else, we've told it to NOT care about anything else. 
+- For the AI to do exactly what you would do, it needs to have _exactly_ the same reward value for everything in it's environment that you do. Can you specify every value for every possible thing in the world? It would be easier to tell the Robot to just NOT change anything, or at least, to change as little as it can, while still reaching it's goal. 
 - But then it will try to minimize ALL change to the world, even changes that had nothing to do with it's own actions. e.g. It might not kill people to make tea, but it also doesn't like people moving around. And people don't move if they are dead. 
-
 - It needs to understand how the world would have changed if it did nothing, and then change the world as little as possible from THAT change. But what if the smallest possible change allows something bad to happen. e.g. "I could save the world, but that would be a huge change from where it's headed".
-
 - Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the cost of the change to reach the goal. But what if it can accomplish it's goal and still not change the world? e.g. "I'll make a type of tea that makes him thirsty, so he still wants tea." or "My goal is to cure cancer, but all the people who will live now need to get sick and die anyway."
-
 - Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh? Just describe the entire world. We might as well try to copy all our values into the Robot. 
 
 [Empowerment](https://www.youtube.com/watch?v=gPtsgTjyEj4)
