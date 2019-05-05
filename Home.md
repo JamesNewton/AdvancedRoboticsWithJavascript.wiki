@@ -70,7 +70,7 @@ Automation moves jobs from human to robot. We do that by programming, and connec
 
 1970's "SmallTalk" a message based, object oriented programming language is developed at Xerox PARC by Alan Kay, Dan Ingalls, Adele Goldberg, Ted Kaehler, Scott Wallace, and others.
 
-1995 "Javascript" (which is not Java) is added to Netscape Navigator (which later grows to become FireFox). It is based on Scheme (based on LISP), Self (based on SmallTalk), and only _looks_ like Java. Sort of. 
+1995 "Javascript" (which is not Java) is added to Netscape Navigator (which later grows to become FireFox). It is based on Scheme (based on LISP), Self (based on SmallTalk), and only _looks_ like Java. Sort of. Originally interpreted, it is now JIT (Just In Time) compiled.
 
 ---
 
