@@ -20,9 +20,11 @@ If we have a bunch of points, taken from real world data, and we write a program
 
 This is called [Linear Regression](http://techref.massmind.org/techref/method/ai/LinearRegresion.htm) and it's the first step in understanding Machine Learning.
 
+- http://techref.massmind.org/techref/method/ai/LinearRegresion.htm
+
 ## Neural Nets
 
-Neural Networks use Regression to train a slightly more complex formula which also makes predictions based on it's inputs. Instead of one X, there are many X's and each has it's own m. But let's change the letter from "m" to "w" for "Weight". Like:
+[Neural Networks](http://techref.massmind.org/techref/method/ai/NeuralNets.htm) use Regression to train a slightly more complex formula which also makes predictions based on it's inputs. Instead of one X, there are many X's and each has it's own m. But let's change the letter from "m" to "w" for "Weight". Like:
 
 Y = w<sub>1</sub>X<sub>1</sub> + w<sub>2</sub>X<sub>2</sub> ... + b
 
@@ -33,6 +35,7 @@ And we connect many of these formulas, each called a node, together to form a ne
 ![](https://cdn-images-1.medium.com/max/1200/1*QVIyc5HnGDWTNX3m-nIm9w.png)
 
 - http://playground.tensorflow.org Watch a neural net train and design one that can learn faster / better.
+- http://techref.massmind.org/techref/method/ai/NeuralNets.htm How NN work and how to write them.
 
 
 # Demos
