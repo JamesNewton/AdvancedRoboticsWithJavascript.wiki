@@ -58,7 +58,7 @@ Automation moves jobs from human to robot. We do that by programming, and connec
 
 1950's ["Amazing" Grace_Hopper](https://en.wikipedia.org/wiki/Grace_Hopper) writes the first linker (enabling programs to be written in sections) and gives us the first general purpose computer language, COBOL: COmmon Business Oriented Language and the first compiler. She is also known for having coined the terms "bug" and "debugging" after finding a literal bug (a moth) in an early electro-mechanical computer. 
 
-1958 [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist) ) invents LISP: LISt Processor, which heavily influenced the underlying engine of Javascript.
+1958 [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist) ) invents LISP: (LISt Processor, (which heavily influenced languages (including the underlying engine of Javascript))).
 
 1960's [Margaret Hamilton](https://en.wikipedia.org/wiki/Margaret_Hamilton_(scientist) ) leads the software team for the Apollo II (first landing on the moon) and saves that landing by insisting on the inclusion of a process monitor to catch overloads caused by incorrect operation by the Astronauts. She is the first to advocate for software development to be considered a profession.
 
