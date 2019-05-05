@@ -54,9 +54,9 @@ Automation moves jobs from human to robot. We do that by programming, and connec
 
 ### History: 50s and 60s
 
-1954 [John Backus](https://en.wikipedia.org/wiki/John_Backus) leads a team at IBM to develop the first commercially available high level language, FORTRAN: FORmula TRANslation. As the name implies, it focused on math.
+1954 [John Backus](https://en.wikipedia.org/wiki/John_Backus) leads a team at IBM to develop the first commercially available high level language, FORTRAN: FORmula TRANslation. As the name implies, it focused on math. At that time it was an "interpreted" language, meaning that each command had machine code associated which was run when that command was recognized. It was later converted to a compiler where the high level language is all converted to low level machine code before running
 
-1950's ["Amazing" Grace_Hopper](https://en.wikipedia.org/wiki/Grace_Hopper) writes the first linker (enabling programs to be written in sections) and gives us the first general purpose computer language, COBOL: COmmon Business Oriented Language. 
+1950's ["Amazing" Grace_Hopper](https://en.wikipedia.org/wiki/Grace_Hopper) writes the first linker (enabling programs to be written in sections) and gives us the first general purpose computer language, COBOL: COmmon Business Oriented Language and the first compiler. She is also known for having coined the terms "bug" and "debugging" after finding a literal bug (a moth) in an early electro-mechanical computer. 
 
 1958 [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist) ) invents LISP: LISt Processor, which heavily influenced the underlying engine of Javascript.
 
