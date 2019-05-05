@@ -65,6 +65,31 @@ Nope, it prints out `z`. Why? Well, you have to think about the type of the vari
 
 ***
 
+### Challenges
+
+Write a function that takes in an array of strings and returns an English list. e.g.
+````Javascript
+console.log(englishList(["one","two","three","four"])) // "one, two, three and four"
+console.log(englishList(["one","two","three"])) // "one, two and three"
+console.log(englishList(["one","two"])) // "one and two"
+console.log(englishList(["one"])) // "one"
+console.log(englishList([])) // ""
+````
+
+One possible answer (there are many ways to do this)
+````Javascript
+function englishList(a) {
+  if (a.length>1)
+    return a.slice(0,-1).join(", ")+" and "+a[a.length-1]
+  return a.join()
+  }
+````
+- Note that `slice` with a negative second parameter stops that many characters from the end.
+- Why is there no '{' or '}' after the `if`? It would work fine with them, why does it work without? Why leave them off?
+
+***
+
+
 ![JavaScript cheatsheet](https://github.com/iLoveCodingOrg/javascript-cheatsheet/blob/master/js-cheatsheet.png)
 
 See also:
