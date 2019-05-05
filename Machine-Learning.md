@@ -21,6 +21,7 @@ If we have a bunch of points, taken from real world data, and we write a program
 This is called [Linear Regression](http://techref.massmind.org/techref/method/ai/LinearRegresion.htm) and it's the first step in understanding Machine Learning.
 
 - http://techref.massmind.org/techref/method/ai/LinearRegresion.htm
+- http://www.code-in-javascript.com/linear-regression-in-javascript/
 
 ## Neural Nets
 
