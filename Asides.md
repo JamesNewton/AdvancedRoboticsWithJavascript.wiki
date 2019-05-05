@@ -1,5 +1,9 @@
 Things we might cover if there is time:
 
+## Machine Learning
+
+Machine Learning is a subset of Artificial Intelligence, focused on the slightly smaller goal of making machines learn things without human intervention. But really, it's about AI. 
+
 ## AI safety
 As [computers get more and more powerful](https://en.wikipedia.org/wiki/Moore%27s_law#/media/File:Moore%27s_Law_Transistor_Count_1971-2016.png), the chance of developing (on purpose or accidentally) an AI (Artificial Intelligence) with the ability to process at or above the general reasoning ability of the average human becomes more and more likely. But it won't be human, and that is VERY important to understand. It will not have human goals. It would be a huge mistake to assume that an AI would want what we want. Don't assume it "wants" to live. Or wants to kill us. Or NOT kill us. It's goals are whatever we program them to be... but...
 
