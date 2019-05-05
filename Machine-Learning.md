@@ -22,6 +22,7 @@ This is called [Linear Regression](http://techref.massmind.org/techref/method/ai
 
 - http://techref.massmind.org/techref/method/ai/LinearRegresion.htm
 - http://www.code-in-javascript.com/linear-regression-in-javascript/
+- https://github.com/Tom-Alexander/regression-js
 
 ## Neural Nets
 
