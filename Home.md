@@ -72,7 +72,7 @@ Automation moves jobs from human to robot. We do that by programming, and connec
 
 1995 "Javascript" (which is not Java) is added to Netscape Navigator (which later grows to become FireFox). It is based on Scheme (based on LISP), Self (based on SmallTalk), and only _looks_ like Java. Sort of. Originally interpreted, it is now JIT (Just In Time) compiled.
 
-Note: You may have noticed a surprising number of women making significant advances, especially in the very early days of programming: First program, first assembly language, first compiled language, saving the Apollo landing, fixing the net, etc... Women are very much ignored and written out of history. We throw away half our brain power by doing that. Read about [Women in Computing](https://en.wikipedia.org/wiki/Women_in_computing) and support girls / females in tech jobs if you want our country to excel.
+Note: You may have noticed a surprising number of women making significant advances, especially in the very early days of programming: First program, first assembly language, first compiled language, saving the Apollo landing, fixing the net, etc... Women are very much ignored and written out of history. We throw away half our brain power by doing that. Read about [Women in Computing](https://en.wikipedia.org/wiki/Women_in_computing) and support girls / females in tech jobs if you want our country to excel. **Sexism in any form will NOT be tolerated in this class!**
 
 ---
 
