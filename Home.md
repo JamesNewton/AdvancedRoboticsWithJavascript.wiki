@@ -297,7 +297,7 @@ Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, 
 
 ### Kinematics: Advanced Jobs
 
-Write a job using move_to and run it in the simulator. Post that to your github repo. Extra points if you use a variable (hint: array) to store a basic position and then add or subtract from that to move around that place. E.g. Imagine you are programming a Dexter inside a claw machine. Store the XYZ position of a "prize", then move_to a position _above_ the prize, open the gripper (this can be just a comment), move down to the prize, close the gripper, then move up above it again to clear the other objects, and finally move over to the position of the "chute" where you open the claw to dump the prize for pickup by the user. 
+Write a job using move\_to and run it in the simulator. Post that to your github repo. Extra points if you use a variable (hint: array) to store a basic position and then add or subtract from that to move around that place. E.g. Imagine you are programming a Dexter inside a claw machine. Store the XYZ position of a "prize", then move_to a position _above_ the prize, open the gripper (this can be just a comment), move down to the prize, close the gripper, then move up above it again to clear the other objects, and finally move over to the position of the "chute" where you open the claw to dump the prize for pickup by the user. 
 
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
