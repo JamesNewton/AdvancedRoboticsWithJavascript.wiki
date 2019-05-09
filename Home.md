@@ -277,7 +277,7 @@ When you add more joints (instead of sliding segments) and work in 3D it gets a 
 Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, direction, config)` wait a minute... what is "direction" and "config"? 
 
 **config** For most points within the reachability of Dexter, there are multiple ways in which Dexter can get there. For example, This picture shows all the ways Dexter might get to the same point (on the sloped face of the grey cube).
-<BR><img src="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/docs/Configurations.png?raw=true">
+<BR><img src="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/docs/Configurations.png?raw=true" height=357 width=367>
 <BR>There is also a [(really big) version that shows them all separated](https://raw.githubusercontent.com/cfry/dde/master/doc/coor_images/Configurations.png). `config` helps you specify your preference as to how Dexter configures its joints to get to the indicated x, y, z. There are 3 independent boolean values to determining this configuration. They are:
 - **base-rotation** LEFT means J1, the base joint has a negative value, ie it is to the right if you are facing Dexters front. Looking down from the top at Dexter this would mean its rotated counter clockwise. The opposite direction is RIGHT or clockwise.
 - **J3-position** Joint 3 can be thought of as Dexter's elbow. The elbow can be either UP i.e. away from the table or DOWN, closer to the table.
@@ -369,6 +369,12 @@ Goals:
 
 ## Week 3 Day 1: Javascript to make physical objects: OpenJSCAD.org
 
+3D printing is changing the world. In the past, making a low cost plastic part was stupidly expensive. Now we can print almost anything we want in a few hours while we do something else. The most difficult part is envisioning the part and describing it to the computer. _"Until you can teach a subject, you do not truly understand it."_
+
+There are many ways to get the design of a physical object into a computer. Most people use CAD programs which depend on mouse clicks and drags to draw the object on the screen. In this section, we will discover that programming can also describe physical objects. Javascript programming, in fact. And a 3D printer is nothing more than a robot. 
+
+---
+
 ### Making objects that can be 3D printed: Avoid Supports
 - **Avoid supports** by: 1. Branching out at 45 degrees, 2. Bridge overhangs between two supports, 3. Orienting part for printing. FDM printers can't extrude in the air, they have to have something under them to support the hot plastic. But they can overhang a little bit, so you can work out into the air at about 45 degrees (half the filament on the edge, the other half in the air). If you need more than that, the slicer software will have to print a breakaway part up from the bottom (or from whatever is under that point) to support your part. Those waste plastic, leave a mark when you break them away, and slow down the print. It's often best to just build in your own 45 degree support. "All strength comes from triangles." Or you can setup the part so there are structures on either side, and the filament can be strung or "bridge" between them. Or turn the part so it can be printed from the (new) bottom up. e.g. Turn the "T" on it's side.<br>![](https://www.onshape.com/hs-fs/hubfs/Blog_Assets/Top_5_Tips_for_Designing_for_3D_printing/image03.png?width=960&name=image03.png)
 <br>Another option is to break the part up into multiple parts that are printed flat, then joined together after printing.
@@ -450,18 +456,26 @@ End effectors slid onto the tool interface over that diamond shaped rail in the 
 - Fast
 - Fix
 
-### Fail
+---
+
+### Iterative design: The 4 F's: Fail
 Of course success is the goal, but success through luck is not reproducible. Failure along with success teaches us the reality of the world and allows us to better predict successful actions in the future. If you try something and luck out, you don't know WHY it worked. You can try to reproduce those exact conditions, but you don't know which conditions are important and which are not. 
 
 More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
 
-### First
+---
+
+### Iterative design: The 4 F's: First
 Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
 
-### Fast
+---
+
+### Iterative design: The 4 F's: Fast
 Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
 
-### Fix
+---
+
+### Iterative design: The 4 F's: Fix
 Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
 
 ---
