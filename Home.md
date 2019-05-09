@@ -195,6 +195,9 @@ So the basic workflow is:
 - Queue up some instructions for the robot to do on the do\_list of a Job.
 - Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the do\_list queue. Those new instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or goto other points in the queue.
 
+Extra: If you have time, this is a really good video / article about the recent changes to JavaScript which make it easier to write programs that wait for things:<BR> 
+https://tylermcginnis.com/async-javascript-from-callbacks-to-promises-to-async-await/
+
 ---
 
 ### Your first DDE program 
@@ -202,30 +205,43 @@ So the basic workflow is:
 
 In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. Notice there are two different ways to move the arm. You can copy those lines, and add new positions for the arm to move into. The Dexter.move_all_joints instruction takes 5 joint angles. The Dexter.move_to instruction takes an array of 3 numbers, x, y, z, indicating the position that Dexter should move to in meters.
 
-**Units:** Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexters full reach. A tenth of a meter (e.g. 0.1) is about 4 inches which is about the length of your finger. A hundredth of a meter (e.g. 0.01) called a "centimeter"  is a about a half inch (actually closer to 0.4 inches) or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
+---
+
+### Units:
+Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexters full reach. A tenth of a meter (e.g. 0.1) is about 4 inches which is about the length of your finger. A hundredth of a meter (e.g. 0.01) called a "centimeter"  is a about a half inch (actually closer to 0.4 inches) or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
 
-Extra: If you have time, this is a really good video / article about the recent changes to JavaScript which make it easier to write programs that wait for things:<BR> 
-https://tylermcginnis.com/async-javascript-from-callbacks-to-promises-to-async-await/
+---
 
 # Week 2 
 _Note: This is a 3 day week._
 ## Week 2 Day 1: Debugging
-Debugging Javascript _TODO: Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
+
+---
+
+### Debugging Javascript
 1. Understand the code
+- bad documentation. Bad docs are a bug and they cause bugs! Report / fix bad documentation. Including your own comments in your code.
+- wrong algorithm. 
+- sloppy additions (not fully understanding the existing code before you change it)
+
+---
+
+### Common Bugs in Javascript
+
 2. Common bugs:
 - "==" is not "=". `if (a = 'one')` _assigns_ 'one' to a and is True. `if (a == 'one')` _compaires_ a to 'one' returning true or false. To avoid this mistake, always put the constant first in a comparison. e.g. `if ('one' = a)` will throw an error, catching your mistake. 
 - Mismatched parentheses. It's easy to forget a closing `)` or `}` or to get them in the wrong order. And it can be VERY difficult to find once you have messed it up. Use the highlighting feature: Click on the opening or closing character, and look for the highlight of the matching one. If it isn't where you expect, check inside that block.
 - 0 index vs 1 index. Arrays in Javascript are indexed from ZERO not ONE. The "first" item in an array is at array[0]
 - Things that look like each other. . vs , and : vs ;. rn vs m. Lint helps. Careful slow reading is also good.
 
-3. Sources of bugs
-- bad documentation. It's a bug and it causes bugs! Report / fix bad documentation. Including your own comments in your code.
-- wrong algorithm. 
-- sloppy additions.
+Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (30 min)_ 
 
-Tools in DDE to help debug
+---
+
+### Debugging Jobs in DDE
+
 - Lint: Little red marks and underlines in the editor window. A little over active. But can help when you can't see the error yourself
 - Eval selected part. (don't select a part if you want to eval the entire thing). Won't help if the thing you eval depends on other things that haven't been defined in the part you are evaling.
 - `out()` You can wrap this around just about anything to see what it's returning. e.g. To see what `i+1` actually is in:
@@ -237,34 +253,60 @@ Tools in DDE to help debug
 
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
 
-In DDE, select File / New, then go to Jobs / Insert example... / and then go through each of the sample jobs. Skip the serial port example, as you don't have an Arduino or other USB connected device to talk to. On each sample, make some small change and post your version of it to your github repo. If your change causes a problem, see if you can fix it. (45 min)
+---
+
+## Practice Bugging and Debugging
+
+In DDE, select File / New, then go to Jobs / Insert example... / and then go through each of the sample jobs. Skip the serial port example, as you don't have an Arduino or other USB connected device to talk to. On each sample, make some small change and post your version of it to your github repo. If your change causes a problem, see if you can fix it. If your change doesn't cause a problem, make a note on how you could have caused a problem. (Self paced study, 45 min)
+
+---
 
 ## Week 2 Day 2: Writing an Advanced Job and Running it on Dexter
 
-*Kinematics* We tend to think of our world in 3 dimensions. X, Y, and Z called cartesian coordinates. Which way is Z? Which way is X? or Y? Any way you want them to be. But a common convention is that Z is up / down, X is right / left, and Y is out / back. But Dexter, and other robotic arms of the anthropomorphic type, have joints that can only move through angles. So we have to convert XYZ to Joint Angles, J1, J2, J3, J4, and J5. 
+### Kinematics
+We tend to think of our world in 3 dimensions. X, Y, and Z called cartesian coordinates. Which way is Z? Which way is X? or Y? Any way you want them to be. But a common convention is that Z is up / down, X is right / left, and Y is out / back. But Dexter, and other robotic arms of the anthropomorphic type, have joints that can only move through angles. So we have to convert XYZ to Joint Angles, J1, J2, J3, J4, and J5. 
 
 For only one joint, in only 2 dimensions, it's not too hard; it's called [Rectangular to Polar conversion](https://www.youtube.com/watch?v=u_BOn-q7KGs) and you can try this function in DDE: `function r2p(x, y) { return [Math.hypot(x, y), Math.atan(x / y) * (180 / Math.PI)] }`. E.g. `out(r2p(4,5))` Results in a desired length of 5 and an angle of 36.87 degrees. So if we could expand or contract the length of an arm segment, we could figure out how to get to any 2d point with one joint.
 
 When you add more joints (instead of sliding segments) and work in 3D it gets a LOT more complex. If you have time you can watch this video about [a 2 joint arm's kinematics](https://robotacademy.net.au/lesson/inverse-kinematics-for-a-2-joint-robot-arm-using-algebra/). A 5 joint arm like Dexter uses [rather complex code](https://github.com/cfry/dde/blob/0b19a506c68e1de111676db1867b1b0ffd20e631/math/Kin.js#L1201). If you want to write Kinematics, don't drop math classes!
 
+---
+
+### Kinematics: Direction
+
 Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, direction, config)` wait a minute... what is "direction" and "config"? 
 
 **config** For most points within the reachability of Dexter, there are multiple ways in which Dexter can get there. For example, This picture shows all the ways Dexter might get to the same point (on the sloped face of the grey cube).
 <BR><img src="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/docs/Configurations.png?raw=true">
-<BR>There is also a [(really big) version that shows them all seperated](https://raw.githubusercontent.com/cfry/dde/master/doc/coor_images/Configurations.png). `config` helps you specify your preference as to how Dexter configures its joints to get to the indicated x, y, z. There are 3 independent boolean values to determining this configuration. They are:
+<BR>There is also a [(really big) version that shows them all separated](https://raw.githubusercontent.com/cfry/dde/master/doc/coor_images/Configurations.png). `config` helps you specify your preference as to how Dexter configures its joints to get to the indicated x, y, z. There are 3 independent boolean values to determining this configuration. They are:
 - **base-rotation** LEFT means J1, the base joint has a negative value, ie it is to the right if you are facing Dexters front. Looking down from the top at Dexter this would mean its rotated counter clockwise. The opposite direction is RIGHT or clockwise.
 - **J3-position** Joint 3 can be thought of as Dexter's elbow. The elbow can be either UP i.e. away from the table or DOWN, closer to the table.
 - **J4 Position** Joint 4 can be thought of as Dexter's wrist. It can be pointing either IN, towards the base, or OUT, away from the base.
 
+---
+
+### Kinematics: Direction
 **Direction** controls what direction the last part of the arm is pointing. It will be at X, Y, Z, but should it be pointing straight down? [0, 0, -1] does that. Or should it be pointed out? [0, 1, 0] does that. Or maybe you want it pointed in? [0, -1, 0]. See how it works? It's an _extra_ XYZ on top of the main one, but limited to just 0, 1, or -1 to indicate direction, but not position. You can also use an array of 2 values, which will be used as pitch and roll angles, but be careful not to use 90 as _both_ of the angles because it will cause a "singularity"
 
+---
+
+### Kinematics: Singularity
 **Singularity** This word is used to mean exactly the opposite of what you would think. "Singular" means there is only one, that it is unique, and special. Just like each of you. "Always remember, you are unique... just like everyone else." but "Singularity" is defined as "a point at which a function takes an infinite value" and it means that there is more than one way to get to the point. If you specify [90,90] there are an infinite number of ways to get to that direction.
 
+---
+
+### Kinematics: Advanced Jobs
+
+Write a job using move_to and run it in the simulator. Post that to your github repo. Extra points if you use a variable (hint: array) to store a basic position and then add or subtract from that to move around that place. E.g. Imagine you are programming a Dexter inside a claw machine. Store the XYZ position of a "prize", then move_to a position _above_ the prize, open the gripper (this can be just a comment), move down to the prize, close the gripper, then move up above it again to clear the other objects, and finally move over to the position of the "chute" where you open the claw to dump the prize for pickup by the user. 
+
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
+
+---
 
 ## Week 2 Day 3: Finding a Problem Dexter can Solve
 _TODO: What can Dexter NOT do and what are the main limiting factors? Putting bounds on Dexter's current usefulness vs future usefulness._ [Post Scarcity Life](https://www.whycantwe.org/post-scarcity-life) may provide some ideas.
 
+---
 
 ### Current Limitations of Robotic systems. 
 [A few fun fails](https://www.youtube.com/watch?v=b1tc6OMGmOQ)
@@ -272,13 +314,29 @@ _TODO: What can Dexter NOT do and what are the main limiting factors? Putting bo
 - Manipulating many different types of objects in any orientation is easy for humans, but robots typically have to be re-trained / re-programmed for each type of object and will fail if the object isn't oriented as expected.
 - As you learned about Kinematics, figuring out which pose to use to reach for an object can be challenging for a robot. Humans generally don't have any problems planning a path to reach around things and through things. Place a penny on a desk. The penny describes a point in 3 space. While sitting in you chair, you can reach that point either from ABOVE the desk or below. But if the desk is "in the way" then above the desk becomes the better option. Really simple (to us) concepts like that become very difficult to program into a robot.
 
-**Accuracy vs Precision** Accuracy: If you average all your attempts, how well they center on the target. Precision: How close your attempts come to the same point, even if that point is nowhere near the target. This video makes it very clear:
+---
+
+### Accuracy vs Precision
+*Accuracy:* If you average all your attempts, how well they center on the target. 
+
+*Precision:* How close your attempts come to the same point, even if that point is nowhere near the target. This video makes it very clear:
 [What's the difference between accuracy and precision? - Matt Anticole](https://www.youtube.com/watch?v=hRAFPdDppzs)
 
 Dexter has fantastic precision. Which is even ["load adaptive"](https://www.youtube.com/watch?v=OuJmxC54G1c). Dexter's Accuracy is less impressive, but not bad. 
 
-**Stiffness vs Compliance** Stiffness is how much an object resists deformation in response to an applied force. Compliance is the opposite. Dexter has very little inherent "stiffness", but can sense deformation and resist it with great precision.
+---
 
+### Stiffness vs Compliance
+
+*Stiffness* is how much an object resists deformation in response to an applied force. 
+
+*Compliance* is the opposite. When a force is applied, a compliant object will move to limit the force.
+
+Dexter has very little inherent "stiffness", but can sense deformation and resist it with great precision.
+
+---
+
+### Dexter Can / Can't
 Can Dexter (for each discuss why and why not):
 - Make art? [^](https://twitter.com/vanarman/status/1052442883452821505) [^](http://www.cloudpainter.com/blog/2018/8/8/tysons-corner-solo-exhibition-and-robot-art-installation) Can it make _unique_ art? (hint: `Math.random()`) Can it make _customized_ art? (hint: variables, dialog boxes, data files)
 - Operate a camera?
@@ -290,6 +348,8 @@ Can Dexter (for each discuss why and why not):
 - Reproduce itself? Print a motor and wind it's coils? Run cables? 3D print parts? Assemble a Dexter?
 
 **Homework:** What problem can you solve with Dexter and an End Effector?
+
+---
 
 # Week 3 
 
@@ -305,21 +365,32 @@ Goals:
 - To make a Job that accomplishes an automation goal.
 - End up with a "demo" that they can show family and friends.
 
+---
 
 ## Week 3 Day 1: Javascript to make physical objects: OpenJSCAD.org
 
-### Making objects that can be 3D printed
+### Making objects that can be 3D printed: Avoid Supports
 - **Avoid supports** by: 1. Branching out at 45 degrees, 2. Bridge overhangs between two supports, 3. Orienting part for printing. FDM printers can't extrude in the air, they have to have something under them to support the hot plastic. But they can overhang a little bit, so you can work out into the air at about 45 degrees (half the filament on the edge, the other half in the air). If you need more than that, the slicer software will have to print a breakaway part up from the bottom (or from whatever is under that point) to support your part. Those waste plastic, leave a mark when you break them away, and slow down the print. It's often best to just build in your own 45 degree support. "All strength comes from triangles." Or you can setup the part so there are structures on either side, and the filament can be strung or "bridge" between them. Or turn the part so it can be printed from the (new) bottom up. e.g. Turn the "T" on it's side.<br>![](https://www.onshape.com/hs-fs/hubfs/Blog_Assets/Top_5_Tips_for_Designing_for_3D_printing/image03.png?width=960&name=image03.png)
 <br>Another option is to break the part up into multiple parts that are printed flat, then joined together after printing.
+
+---
+
+### Making objects that can be 3D printed: Filament Issues
 - **Account for the spread of the filament.** Have a "fudge" variable that is added to make all interior spaces a little wider and subtracted from the exterior. Be sure to use it anywhere that you need precision. Then you can adjust your print by changing that fudge value until it exactly compensates for the amount the filament is being squished. 
 - **Slow down narrow, tall, objects.** Anything that prints two quickly won't have time to cool and harden before the next layer is applied. Some slicers are smart enough to pause between layers, some have settings you can add for this ("minimum layer time") but if that isn't possible, you can add another object; either a duplicate if you need two, or a simple "tower" so that the print head has to go back and forth between the two for each layer, which slows it down.
 - **Know your filament width** The nozzle in the print head extrudes plastic at some fixed diameter. If you design a part with sections that are narrower than that, they won't print. If you have parts that are smaller than 2 filament diameters, you are only going to get one. 
 
-### OpenJSCAD.org
+---
+
+### OpenJSCAD.org "Programming Reality"
 http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
 - **Primitives** (`square()`, `cube()`, `circle()`, `cylinder()`, `sphere()`) _Note: square and cube should really be rectangle and cuboid as the sides don't have to be the same length_
 - **Transformations** (`translate()`, `rotate()`, `scale()`) Parameter is typically `[X,Y,Z]` e.g. `const ellipse = circle().scale([1,2,1])` or `const log = cylinder().rotate([0,90,0])`
 - **Combinations** (`union() {shapes, ...}`, `difference() {starting_shape, subtracted_shape, ...}`, `intersection() {shapes...}`)
+
+---
+
+### OpenJSCAD.org: Parametric
 - **Parameters** You can setup a "control panel" to easily change things via sliders, input fields, etc... by adding a function called `getParameterDefinitions` as follows:
 
 ````
@@ -339,6 +410,9 @@ function main(params) {
 }
 ````
 
+---
+
+### OpenJsCad.org: Examples
 All of this is at:<br>
 https://openjscad.org/dokuwiki/doku.php?id=jscad_quick_reference
 <br>As we go through the examples, DO type them in and see what they do. Instead of just `const rect = square()` change the return statement to return the item. e.g. `return rect`.
@@ -350,6 +424,7 @@ https://openjscad.org/#https://raw.githubusercontent.com/JamesNewton/HybridDiskE
 <br>actually opens this file for editing<br>
 https://github.com/JamesNewton/HybridDiskEncoder/blob/master/encoderdisk.jscad
 
+---
 
 ## Week 3 Day 2: Designing your end effector / starting to print
  _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
@@ -360,11 +435,13 @@ These are the things that actually contact objects in the world and (hopefully) 
 #### Tool interface
 The thing at the end of the robot arm that holds an end effector. On the Dexter HD the tool interface is called the "SpanMount" and you can [download the STL file for it from Thingiverse](https://www.thingiverse.com/download:5594033). 
 
+---
+
 ![Dexter HD Tool Interface](https://cdn.thingiverse.com/renders/00/05/09/0f/7f/8fc3f282d7f24598f2e653b965b39de3_preview_featured.jpg)
 
 End effectors slid onto the tool interface over that diamond shaped rail in the center. The two small holes on the right hold a servo in place, and the shaft of the servo is centered over that large single hole on the right. On the servo shaft, a part called the "SpanDriver" ( [STL](https://www.thingiverse.com/download:5594001) ) is attached and comes up through that hole to make contact with the end effector. This can be made to slide into a slot in a part of the end effector to make it move. 
 
-#### Caleb's animation
+---
 
 ## Week 3 Day 3: Printing  / debugging your end effector
 ### Iterative design: The 4 F's
@@ -387,18 +464,26 @@ Make small, incremental, steps towards the larger goal. Failing fast means you c
 ### Fix
 Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
 
+---
+
 ## Week 3 Day 4: Intro to Machine Vision
 (we will also continue to debug and print end effectors)
 
 Believe it or not, Javascript in the browser is more than fast enough to do machine vision [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html). Your computers may not have webcams, but you can use still pictures as sources to do images processing. 
 
+---
+
 To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Don't be confused... light is coming from that point and going off in many different directions, but only one ray comes from that point, and manages to go all the way down the tube to our sensor. All the other rays of light from that point are wasted; we don't sense them. 
 
 We could move the tube around to see light from all the different points and so build up an image. Each tube and sensor measuring one point of light from the world would generate a single **pic**ture **el**ement aka pixel. ("Pickel" was taken, "Pictel" was hard to say.) We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. Then _only_ the light from points at the top will fall on sensors at the bottom. Our sensors can be made smaller and smaller to increase resolution, but they must be very sensitive. Again, that point is the source of many rays of light, but only one makes it through the pinhole to the sensor.
 
+---
+
 <img src="https://raw.githubusercontent.com/JamesNewton/AdvancedRoboticsWithJavascript/master/docs/pinhole-vs-lens.png">
 
 To improve the amount of light we collect from each point, we can use a lens. When a ray of light reaches a lens, like the one in your eye, or a camera, it is deflected slightly. The deflection is different, depending on where the ray of light strikes the lens. Rays on the outside are defected more, those near the center, less. If you think about rays of light from a point, the ones that hit the outside of the lens, and the inside, will all end up on the same sensor. Of course, the disadvantage is that they only _focus_ or hit the correct sensor, when the lens is the right distance from the sensors. 
+
+---
 
 Between all the pixels and colors, each image includes a stunning amount of data. Quite often, we don't need all that to get our work done, and having too much information slows us down. So we can modify the images to remove unneeded data. We can also modify the pictures to highlight important data. 
 
@@ -408,9 +493,11 @@ In DDE, we can open a picture and convert it from color to grey. To see this in 
 
 Modify the program to convert the picture to black and white, instead of just Grey. Post your program in your github repo. 
 
-The concept of contrast,
-the concept (high level) of SIMPLIFY to derive value ie
-REMOVE data unitl you get to the very minimal amount that
+---
+
+### The concept of contrast,
+The concept (high level) of SIMPLIFY to derive value ie
+REMOVE data until you get to the very minimal amount that
 you need to get a job done (we don't need, color, heck
 we don't even need gray scale, we just need b&w.
 Then we can 'read a pixel value (and get back "true or false" (while or black).
@@ -427,21 +514,44 @@ a background and a "with object in it" algorithm that
 you and I discussed way back when. We can call the DDE
 fn that does this.
 
+---
+
 - DDE Machine Vision Examples
 
+---
+
+
 ## Week 3 Day 5: Printing / Machine Vision examples
+
+---
+
 
 # Week 4
 
 ## Week 4 Day 1: Define the problem to be solved (how the arm needs to move)
 
+---
+
+
 ## Week 4 Day 2: First version of the job
+
+---
+
 
 ## Week 4 Day 3: Debug the Job
 
+---
+
+
 ## Week 4 Day 4: Run the job and fine tune
 
+---
+
+
 ## Day 5: Presentations and demos
+
+---
+
 
 ## Underlying Themes
 This course focuses on Robotics. But you could think of Robotics as the MOTIVATING force
@@ -452,6 +562,9 @@ level of detail that we dive into topics that would, seem, at first blush, to
 be NOT related to robotics. The interdisciplinary nature of robotics provides
 a great vehicle for more conventional subjects that tend NOT to get students excited.
 We hope to get students excited about some of those subjects.
+
+---
+
 
 ## See also:
 - https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
