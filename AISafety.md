@@ -64,4 +64,8 @@ And as AI's become faster and deeper and "smarter", figuring out how to order th
 - 
 
 [What can we do about reward hacking?](https://www.youtube.com/watch?v=13tZ9Yia71c) (10 minutes)
-- well... We could try to build very very good utility functions which calculate reward very well and are very hard to mess with. For now, that's probably ok, but as AI's get better and better...
+- well... We could try to build very very good utility functions which calculate reward very well and are very hard to mess with. That would solve a lot of related problems. For now, that's probably ok, but as AI's get better and better...
+- The Agent and the Reward system are competing. If the Reward system were smarter... Maybe we should make the Reward system smarter than the Agent? But then it might not be safe either... hmmm... make them equal? 
+- Keeping them even might be a problem. As they both get more and more powerful, we might get caught in the middle.
+
+
