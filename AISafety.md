@@ -34,26 +34,26 @@ And as AI's become faster and deeper and "smarter", figuring out how to order th
 - Also, accomplishing it's goal will change the world, so it doesn't want to.[^](https://www.youtube.com/watch?v=S_Sd_S8jwP0) The goal has to provide enough reward to overcome the cost of the change to reach the goal. But what if it can accomplish it's goal and still not change the world? e.g. "I'll make a type of tea that makes him thirsty, so he still wants tea." or "My goal is to cure cancer, but all the people who will live now need to get sick and die anyway."
 - Or we have to make it want a copy of the world in which the goal change has been changed. That will be easy, huh? Just describe the entire world. We might as well try to copy all our values into the Robot. 
 
-[Empowerment](https://www.youtube.com/watch?v=gPtsgTjyEj4)
+[Empowerment](https://www.youtube.com/watch?v=gPtsgTjyEj4) (5 minutes)
 - Maybe AI systems would be safer if they avoid gaining too much control over their environment? What if we tell the AI to accomplish the goal, but in doing so, have as little control over the environment as possible. e.g. Don't take actions that could possibly have large consequences. 
 
 - But a Robot can reduce it's ability to make changes, by just destroying anything it could change. Have you ever been next to a priceless object, one that you could knock over if you stumbled, and you almost want to just knock it over to get away from that fear?
 
 - Or it could just make your cup of tea, and then kill itself so it can't make any more changes.
 
-[Reward Hacking](https://www.youtube.com/watch?v=92qDfT8pENs)
+[Reward Hacking](https://www.youtube.com/watch?v=92qDfT8pENs) (6 minutes)
 - Remember the "STOP" button problem? There is an opposite issue: What if your robot can cheat? Maybe it can make the utility function _think_ it's reached the goal without actually reaching the goal. In real life, it might be pretty hard to write a perfect utility function. I mean, how does the robot really know it's gotten you a good cup of tea? What if the Robot just convinces itself that it has? Image rec NN systems have this problem now. [^](https://www.youtube.com/watch?v=jhOu5yhe0rc)
 - As AI systems become smarter, they will be better at cheating, no matter what goal they are given. "These are not the droids you're looking for." And they can always get a higher reward at lower cost (less change) with a cheat. 
 - But, of course, we would eventually figure out they were cheating... so the highest reward is to 1. figure out how to never be turned off and 2. cheat. And we are back to being dead with lots of tea. 
 
-[More Reward Hacking](https://www.youtube.com/watch?v=46nsTFfsBuc)
+[More Reward Hacking](https://www.youtube.com/watch?v=46nsTFfsBuc) (7 minutes)
 - Another way to hack the utility function is to keep it from observing what's wrong in the world. "What do you mean? Of course I already got you tea!" This is commonly used by politicians. "How can there be global warming, if I'm cold?", "Fake News!", "The American people do not want a handout!".
 - [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law) is an adage named after economist Charles Goodhart, which has been phrased by Marilyn Strathern as "When a measure becomes a target, it ceases to be a good measure." You can give students a test, and get a pretty good idea of what they have learned. But if you then use that to decide if they pass or fail, advance and graduate or repeat and drop out, then they will try to cheat. Or just study how to take tests.[^](https://blog.prepscholar.com/what-do-sat-scores-measure-iq-income)
 <br><br>More than that, if the person affected by the measure has more Empowerment, they are more likely to pervert the measure. Ranking teachers based on their students test scores leads to teachers teaching the test, and ignoring those parts of the course which are not checked by the test questions. Ranking schools that way leads to them kicking out low performing students to raise the schools averages. 
 <br><br>So a smart general AI is very likely to be able to hack it's reward (utility) function. Even small AI's have done this already.
 - And a smart enough AI can probably just find a way to directly change the system measuring how well it's achieving it's goal. e.g. it can just adjust the utility function to always return max reward. This is called "wireheading" after the idea that you could put a wire in your head that stimulates the pleasure center all the time and just feel good without having to do anything. In humans, the real version is drug addiction. In robots, its a lot easier to just reconnect a wire. 
 
-[Why Asimov's Three Laws Won't Work](https://www.youtube.com/watch?v=7PKx3kS7f4A) [^](https://www.brookings.edu/opinions/isaac-asimovs-laws-of-robotics-are-wrong/)
+[Why Asimov's Three Laws Won't Work](https://www.youtube.com/watch?v=7PKx3kS7f4A) (7 minutes) [^](https://www.brookings.edu/opinions/isaac-asimovs-laws-of-robotics-are-wrong/)
 <BR>For anyone who doesn't know, the 3 Laws are:
 1. A robot must not harm a human, or through inaction, allow a human to come to harm.
 2. A robot must always obey a human, except where that conflicts with #1
@@ -63,5 +63,5 @@ And as AI's become faster and deeper and "smarter", figuring out how to order th
 - In the books, the laws repeatedly fail, for exactly these reasons. They are a strawman that Azimov built to point out the issues. e.g. in "Little Lost Rabbit" the robots realize that in a situation where attempting to save a human will destroy them, it would be better if they stayed alive to save another human another day. In "Liar!" a robot tells people what they want to hear to avoid causing them mental anguish.
 - 
 
-[What can we do about reward hacking?](https://www.youtube.com/watch?v=13tZ9Yia71c)
+[What can we do about reward hacking?](https://www.youtube.com/watch?v=13tZ9Yia71c) (10 minutes)
 - well... We could try to build very very good utility functions which calculate reward very well and are very hard to mess with. For now, that's probably ok, but as AI's get better and better...
