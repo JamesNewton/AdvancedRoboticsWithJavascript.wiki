@@ -27,7 +27,7 @@ Most of the class content will be available online, here. However, in class the 
 
 ---
 
-## Students:
+## Week 1 Day 1: Introductions:
 
 Welcome! This class should be a challenge, a FUN challenge, but a challenge. There will be times when you will wonder if you are smart enough, or care enough to continue. This is expected an normal both in class and in professional life. One of the goals of this class is to erase or dim the fear of failure which is generally instilled by school and society.
 
@@ -85,13 +85,7 @@ Because the class has only one instructor, it will be very important that you ra
 
 ---
 
-# TODO / Questions we need to resolve:
-- Is there some "certificate" at the end?
-- Is there some validation of a student as to how they get the certificate?
-
----
-## Week 1 Day 1: Introductions:
-- Robots, Automation, Humans, and Jobs. 
+## Robots, Automation, Humans, and Jobs. 
 > - The word Robot comes from the Czech word "robota" meaning: Forced labor. Robots do jobs. But robots don't need to look like humans. A dishwasher is a robot because it does the job of washing the dishes. A car is a robot horse. A factory that makes lasagna is a robot cook. The process of using robots to do tasks previously done by humans is called "Automation". 
 
 Automation moves jobs from human to robot. We do that by programming, and connecting that program to the real world. 
