@@ -21,15 +21,15 @@ Session <a href="#week-4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
 ## Eligibility
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
 
-An account with GitHub.com is required, and the name of the account should NOT include the students name. No information connecting the real identity of a student to this class should be released in public without express written consent of BOTH guardian AND school. 
+An account with GitHub.com is required, and the name of the account should NOT include the students name. No information connecting the real identity of a student to this class should be released in public without express written consent of BOTH guardian AND school. Open your browsers, go to [GitHub.com](https://github.com/), and sign up for an account. 
 
-Most of the class content will be available online, here. However, in class the instructor will add notes, answer questions, and guide student work. If students have questions or problems, outside class hours, or even during class when the instructor is busy with other students or lecture, they may [raise an issue](Questions-Help) and it will be answered asap.
+Most of the class content will be available online, here. However, in class the instructor will add notes, answer questions, and guide student work. If students have questions or problems, outside class hours, or even during class when the instructor is busy with other students or lecture, they may [raise an issue](Questions-Help) and it will be answered asap. 
 
 ---
 
 ## Students:
 
-Welcome! This class should be a challenge, a FUN challenge, but a challenge. There will be times when you will wonder if you are smart enough, or care enough to continue. This is expected an normal both in class and in professional life. 
+Welcome! This class should be a challenge, a FUN challenge, but a challenge. There will be times when you will wonder if you are smart enough, or care enough to continue. This is expected an normal both in class and in professional life. One of the goals of this class is to erase or dim the fear of failure which is generally instilled by school and society.
 
 ### Iterative design: The 4 F's
 - Fail
@@ -44,48 +44,39 @@ Of course success is the goal, but success through luck is not reproducible. Fai
 
 More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
 
+What is your motivation for being in this class?
+
 ---
 
 ### Iterative design: The 4 F's: First
-Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
+Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. This is a critical error which is common in business, design, and life. Can you see how a fear of failure would (mis)guide a person to make this error?
+
+Can you share a time when you turned away from trying something that you felt was simply too difficult, scary, or likely to result in failure? If you aren't comfortable doing that, can you admit that your lack of comfort is informed by a fear of failure? 
+
+Think of a major goal you have in life. Share what you think is the most difficult part of that goal.
 
 ---
 
 ### Iterative design: The 4 F's: Fast
 Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
 
----
+This is the opposite of procrastination. Can you share your favorite activity to do instead of finishing your homework?
 
-### Iterative design: The 4 F's: Fix
-Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
+Making small attempts quickly is also a great way to avoid the fear of failure, and the need for perfection. 
 
-### Iterative design: The 4 F's
-- Fail
-- First
-- Fast
-- Fix
+Dans ses écrits, un sage Italien Dit que le mieux est l'ennemi du bien. -- Voltaire.
+(In his writings, a wise Italian says that the best is the enemy of the good)
 
----
-
-### Iterative design: The 4 F's: Fail
-Of course success is the goal, but success through luck is not reproducible. Failure along with success teaches us the reality of the world and allows us to better predict successful actions in the future. If you try something and luck out, you don't know WHY it worked. You can try to reproduce those exact conditions, but you don't know which conditions are important and which are not. 
-
-More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
-
----
-
-### Iterative design: The 4 F's: First
-Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
-
----
-
-### Iterative design: The 4 F's: Fast
-Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
+"A man's reach should exceed his grasp." Words from a poem by Robert Browning,
 
 ---
 
 ### Iterative design: The 4 F's: Fix
 Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
+
+Success without experience leads to "Impostor Syndrome" which is the feeling of being a fraud and an irrational fear of anyone finding out how unsure you are. People who have this issue are very easy to see. They can never admit what they don't know, or that they have made any mistake, no matter how small. 
+
+Please proudly document your failures, and what you've learned from them, as well as your successes. 
 
 ---
 
