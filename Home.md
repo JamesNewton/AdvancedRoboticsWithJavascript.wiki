@@ -1,8 +1,12 @@
-## Welcome to the Advanced Robotics With Javascript!
+# Welcome to the Advanced Robotics With Javascript!
 
 [Presentation](https://jamesnewton.github.io/class/presentAdvBotwJS.html), [Source](https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/wiki)
 
-This course is a serious and complex introduction to Robotics, automation, and the challenges of programming the real world. We will use Javascript as the primary language for all sections of the course because it happens to be the language of choice for the robot arm we will use, and because it has a wider application than probably any other language currently being used. The "Dexter" robotic arm from [Haddington Dynamics](http://www.hdrobotic.com) will be available for demos and to test student programs. Students will learn to use Javascript to write programs that get data from the real world, describe motions, and design physical objects. By the end of the course, students will have completed a project of their own choosing, and demonstrated the ability to code reality.
+---
+
+## Week 1 Day 1: Introductions:
+
+This course is a serious and complex introduction to Robotics, automation, and the challenges of programming the real world. We will use Javascript as the primary language for all sections of the course because it happens to be the language of choice for the robot arm we will use, and because it has a wider application than probably any other language currently being used. The "Dexter" robotic arm from [Haddington Dynamics](http://www.hdrobotic.com) will be available for demos and to test student programs. We will also provide a [Sumo Robot Kit](https://www.addicore.com/CardboardSumoBot-p/ad494.htm) from [Addicore.com](http://www.Addicore.com) for the students to build, expand into an autonomous robot, and take home. Students will learn to use Javascript to write programs that get data from the real world, describe motions, and design physical objects. By the end of the course, students will have completed a project of their own choosing, and demonstrated the ability to code reality.
 
 ---
 
@@ -19,6 +23,7 @@ Session <a href="#week-4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
 ---
 
 ## Eligibility
+
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
 
 An account with GitHub.com is required, and the name of the account should NOT include the students name. No information connecting the real identity of a student to this class should be released in public without express written consent of BOTH guardian AND school. Open your browsers, go to [GitHub.com](https://github.com/), and sign up for an account. 
@@ -26,8 +31,7 @@ An account with GitHub.com is required, and the name of the account should NOT i
 Most of the class content will be available online, here. However, in class the instructor will add notes, answer questions, and guide student work. If students have questions or problems, outside class hours, or even during class when the instructor is busy with other students or lecture, they may [raise an issue](Questions-Help) and it will be answered asap. 
 
 ---
-
-## Week 1 Day 1: Introductions:
+## FAILURE
 
 Welcome! This class should be a challenge, a FUN challenge, but a challenge. There will be times when you will wonder if you are smart enough, or care enough to continue. This is expected an normal both in class and in professional life. One of the goals of this class is to erase or dim the fear of failure which is generally instilled by school and society.
 
