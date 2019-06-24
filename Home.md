@@ -21,11 +21,76 @@ Session <a href="#week-4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
 ## Eligibility
 Students should probably be high school age, able to understand the speak English (unless translators are available) and having prior experience with programming would be very recommended. This is an ADVANCED course, and will be difficult for students who do not have at least some experience with some form of programming, even if that isn't Javascript.
 
-If you have questions or problems, please do not hesitate to [raise an issue](Questions-Help)
+An account with GitHub.com is required, and the name of the account should NOT include the students name. No information connecting the real identity of a student to this class should be released in public without express written consent of BOTH guardian AND school. 
 
-Most of the class content will be available online, here. However, in class your instructor will add notes, answer questions, and guide your work. 
+Most of the class content will be available online, here. However, in class the instructor will add notes, answer questions, and guide student work. If students have questions or problems, outside class hours, or even during class when the instructor is busy with other students or lecture, they may [raise an issue](Questions-Help) and it will be answered asap.
 
-Because the class will have up to 20 students, it will be very important that you raise your hand if you have questions, and wait for the instructor or an assistant. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO help them!
+---
+
+## Students:
+
+Welcome! This class should be a challenge, a FUN challenge, but a challenge. There will be times when you will wonder if you are smart enough, or care enough to continue. This is expected an normal both in class and in professional life. 
+
+### Iterative design: The 4 F's
+- Fail
+- First
+- Fast
+- Fix
+
+---
+
+### Iterative design: The 4 F's: Fail
+Of course success is the goal, but success through luck is not reproducible. Failure along with success teaches us the reality of the world and allows us to better predict successful actions in the future. If you try something and luck out, you don't know WHY it worked. You can try to reproduce those exact conditions, but you don't know which conditions are important and which are not. 
+
+More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
+
+---
+
+### Iterative design: The 4 F's: First
+Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
+
+---
+
+### Iterative design: The 4 F's: Fast
+Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
+
+---
+
+### Iterative design: The 4 F's: Fix
+Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
+
+### Iterative design: The 4 F's
+- Fail
+- First
+- Fast
+- Fix
+
+---
+
+### Iterative design: The 4 F's: Fail
+Of course success is the goal, but success through luck is not reproducible. Failure along with success teaches us the reality of the world and allows us to better predict successful actions in the future. If you try something and luck out, you don't know WHY it worked. You can try to reproduce those exact conditions, but you don't know which conditions are important and which are not. 
+
+More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
+
+---
+
+### Iterative design: The 4 F's: First
+Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
+
+---
+
+### Iterative design: The 4 F's: Fast
+Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
+
+---
+
+### Iterative design: The 4 F's: Fix
+Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
+
+---
+
+### Expected Behavior
+Because the class has only one instructor, it will be very important that you raise your hand if you have questions, and wait for the instructor. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO offer to help them! If they don't want it, or you can't seem to help them, shrug and go back to your own work.
 
 ---
 
@@ -449,36 +514,8 @@ End effectors slid onto the tool interface over that diamond shaped rail in the 
 
 ---
 
-## Week 3 Day 3: Printing  / debugging your end effector
-### Iterative design: The 4 F's
-- Fail
-- First
-- Fast
-- Fix
+## Week 3 Day 3: Designing / debugging your end effector
 
----
-
-### Iterative design: The 4 F's: Fail
-Of course success is the goal, but success through luck is not reproducible. Failure along with success teaches us the reality of the world and allows us to better predict successful actions in the future. If you try something and luck out, you don't know WHY it worked. You can try to reproduce those exact conditions, but you don't know which conditions are important and which are not. 
-
-More than that, you have to CARE enough to TRY even though you may FAIL. The willingness to fail shows motivation.
-
----
-
-### Iterative design: The 4 F's: First
-Take on the hardest, least known, parts of any job first. The last thing you want to do is complete all the easy stuff, only to find that the hard parts are undoable. 
-
----
-
-### Iterative design: The 4 F's: Fast
-Make small, incremental, steps towards the larger goal. Failing fast means you can fail a lot and that means you will stop failing and succeed faster. Rapid development cycles are the key to rapid progress.
-
----
-
-### Iterative design: The 4 F's: Fix
-Once you have failed enough, you know exactly how to fix new failures when you see them. Experience is the result of many many failures. 
-
----
 
 ## Week 3 Day 4: Intro to Machine Vision
 (we will also continue to debug and print end effectors)
