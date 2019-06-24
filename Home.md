@@ -20,6 +20,8 @@ Session <a href="#week-2">II:</a> 7/1/19 to 7/3/19 (*3 days)<BR>
 Session <a href="#week-3">III:</a> 7/8/19 to 7/12/19 1 week<BR>
 Session <a href="#week-4">IV:</a> 7/15/19 to 7/19/19 1 week<BR>
 
+Parents / Guardians should arrive to pick up students 10 to 15 minutes before the end of class, at about 3:15 or 3:20
+
 ---
 
 ## Eligibility
@@ -31,6 +33,15 @@ An account with GitHub.com is required, and the name of the account should NOT i
 Most of the class content will be available online, here. However, in class the instructor will add notes, answer questions, and guide student work. If students have questions or problems, outside class hours, or even during class when the instructor is busy with other students or lecture, they may [raise an issue](Questions-Help) and it will be answered asap. 
 
 ---
+
+### Expected Behavior
+
+Because the class has only one instructor, it will be very important that you raise your hand if you have questions, and wait for the instructor. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO offer to help them! If they don't want it, or you can't seem to help them, shrug and go back to your own work.
+
+In general: Do as you please, but harm none. 
+
+---
+
 ## FAILURE
 
 Welcome! This class should be a challenge, a FUN challenge, but a challenge. There will be times when you will wonder if you are smart enough, or care enough to continue. This is expected an normal both in class and in professional life. One of the goals of this class is to erase or dim the fear of failure which is generally instilled by school and society.
@@ -81,11 +92,6 @@ Once you have failed enough, you know exactly how to fix new failures when you s
 Success without experience leads to "Impostor Syndrome" which is the feeling of being a fraud and an irrational fear of anyone finding out how unsure you are. People who have this issue are very easy to see. They can never admit what they don't know, or that they have made any mistake, no matter how small. 
 
 Please proudly document your failures, and what you've learned from them, as well as your successes. 
-
----
-
-### Expected Behavior
-Because the class has only one instructor, it will be very important that you raise your hand if you have questions, and wait for the instructor. But also, collaboration is normal and critical in the world of programming, so if you notice that your neighbor has their hand up, and you see that they are having an issue that you understand how to solve, as long as you are doing ok on time, please DO offer to help them! If they don't want it, or you can't seem to help them, shrug and go back to your own work.
 
 ---
 
