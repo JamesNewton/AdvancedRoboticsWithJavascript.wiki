@@ -2,6 +2,12 @@
 
 [Presentation](https://jamesnewton.github.io/class/presentAdvBotwJS.html), [Source](https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/wiki)
 
+Instructor: James Newton
+
+Contact info: [raise an issue](Questions-Help)
+
+GitHub.com account required: If you don't have one, sign up, but do NOT use your real name as your username. No identifying data about students, or students themselves, can leave this building without express written consent of guardian and school.
+
 ---
 
 ## Week 1 Day 1: Introductions:
