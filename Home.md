@@ -209,6 +209,18 @@ If you have time, watch more of [How to think like a computer](https://youtu.be/
 ---
 
 ## Week 1 Day 5: Javascript in DDE
+
+### DDE
+If you have already started with DDE, please skip this section.
+
+- Let's start learning to program a robot using [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view). (video ~35 min)
+<BR>This is self paced instruction. Follow along with the video, going as fast or slow as is comfortable for you. Make sure you are understanding everything. Play parts that don't make sense over again. If you still have a question, raise your hand. Be sure to actually do what you are seeing in the video on your own computer. 
+
+- [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) This is also self paced, but it's complex and you may not finish it all in time today. If you can watch it on your own time, we very much recommend that. We will pick it up again later in the course.
+
+---
+
+### Just cant stop the JS
 The key point about Javascript as applied to robotics, is that Javascript can't _pause_. There is no way to get a Javascript program to stop and wait for something to happen, then continue. All Javascript programs run straight through, then just end. Obviously, that's a problem when you need a program to send a message out to some other device (such as a web site or a motor on a robot arm) and wait for a response (data / web page, or a signal that the motor has moved to the desired angle) but it's also maybe a good thing (this can be argued, every language makes choices). Javascript was designed to run in a browser, and if the program has stopped running, because it's waiting for something, the browser is frozen. Humans don't like programs that freeze. And that applies to DDE as well. We don't want it to stop working, just because it's waiting for the robot to finish doing something. We don't want input / output operations to _block_ the operation of our programs. Javascript is a _non-blocking_ language and modern languages on moderns computers are blazingly fast. But input / output operations DO take time; lots of time compared to the speed of a program. Physical movement (e.g. of a robot arm) takes GOBS of time.
 
 ---
