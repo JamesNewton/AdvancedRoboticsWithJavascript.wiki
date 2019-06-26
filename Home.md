@@ -196,7 +196,7 @@ This course is supposed to take 2 weeks, but I know from experience that you can
 - https://www.udacity.com/course/intro-to-javascript--ud803
 > - Lessons 4 and 5.
 
-If you have time, watch more of [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
+If you have time, watch more of [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view) (video ~35 min) and [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
 ---
 
@@ -204,7 +204,7 @@ If you have time, watch more of [How to think like a computer](https://youtu.be/
 - https://www.udacity.com/course/intro-to-javascript--ud803
 > - Lessons 6 and 7.
 
-If you have time, watch more of [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
+If you have time, watch more of [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view) (video ~35 min) and [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
 ---
 
