@@ -206,7 +206,7 @@ If you have time, watch more of [The Dexter Development Environment](https://dri
 
 If you have time, watch more of [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view) (video ~35 min) and [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
-The "think like a computer" video covers an article from the DDE help system. Start DDE, go to the upper right "Doc" panel and open "Articles" then "How to Think Like a Computer". You can follow along with the video there, but scroll down to the most advanced version of `eval0` program. Copy it out of the Doc panel and into the "Editor" panel then add a call to it at the end such as `eval0("1 + 2")` and press the Eval button. You should get a 3 in the "Output" panel. Now change that to `eval0("1 - 2")` and notice that it fails to produce -1, instead just echoing back "1 - 2". 
+The "think like a computer" video covers an article from the DDE help system. Start DDE, go to the upper right "Doc" panel and open "Articles" then "How to Think Like a Computer". You can follow along with the video there, but scroll down to the most advanced version of `eval0` program. Copy it out of the Doc panel and into the "Editor" panel, then add a call to it at the end such as `eval0("1 + 2")` and press the Eval button. You should get a 3 in the "Output" panel. Now change that to `eval0("1 - 2")` and notice that it fails to produce -1, instead just echoing back "1 - 2". 
 
 Homework: Modify the definition of eval0 to manage subtraction so that `eval0("1 - 2")` does return -1. Check it with other combinations of numbers. Post your code as an issue to this repo. Use 4 "back ticks" (the key to the left of the "1" key on the keyboard) at the start and end of the listing so it will be formatted as code. 
 
@@ -224,20 +224,20 @@ If you have already started with DDE, please skip this section.
 
 ---
 
-### Just cant stop the JS
-The key point about Javascript as applied to robotics, is that Javascript can't _pause_. There is no way to get a Javascript program to stop and wait for something to happen, then continue. All Javascript programs run straight through, then just end. Obviously, that's a problem when you need a program to send a message out to some other device (such as a web site or a motor on a robot arm) and wait for a response (data / web page, or a signal that the motor has moved to the desired angle) but it's also maybe a good thing (this can be argued, every language makes choices). Javascript was designed to run in a browser, and if the program has stopped running, because it's waiting for something, the browser is frozen. Humans don't like programs that freeze. And that applies to DDE as well. We don't want it to stop working, just because it's waiting for the robot to finish doing something. We don't want input / output operations to _block_ the operation of our programs. Javascript is a _non-blocking_ language and modern languages on moderns computers are blazingly fast. But input / output operations DO take time; lots of time compared to the speed of a program. Physical movement (e.g. of a robot arm) takes GOBS of time.
+### Just can't stop the JS
+The key point about Javascript as applied to robotics is that Javascript can't _pause_. There is no way to get a Javascript program to stop and wait for something to happen, then continue. All Javascript programs run straight through, then just end. Obviously, that's a problem when you need a program to send a message out to some other device (such as a web site or a motor on a robot arm) and wait for a response (data / web page, or a signal that the motor has moved to the desired angle) but it's also maybe a good thing (this can be argued, every language makes choices). Javascript was designed to run in a browser, and if the program has stopped running, because it's waiting for something, the browser is frozen. Humans don't like programs that freeze. And that applies to DDE as well. We don't want it to stop working, just because it's waiting for the robot to finish doing something. We don't want input / output operations to _block_ the operation of our programs. Javascript is a _non-blocking_ language and modern languages on moderns computers are blazingly fast. But input / output operations DO take time; lots of time compared to the speed of a program. Physical movement (e.g. of a robot arm) takes GOBS of time.
 
 ---
 
 ### Javascript Callbacks
 So how do we get around that? With callbacks. Callbacks are named or unnamed functions that are passed into a request that might take time. The request doesn't stop and wait, it just makes the request, and passes in the function, saying "Hey, [minion](https://medium.freecodecamp.org/javascript-callbacks-explained-using-minions-da272f4d9bcd), go do this and when you get done, run this function." Then the main program just goes on, or maybe that is the end of the function. 
 
-This is a really different way of writing programs, and it can feel really strange if you aren't used to it. Most programs are "synchronous" meaning they execute instructions one after the other, in sequence. Javascript is "asynchronous" meaning that callbacks can _fire_ whenever the IO operation is finished. And this can also be confusing because there is no way to know in what order the callbacks will happen. You have to be a little smarter about how you code things to account for all this. So if you set x to 1 write a function to add 10 to x, and another function to multiply x time 20, then you call both of them you can't really know if the result will be 220 or 30. ( (1 + 10) * 20 or 1 * 20 + 10 ). To see how that might be useful, think about having two Dexters working together, and DDE is controlling both of them. Sometimes Robot A can be working on something at the same time that Robot B is working to get more work done faster. Sometimes they can work separately, sometimes they have to cooperate; Robot A may need to stop until Robot B catches up. But most of the time, you just want Robot A to do one thing after another, waiting to start the next movement until after the current movement is completed.
+This is a really different way of writing programs, and it can feel really strange if you aren't used to it. Most programs are "synchronous" meaning they execute instructions one after the other, in sequence. Javascript is "asynchronous" meaning that callbacks can _fire_ whenever the IO operation is finished. And this can also be confusing because there is no way to know in what order the callbacks will happen. You have to be a little smarter about how you code things to account for all this. So if you set x to 1 and write a function to add 10 to x, and another function to multiply x by 20, and then you call both of them, you can't really know if the result will be 220 or 30. ( (1 + 10) * 20 or 1 * 20 + 10 ). To see how that might be useful, think about having two Dexters working together, and DDE is controlling both of them. Sometimes Robot A can be working on something at the same time that Robot B is working to get more work done faster. Sometimes they can work separately, sometimes they have to cooperate; Robot A may need to stop until Robot B catches up. But most of the time, you just want Robot A to do one thing after another, waiting to start the next movement until after the current movement is completed.
 
 ---
 
 ### DDE Jobs
-So is there a way to just write a simple program in DDE that just tells the robot to carry out a sequence of operations, one after the other, while waiting for each to complete before going on to the next? Yes! It's called a Job. But to understand what a Job is, let's first think about how to do this list of blocking IO instructions, in sequence. You can seperate each instruction into a seperate function so they each operate without stopping and only dispatch one IO request. But you still need to stop and wait between instructions. We can build an array of instruction functions, where each entry in the array is a function with a single non-blocking procedure. And yes, arrays can hold functions just as easily as they hold numbers. We can dispatch one function from the array, and pass in the next function in the array as the callback to be executed when the first function finishes. Basically, we make a chain, and each link in the chain calls the next link when it's done. This is how we connect a really fast thing, to a really slow thing.
+So is there a way to just write a simple program in DDE that just tells the robot to carry out a sequence of operations, one after the other, while waiting for each to complete before going on to the next? Yes! It's called a Job. But to understand what a Job is, let's first think about how to do this list of blocking IO instructions, in sequence. You can separate each instruction into a separate function so they each operate without stopping and only dispatch one IO request. But you still need to stop and wait between instructions. We can build an array of instruction functions, where each entry in the array is a function with a single non-blocking procedure. And yes, arrays can hold functions just as easily as they hold numbers. We can dispatch one function from the array, and pass in the next function in the array as the callback to be executed when the first function finishes. Basically, we make a chain, and each link in the chain calls the next link when it's done. This is how we connect a really fast thing, to a really slow thing.
 
 That's what a Job is in DDE. The `do_list` part of the `Job` is an array of instructions to command the robots.
 
@@ -264,18 +264,18 @@ Don't think of the do\_list as a program. It technically _is_ a program, but it 
 
 ### do_list as a Queue (continued)
 
-- The do\_list can't really do conditional statements, except via function calls and self modification. There is a `go_to` and a `loop` and the loop can accept a conditional statement, but that is just a fixed number of times to loop or a call to a function which returns true, false, or a number. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in it you test the condition, then return the instructions it should execute. You can label a point in the queue and then goto that label. 
-- The "world" state as modified by the do\_list is available after the job completes. Most programs destroy all internal state variables when they end. You can go back and inspect the Job, and see it's final state, including the final do\_list.
+- The do\_list can't really do conditional statements, except via function calls and self modification. There is a `go_to` and a `loop` and the loop can accept a conditional statement, but that is just a fixed number of times to loop or a call to a function which returns true, false, or a number. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in it you test the condition, then return the instructions it should execute. You can label a point in the queue and then go to that label. 
+- The "world" state as modified by the do\_list is available after the job completes. Most programs destroy all internal state variables when they end. You can go back and inspect the Job, and see its final state, including the final do\_list.
 
-The do\_list is really a queue. A list of instructions to do. functions can be on the queue ("execute this function when it's turn comes up") and they can return more instructions to put on the queue. 
+The do\_list is really a queue. A list of instructions to do. Functions can be on the queue ("execute this function when its turn comes up") and they can return more instructions to put on the queue. 
 
 ---
 
 ### DDE Job Workflow
 
 So the basic workflow is:
-- Queue up some instructions for the robot to do on the do\_list of a Job.
-- Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the do\_list queue. Those new instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or goto other points in the queue.
+- Queue up some instructions for the robot to do in the do\_list of a Job.
+- Queue up a call to a function that evaluates the state of the Job and robot and perhaps return more instructions which are placed on the do\_list queue. Those new instructions can be other functions, which will be executed when they come around on the queue. Those instructions can loop back or go to other points in the queue.
 
 Extra: If you have time, this is a really good video / article about the recent changes to JavaScript which make it easier to write programs that wait for things:<BR> 
 https://tylermcginnis.com/async-javascript-from-callbacks-to-promises-to-async-await/
@@ -290,7 +290,7 @@ In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. 
 ---
 
 ### Units:
-Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexters full reach. A tenth of a meter (e.g. 0.1) is about 4 inches which is about the length of your finger. A hundredth of a meter (e.g. 0.01) called a "centimeter"  is a about a half inch (actually closer to 0.4 inches) or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
+Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexter's full reach. A tenth of a meter (e.g. 0.1) is about 4 inches, which is about the length of your finger. A hundredth of a meter (e.g. 0.01), called a "centimeter", is a about a half inch (actually closer to 0.4 inches), or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
 
@@ -313,7 +313,7 @@ _Note: This is a 3 day week._
 ### Common Bugs in Javascript
 
 2. Common bugs:
-- "==" is not "=". `if (a = 'one')` _assigns_ 'one' to a and is True. `if (a == 'one')` _compaires_ a to 'one' returning true or false. To avoid this mistake, always put the constant first in a comparison. e.g. `if ('one' = a)` will throw an error, catching your mistake. 
+- "==" is not "=". `if (a = 'one')` _assigns_ 'one' to a and is True. `if (a == 'one')` _compares_ a to 'one' returning true or false. To avoid this mistake, always put the constant first in a comparison. e.g. `if ('one' = a)` will throw an error, catching your mistake. 
 - Mismatched parentheses. It's easy to forget a closing `)` or `}` or to get them in the wrong order. And it can be VERY difficult to find once you have messed it up. Use the highlighting feature: Click on the opening or closing character, and look for the highlight of the matching one. If it isn't where you expect, check inside that block.
 - 0 index vs 1 index. Arrays in Javascript are indexed from ZERO not ONE. The "first" item in an array is at array[0]
 - Things that look like each other. . vs , and : vs ;. rn vs m. Lint helps. Careful slow reading is also good.
@@ -331,7 +331,7 @@ Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file
 <BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + ( i + 1 ) + "_A2D_SIN") }` just change it to 
 <BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + out( i + 1 ) + "_A2D_SIN") }` and eval the line. 
 
-- Comment out sections. Never use /* \*/ in code so the \*/ doesn't stop your commenting out parts. Use // in code and /* \*/ to debug by removing parts to focus on problem areas.
+- Comment out sections. Never use /* \*/ in code so the \*/ doesn't un-comment previously commented-out parts. Use // in code and /* \*/ to debug by removing parts to focus on problem areas.
 
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
 
@@ -346,7 +346,7 @@ In DDE, select File / New, then go to Jobs / Insert example... / and then go thr
 ## Week 2 Day 2: Writing an Advanced Job and Running it on Dexter
 
 ### Kinematics
-We tend to think of our world in 3 dimensions. X, Y, and Z called cartesian coordinates. Which way is Z? Which way is X? or Y? Any way you want them to be. But a common convention is that Z is up / down, X is right / left, and Y is out / back. But Dexter, and other robotic arms of the anthropomorphic type, have joints that can only move through angles. So we have to convert XYZ to Joint Angles, J1, J2, J3, J4, and J5. 
+We tend to think of our world in 3 dimensions. X, Y, and Z called Cartesian coordinates. Which way is Z? Which way is X? or Y? Any way you want them to be. But a common convention is that Z is up / down, X is right / left, and Y is out / back. But Dexter, and other robotic arms of the anthropomorphic type, have joints that can only move through angles. So we have to convert XYZ to Joint Angles, J1, J2, J3, J4, and J5. 
 
 For only one joint, in only 2 dimensions, it's not too hard; it's called [Rectangular to Polar conversion](https://www.youtube.com/watch?v=u_BOn-q7KGs) and you can try this function in DDE: `function r2p(x, y) { return [Math.hypot(x, y), Math.atan(x / y) * (180 / Math.PI)] }`. E.g. `out(r2p(4,5))` Results in a desired length of 5 and an angle of 36.87 degrees. So if we could expand or contract the length of an arm segment, we could figure out how to get to any 2d point with one joint.
 
@@ -379,7 +379,7 @@ Lucky for us, all that work has already been done. We can use `move_to(X, Y, Z, 
 
 ### Kinematics: Advanced Jobs
 
-Write a job using move\_to and run it in the simulator. Post that to your github repo. Extra points if you use a variable (hint: array) to store a basic position and then add or subtract from that to move around that place. E.g. Imagine you are programming a Dexter inside a claw machine. Store the XYZ position of a "prize", then move_to a position _above_ the prize, open the gripper (this can be just a comment), move down to the prize, close the gripper, then move up above it again to clear the other objects, and finally move over to the position of the "chute" where you open the claw to dump the prize for pickup by the user. 
+Write a job using move\_to and run it in the simulator. Post that to your GitHub repo. Extra points if you use a variable (hint: array) to store a basic position and then add or subtract from that to move around that place. E.g. Imagine you are programming a Dexter inside a claw machine. Store the XYZ position of a "prize", then move_to a position _above_ the prize, open the gripper (this can be just a comment), move down to the prize, close the gripper, then move up above it again to clear the other objects, and finally move over to the position of the "chute" where you open the claw to dump the prize for pickup by the user. 
 
 - [Advanced Jobs](https://drive.google.com/file/d/0B6PCkmO9RJLJZ2RLN3VVWGdaakE/view) (video instruction, 55 min)
 
