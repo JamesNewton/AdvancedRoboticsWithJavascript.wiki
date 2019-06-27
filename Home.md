@@ -206,6 +206,10 @@ If you have time, watch more of [The Dexter Development Environment](https://dri
 
 If you have time, watch more of [The Dexter Development Environment](https://drive.google.com/file/d/0B6PCkmO9RJLJNnZRdkNkTDBoWTg/view) (video ~35 min) and [How to think like a computer](https://youtu.be/_cje_ELEeR0) (video instruction, 1 hour) 
 
+The "think like a computer" video covers an article from the DDE help system. Start DDE, go to the upper right "Doc" panel and open "Articles" then "How to Think Like a Computer". You can follow along with the video there, but scroll down to the most advanced version of `eval0` program. Copy it out of the Doc panel and into the "Editor" panel then add a call to it at the end such as `eval0("1 + 2")` and press the Eval button. You should get a 3 in the "Output" panel. Now change that to `eval0("1 - 2")` and notice that it fails to produce -1, instead just echoing back "1 - 2". 
+
+Homework: Modify the definition of eval0 to manage subtraction so that `eval0("1 - 2")` does return -1. Check it with other combinations of numbers. Post your code as an issue to this repo. Use 4 "back ticks" (the key to the left of the "1" key on the keyboard) at the start and end of the listing so it will be formatted as code. 
+
 ---
 
 ## Week 1 Day 5: Javascript in DDE
