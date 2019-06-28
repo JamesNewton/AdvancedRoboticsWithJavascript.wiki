@@ -50,6 +50,26 @@ hints: && is logical AND which needs to know that both values are true. || is lo
 - `var thing = getThing(parameter) || reporterror(message)` Keeps the focus on the expected action but still handles occasional errors. e.g.
 - `var contents = fs.open('filename') || process.exit(1)` (actually only useful in node)
 
+### Hidden parameters:
+There are a number of methods which don't make it clear how many parameters they can take or how many parameters they call other functions with. e.g.<br>
+https://medium.com/dailyjs/parseint-mystery-7c4368ef7b21 <br>
+which shows that ['1', '7', '11'].map(parseInt) returns [1, NaN, 3] instead of the [1, 7, 11] you might expect. This happens because map (and forEach) actually calls the function you give it with THREE parameters: Value, Index, and Array. So parseInt actually gets called 3 times, with parameters:
+````
+ '1', 0, ['1', '7', '11']
+ '7', 1, ['1', '7', '11']
+'11', 2, ['1', '7', '11']
+````
+On top of that, parseInt, which we often just hand a single parameter of a string we want converted to an integer, actually takes TWO parameters: Value and Radix. The radix or base is "the number of unique digits, including the digit zero, used to represent numbers in a positional numeral system." So for binary, the radix is 2 because 0 and 1 are two digits. For decimal, the radix is 10 (1-9 and 0). On top of that, if the radix passed to parseInt is "falsy" it defaults to base 10, decimal. 
+
+So... map is passing 3 parameters to parseInt, which is taking the first 2 (value and index) and trying to use the index as the radix, which actually works for index 0 because 0 is false and so it's on base 10; and we get a 1. Then it tries to process '7' with radix 1, which can't work because the only value in a number system with radix 1 is '0'; so NaN. Then '11' in binary (base 2) is 3 in decimal. [1, NaN, 3]. 
+
+Why have map (forEach, etc...) pass Value, Index, and Array? Why not just pass the Value. Well, then you wouldn't be able to change the array. E.g. if you wanted to add one to each value in an array:
+````javascript
+var numbers = [65, 44, 12, 4];
+numbers.forEach( function(item, index, arr) { arr[index] = item * 10; } )
+````
+
+
 ### Advanced:
 
 Guess at the output of this script:
