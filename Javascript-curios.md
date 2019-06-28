@@ -53,7 +53,7 @@ hints: && is logical AND which needs to know that both values are true. || is lo
 ### Hidden parameters:
 There are a number of methods which don't make it clear how many parameters they can take or how many parameters they call other functions with. e.g.<br>
 https://medium.com/dailyjs/parseint-mystery-7c4368ef7b21 <br>
-which shows that ['1', '7', '11'].map(parseInt) returns [1, NaN, 3] instead of the [1, 7, 11] you might expect. This happens because map (and forEach) actually calls the function you give it with THREE parameters: Value, Index, and Array. So parseInt actually gets called 3 times, with parameters:
+which shows that `['1', '7', '11'].map(parseInt)` returns `[1, NaN, 3]` instead of the `[1, 7, 11]` you might expect. This happens because map (and forEach) actually calls the function you give it with THREE parameters: Value, Index, and Array. So parseInt actually gets called 3 times, with parameters:
 ````
  '1', 0, ['1', '7', '11']
  '7', 1, ['1', '7', '11']
@@ -68,7 +68,6 @@ Why have map (forEach, etc...) pass Value, Index, and Array? Why not just pass t
 var numbers = [65, 44, 12, 4];
 numbers.forEach( function(item, index, arr) { arr[index] = item * 10; } )
 ````
-
 
 ### Advanced:
 
