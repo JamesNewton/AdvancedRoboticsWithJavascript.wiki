@@ -250,6 +250,11 @@ by an instruction. The instructions / functions are collected in a "do list" in 
 A defined Job in DDE shows up as a button in the Output pane header. Pressing a Job's button starts it if it is stopped,
 and stops it if it is running. The color of the button indicates its status. 
 
+---
+
+# Week 2 
+_Note: This is a 3 day week._
+
 - [Making a Job for a Robot](https://drive.google.com/open?id=0B6PCkmO9RJLJUzZJbGJZVGtHb3c) (video 35 min) 
 
 ---
@@ -296,13 +301,97 @@ So if you change the first digit to the right of the decimal point, you are movi
 
 ---
 
-# Week 2 
-_Note: This is a 3 day week._
-## Week 2 Day 1: Debugging
+## Definition Time vs Run Time 
+
+To fully understand how a job operates, you must understand the difference between Job Definition Time and Job Run Time.
+
+**Job Definition Time** When you select and evaluate the source code of a job, you are defining the Job. This simply uses JavaScript's eval function to evaluate the source code, just like evaling any source code. The result of evaling new `Job({name: "my_job" ...})` is an instance of the class `Job`. Once done, you can access the Job instance via `Job.my_job`
+Many properties of the job are accessible via, for example, `Job.my_job.name` , which returns the string of the Job's name.
+
+### Definition of the do\_list
+
+Of particular import is the do_list. In the case of:
+````javascript
+var ang1 = 90
+new Job({name: "my_job",
+         do_list: [Dexter.move_all_joints(ang1)]
+         })
+````
+evaluation sets the global variable `ang1` to 90.
+Then it sets `Job.my_job` to the new Job instance. Within this instance, the property `Job.my_job.do_list` will be effectively set to an array of instructions. We say "effectively" because the actual do\_list isn't bound until the job is started. It is cached away so that it can be copied afresh for each starting of the job. But in any case, the do\_list will now be an array containing just one instance of the `move_all_joints` instruction. This instance will have its joint1 angle set to 90 because ang1 is evaled when the Job definition is evaluated, and ang1 evals to 90. If you simply eval `Dexter.move_all_joints(90)`, you can inspect the returned object and see that it has an `array_of_angles` property storing where the Dexter's angles will be commanded to go when the Job is actually run.
 
 ---
 
-### Debugging Javascript
+### Job Run time 
+
+Now let's walk through Job Run Time. You run a Job by clicking its job name button or by calling `Job.my_job.start()`
+One way to think of starting a job is that it is a second evaluation of the Job. Only this time, it is not using JavaScript's eval, it is using Job's special evaluator. Instead of taking an input of JavaScript source code, its taking input of the items on the do\_list (created via JS eval when defining the Job) which can be of many different types. Each instruction is "evaluated" by the Job differently, depending on its type. (similar to JavaScript's eval!) In the case of an instance of the `move_all_joints` instruction, that instance is transformed to a lower level instruction that is very similar to what you get when evaluating `make_ins("a", 90)`, then the 90 is converted from degrees into arcseconds, and sent to the Job's default robot, which better be a Dexter.
+
+---
+
+### Re-Running a Job 
+
+After a job has finished, you can rerun it by clicking its  job name button or calling its start method again. This does not redefine the job. So for instance, if between two runnings of a Job, we set our global variable of ang1 to 45, that will have no effect on the 2nd running of our job, because we are not re-evaluating ang1 or even `Dexter.move_all_joints(ang1)`. Nor are we re-defining my_job. That Joint1 inside the instance of `move_all_joints` is still 90, so our 2nd running of `my_job` should behave the same, even if we modify the value of ang1. Actually if you do re_run `my_job`, it won't be exactly the same because the Dexter robot will now be at a pose with Joint 1 equal to 90, so in our 2nd running, the robot won't move. But besides this initial "set up move", following moves would be the same between the two runnings.
+
+---
+
+### Functions on the do_list 
+
+The most flexible of instruction types is a JavaScript function. This allows you to execute arbitrary JavaScript at Job Run Time. You might need to do this because you want to use the current environment to help determine what instruction to run next. That current environment may not be knowable at Job Definition Time. Perhaps you want to verify that Dexter really is where you told it to go, or you want to check on the status of some other Job before proceeding with this one.
+
+---
+
+### Running Functions on the do\_list
+
+To run arbitrary JS code during the running of a Job, wrap that code in a function definition like so:
+````javascript
+new Job({name: "my_job",
+         do_list: [function(){return Dexter.move_all_joints(ang1)}]
+        })
+````
+We could also do:
+````javascript
+function move_it_buddy(){return Dexter.move_all_joints(ang1)}
+new Job({name: "my_job",
+         do_list: [move_it_buddy]
+        })
+````
+particularly helpful for long functions or functions we want to call multiple times.
+
+We are not doing: `do_list: [move_it_buddy()]` because we don't want to CALL `move_it_buddy`, as that would put its result on the do\_list at define time. We just want to eval the global variable `move_it_buddy` to put its value, a function definition, onto the do\_list at define time.
+
+---
+
+When a JavaScript function is called, including when a running Job calls a function definition on its do\_list, it sets local variables of the function's parameters to the values passed in, and evaluates the code in the body of the function.
+In the cases above, ang1 will be eval'd at Job Run Time, as will the code that creates the instance of `move_all_joints`. Anything returned by a function definition on the do\_list will be dynamically added to the do\_list right below the function definition. Our do\_list started out with just one item, but after running that one item, our do\_list is extended by an instance of `move_all_joints`. That instance of `move_all_joints` is inserted into the do\_list immediately after the function that generated it, making it run immediately after the function. So now, if we change the value of ang1 between two runnings of `my_job`, we won't have to redefine the whole job in order to get the effect of changing the value of ang1.
+
+A function definition on a do\_list doesn't have to return anything. It may just have side effects like calling out for a print statement. But if it returns something that is not a valid instruction, the Job will error.
+
+---
+
+### Job Instance Access
+
+If you want to access the running Job Instance at run time, use a function definition on the do\_list, and reference this in the body of that function definition. Example:
+````javascript
+new Job({name: "my_job",
+         do_list:[function(){ this.user_data.foo = 2},
+                 function(){ out("foo: " + this.user_data.foo +
+                                 ", robot: " + this.robot.name) }
+                 ]})
+````    
+Note that using `user_data` is a convenient way to pass values from one instruction to another without cluttering the global variable space. `this` evaluates to the current job object.
+
+---
+
+### Flexibility and Complexity
+
+Jobs have a great deal of flexibility. We can use the full power of a general purpose programming language plus DDE's libraries to define them. During their running, Jobs can also use the the full power of a general purpose programming language plus DDE's libraries, or any that you import or create.
+
+Though powerful, this flexibility comes at the cost of complexity. Using JavaScript's function defining capability, you can hide (but not eliminate) many details. Also, DDE attempts to make writing JavaScript and Jobs as simple as possible, but it is still not simple, especially if you want to understand what's going on beneath the surface. The goal of Dexter is to enable you to make as many things as possible. This is why DDE needs to be so flexible.
+
+---
+
+## Debugging Javascript
 1. Understand the code
 - bad documentation. Bad docs are a bug and they cause bugs! Report / fix bad documentation. Including your own comments in your code.
 - wrong algorithm. 
