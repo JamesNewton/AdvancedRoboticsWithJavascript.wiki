@@ -363,7 +363,7 @@ particularly helpful for long functions or functions we want to call multiple ti
 
 ---
 
-### Referencing a Function vs Calling a Function
+### Referencing vs Calling a Function
 
 We are not doing: `do_list: [move_it_buddy()]` because we don't want to CALL `move_it_buddy`, as that would put its result on the do\_list at define time. We just want to eval the global variable `move_it_buddy` to put its value, a function definition, onto the do\_list at define time.
 
