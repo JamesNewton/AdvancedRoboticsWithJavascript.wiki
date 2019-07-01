@@ -257,6 +257,8 @@ _Note: This is a 3 day week._
 
 - [Making a Job for a Robot](https://drive.google.com/open?id=0B6PCkmO9RJLJUzZJbGJZVGtHb3c) (video 35 min) 
 
+Please try to follow along with this video and do the same things. If you see any differences, document them in a comment on the video or via an issue.
+
 ---
 
 ### do_list as a Queue
