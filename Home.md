@@ -308,6 +308,8 @@ To fully understand how a job operates, you must understand the difference betwe
 **Job Definition Time** When you select and evaluate the source code of a job, you are defining the Job. This simply uses JavaScript's eval function to evaluate the source code, just like evaling any source code. The result of evaling new `Job({name: "my_job" ...})` is an instance of the class `Job`. Once done, you can access the Job instance via `Job.my_job`
 Many properties of the job are accessible via, for example, `Job.my_job.name` , which returns the string of the Job's name.
 
+---
+
 ### Definition of the do\_list
 
 Of particular import is the do_list. In the case of:
@@ -325,7 +327,9 @@ Then it sets `Job.my_job` to the new Job instance. Within this instance, the pro
 ### Job Run time 
 
 Now let's walk through Job Run Time. You run a Job by clicking its job name button or by calling `Job.my_job.start()`
-One way to think of starting a job is that it is a second evaluation of the Job. Only this time, it is not using JavaScript's eval, it is using Job's special evaluator. Instead of taking an input of JavaScript source code, its taking input of the items on the do\_list (created via JS eval when defining the Job) which can be of many different types. Each instruction is "evaluated" by the Job differently, depending on its type. (similar to JavaScript's eval!) In the case of an instance of the `move_all_joints` instruction, that instance is transformed to a lower level instruction that is very similar to what you get when evaluating `make_ins("a", 90)`, then the 90 is converted from degrees into arcseconds, and sent to the Job's default robot, which better be a Dexter.
+One way to think of starting a job is that it is a second evaluation of the Job. Only this time, it is not using JavaScript's eval, it is using Job's special evaluator. Instead of taking an input of JavaScript source code, its taking input of the items on the do\_list (created via JS eval when defining the Job) which can be of many different types. Each instruction is "evaluated" by the Job differently, depending on its type. (similar to JavaScript's eval!) 
+
+In the case of an instance of the `move_all_joints` instruction, that instance is transformed to a lower level instruction that is very similar to what you get when evaluating `make_ins("a", 90)`, then the 90 is converted from degrees into arcseconds, and sent to the Job's default robot, which better be a Dexter because other robots probably won't understand the "a" oplet or be able to resolve a joint in units as fine as arcseconds (3600 arcseconds per degree).
 
 ---
 
@@ -358,14 +362,17 @@ new Job({name: "my_job",
 ````
 particularly helpful for long functions or functions we want to call multiple times.
 
-We are not doing: `do_list: [move_it_buddy()]` because we don't want to CALL `move_it_buddy`, as that would put its result on the do\_list at define time. We just want to eval the global variable `move_it_buddy` to put its value, a function definition, onto the do\_list at define time.
 
 ---
+
+### Referencing a Function vs Calling a Function
+
+We are not doing: `do_list: [move_it_buddy()]` because we don't want to CALL `move_it_buddy`, as that would put its result on the do\_list at define time. We just want to eval the global variable `move_it_buddy` to put its value, a function definition, onto the do\_list at define time.
 
 When a JavaScript function is called, including when a running Job calls a function definition on its do\_list, it sets local variables of the function's parameters to the values passed in, and evaluates the code in the body of the function.
 In the cases above, ang1 will be eval'd at Job Run Time, as will the code that creates the instance of `move_all_joints`. Anything returned by a function definition on the do\_list will be dynamically added to the do\_list right below the function definition. Our do\_list started out with just one item, but after running that one item, our do\_list is extended by an instance of `move_all_joints`. That instance of `move_all_joints` is inserted into the do\_list immediately after the function that generated it, making it run immediately after the function. So now, if we change the value of ang1 between two runnings of `my_job`, we won't have to redefine the whole job in order to get the effect of changing the value of ang1.
 
-A function definition on a do\_list doesn't have to return anything. It may just have side effects like calling out for a print statement. But if it returns something that is not a valid instruction, the Job will error.
+A function _definition_ on a do\_list doesn't have to return anything. It may just have side effects like calling out for a print statement. But if it returns something that is not a valid instruction, the Job will error.
 
 ---
 
