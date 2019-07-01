@@ -21,3 +21,6 @@ For more on this critical topic, see: [AISafety](AISafety)
 
 - https://codecombat.com
 - https://store.steampowered.com/app/464350/Screeps/
+
+## Interesting links:
+- https://www.amazon.com/Stuff-Matters-Exploring-Marvelous-Materials/dp/0544236041
