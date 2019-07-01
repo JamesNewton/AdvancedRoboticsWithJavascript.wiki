@@ -264,19 +264,14 @@ _Note: This is a 3 day week._
 Don't think of the do\_list as a program. It technically _is_ a program, but it doesn't include a lot of the things we expect: 
 - There is no way to return values from the instructions in the form `var variable = functionCall(parameter)` like regular Javascript. However, instructions on the do list CAN affect the state of the job, global variables, etc... 
 - The do\_list is "self modifying". Instructions (like function calls) can add items to the do\_list by returning them. The returned instructions are inserted into the do\_list just after the function. Most languages don't allow self modification
-
----
-
-### do_list as a Queue (continued)
-
 - The do\_list can't really do conditional statements, except via function calls and self modification. There is a `go_to` and a `loop` and the loop can accept a conditional statement, but that is just a fixed number of times to loop or a call to a function which returns true, false, or a number. If there are instructions you want the robot to execute only if some condition is true, you make a function, and in it you test the condition, then return the instructions it should execute. You can label a point in the queue and then go to that label. 
 - The "world" state as modified by the do\_list is available after the job completes. Most programs destroy all internal state variables when they end. You can go back and inspect the Job, and see its final state, including the final do\_list.
 
-The do\_list is really a queue. A list of instructions to do. Functions can be on the queue ("execute this function when its turn comes up") and they can return more instructions to put on the queue. 
-
 ---
 
-### DDE Job Workflow
+### DDE Job Queue Workflow
+
+The do\_list is really a queue. A list of instructions to do. Functions can be on the queue ("execute this function when its turn comes up") and they can return more instructions to put on the queue. 
 
 So the basic workflow is:
 - Queue up some instructions for the robot to do in the do\_list of a Job.
@@ -288,12 +283,12 @@ https://tylermcginnis.com/async-javascript-from-callbacks-to-promises-to-async-a
 ---
 
 ### Your first DDE program 
-(self-paced study 30 min) At this point, you should have all the tools we need to write jobs, but this is a chance for you to see that you can write a job, and run it on the simulator, and even on the real robot. 
+(self-paced study 30 min) See that you can write a job, and run it on the simulator and then on the real robot. 
 
 In DDE, select File / New, then go to Jobs / Insert example... / Dexter Moving. Notice there are two different ways to move the arm. You can copy those lines, and add new positions for the arm to move into. The `Dexter.move_all_joints` instruction takes 5 joint angles. The `Dexter.move_to` instruction takes an array of 3 numbers, x, y, z, indicating the position that Dexter should move to in meters.
 
 #### Units
-Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexter's full reach. A tenth of a meter (e.g. 0.1) is about 4 inches, which is about the length of your finger. A hundredth of a meter (e.g. 0.01), called a "centimeter", is a about a half inch (actually closer to 0.4 inches), or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
+Note that Dexter uses the metric system of measurement. So all units of distance are in meters. A meter is about 3 feet which is about Dexter's full reach. A tenth of a meter (e.g. 0.1) is about 4 inches, or about the length of your finger. A hundredth of a meter (e.g. 0.01), called a "centimeter", is a about a half inch (actually closer to 0.4 inches), or about the width of your little finger. And a thousandth of a meter (e.g. 0.001) called a "millimeter" is tiny, about a half of a tenth of an inch or about the thickness of a fingernail.
 
 So if you change the first digit to the right of the decimal point, you are moving about a finger length. The next digit, 2nd to the right, moves you about a finger width, and the 3rd moves you about the thickness of a fingernail.
 
@@ -317,8 +312,7 @@ new Job({name: "my_job",
          do_list: [Dexter.move_all_joints(ang1)]
          })
 ````
-evaluation sets the global variable `ang1` to 90.
-Then it sets `Job.my_job` to the new Job instance. Within this instance, the property `Job.my_job.do_list` will be effectively set to an array of instructions. We say "effectively" because the actual do\_list isn't bound until the job is started. It is cached away so that it can be copied afresh for each starting of the job. But in any case, the do\_list will now be an array containing just one instance of the `move_all_joints` instruction. This instance will have its joint1 angle set to 90 because ang1 is evaled when the Job definition is evaluated, and ang1 evals to 90. If you simply eval `Dexter.move_all_joints(90)`, you can inspect the returned object and see that it has an `array_of_angles` property storing where the Dexter's angles will be commanded to go when the Job is actually run.
+evaluation sets the global variable `ang1` to 90. Then it sets `Job.my_job` to the new Job instance. Within this instance, the property `Job.my_job.do_list` will be effectively set to an array of instructions. We say "effectively" because the actual do\_list isn't bound until the job is started. It is cached away so that it can be copied afresh for each starting of the job. But in any case, the do\_list will now be an array containing just one instance of the `move_all_joints` instruction. This instance will have its joint1 angle set to 90 because ang1 is evaled when the Job definition is evaluated, and ang1 evals to 90. If you simply eval `Dexter.move_all_joints(90)`, you can inspect the returned object and see that it has an `array_of_angles` property storing where the Dexter's angles will be commanded to go when the Job is actually run.
 
 ---
 
@@ -333,13 +327,17 @@ In the case of an instance of the `move_all_joints` instruction, that instance i
 
 ### Re-Running a Job 
 
-After a job has finished, you can rerun it by clicking its  job name button or calling its start method again. This does not redefine the job. So for instance, if between two runnings of a Job, we set our global variable of ang1 to 45, that will have no effect on the 2nd running of our job, because we are not re-evaluating ang1 or even `Dexter.move_all_joints(ang1)`. Nor are we re-defining my_job. That Joint1 inside the instance of `move_all_joints` is still 90, so our 2nd running of `my_job` should behave the same, even if we modify the value of ang1. Actually if you do re_run `my_job`, it won't be exactly the same because the Dexter robot will now be at a pose with Joint 1 equal to 90, so in our 2nd running, the robot won't move. But besides this initial "set up move", following moves would be the same between the two runnings.
+After a job has finished, you can rerun it by clicking its  job name button or calling its start method again. This does not redefine the job. So for instance, if between two runnings of a Job, we set our global variable of ang1 to 45, that will have no effect on the 2nd running of our job, because we are not re-evaluating ang1 or even `Dexter.move_all_joints(ang1)`. 
+
+Nor are we re-defining my_job. That Joint1 inside the instance of `move_all_joints` is still 90, so our 2nd running of `my_job` should behave the same, even if we modify the value of ang1. Actually if you do re_run `my_job`, it won't be exactly the same because the Dexter robot will now be at a pose with Joint 1 equal to 90, so in our 2nd running, the robot won't move. But besides this initial "set up move", following moves would be the same between the two runnings.
 
 ---
 
 ### Functions on the do_list 
 
 The most flexible of instruction types is a JavaScript function. This allows you to execute arbitrary JavaScript at Job Run Time. You might need to do this because you want to use the current environment to help determine what instruction to run next. That current environment may not be knowable at Job Definition Time. Perhaps you want to verify that Dexter really is where you told it to go, or you want to check on the status of some other Job before proceeding with this one.
+
+_Functions allow you to make changes to what happens while the job is running._
 
 ---
 
@@ -365,7 +363,7 @@ particularly helpful for long functions or functions we want to call multiple ti
 
 ### Referencing vs Calling a Function
 
-We are not doing: `do_list: [move_it_buddy()]` because we don't want to CALL `move_it_buddy`, as that would put its result on the do\_list at define time. We just want to eval the global variable `move_it_buddy` to put its value, a function definition, onto the do\_list at define time.
+We are not doing: `do_list: [move_it_buddy()]` because we don't want to CALL `move_it_buddy`, as that would put its result on the do\_list at define time. We just want to eval the global variable `move_it_buddy` to put its value, which is a function definition, onto the do\_list at define time.
 
 When a JavaScript function is called, including when a running Job calls a function definition on its do\_list, it sets local variables of the function's parameters to the values passed in, and evaluates the code in the body of the function.
 In the cases above, ang1 will be eval'd at Job Run Time, as will the code that creates the instance of `move_all_joints`. Anything returned by a function definition on the do\_list will be dynamically added to the do\_list right below the function definition. Our do\_list started out with just one item, but after running that one item, our do\_list is extended by an instance of `move_all_joints`. That instance of `move_all_joints` is inserted into the do\_list immediately after the function that generated it, making it run immediately after the function. So now, if we change the value of ang1 between two runnings of `my_job`, we won't have to redefine the whole job in order to get the effect of changing the value of ang1.
@@ -423,9 +421,8 @@ Short tutorial, taken from [Debugging Jobs in DDE](https://drive.google.com/file
 - `out()` You can wrap this around just about anything to see what it's returning. e.g. To see what `i+1` actually is in:
 <BR>`var sin=[];`
 <BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + ( i + 1 ) + "_A2D_SIN") }` just change it to 
-<BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + out( i + 1 ) + "_A2D_SIN") }` and eval the line. 
-
-- Comment out sections. Never use /* \*/ in code so the \*/ doesn't un-comment previously commented-out parts. Use // in code and /* \*/ to debug by removing parts to focus on problem areas.
+<BR>`for (var i = 0; i < joints; i++) { sin[i] = eval("Dexter.J" + out( i + 1 ) + "_A2D_SIN") }` and eval the line. Unlike `console.log` out still returns the value it outs, so it doesn't get in the way!
+- Comment out sections. Never use /* \*/ in code so the \*/ doesn't un-comment previously commented-out parts. Use // in code and /* \*/ to debug by removing parts to focus on problem areas. (ask for an example if this doesn't make sense).
 
 - [Debugging Jobs in DDE](https://drive.google.com/file/d/0B6PCkmO9RJLJTDFfYTNqYS1PdHM/view) (video instruction, 50 min)
 
