@@ -561,6 +561,7 @@ There are many ways to get the design of a physical object into a computer. Most
 - **Slow down narrow, tall, objects.** Anything that prints two quickly won't have time to cool and harden before the next layer is applied. Some slicers are smart enough to pause between layers, some have settings you can add for this ("minimum layer time") but if that isn't possible, you can add another object; either a duplicate if you need two, or a simple "tower" so that the print head has to go back and forth between the two for each layer, which slows it down.
 - **Know your filament width** The nozzle in the print head extrudes plastic at some fixed diameter. If you design a part with sections that are narrower than that, they won't print. If you have parts that are smaller than 2 filament diameters, you are only going to get one. 
 
+<a href="https://www.google.com/search?q=3d+print+fails&rlz=1C1CHBF_enUS755US755&source=lnms&tbm=isch&sa=X&ved=0ahUKEwjxg4XgoKPjAhWB-VQKHZ1iAtkQ_AUIECgB&biw=1416&bih=749&dpr=1.13">3d print fails</a>
 ---
 
 ### OpenJSCAD.org "Programming Reality"
@@ -605,29 +606,33 @@ https://openjscad.org/#https://raw.githubusercontent.com/JamesNewton/HybridDiskE
 <br>actually opens this file for editing<br>
 https://github.com/JamesNewton/HybridDiskEncoder/blob/master/encoderdisk.jscad
 
+### Challenge:
+Make a car. Or an object of some kind with at least 5 parts, and with some parts of complex shape. Edit (fork) this file: <a href="https://github.com/JamesNewton/AdvancedRoboticsWithJavascript/blob/master/cad/car.jscad">car.jscad</a> to improve the design, then submit a pull request. See the comments in the file.
+
 ---
+## Week 3 Day 2: End Effectors.
 
-## Week 3 Day 2: Designing your end effector / starting to print
- _TODO: How end effectors help a robot get work done. How Dexter accepts end effectors. How new end effectors can be made from existing templates._ 
-
-#### End Effectors
-These are the things that actually contact objects in the world and (hopefully) get work done. The human analog is your fingers, but probably a better example is a tool held in your fingers because robots can often change their end effectors, in the same way you can change which tool you are holding. 
-
-#### Tool interface
+### Tool interface
 The thing at the end of the robot arm that holds an end effector. On the Dexter HD the tool interface is called the "SpanMount" and you can [download the STL file for it from Thingiverse](https://www.thingiverse.com/download:5594033). 
 
+![Dexter HD Tool Interface](https://cdn.thingiverse.com/renders/00/05/09/0f/7f/8fc3f282d7f24598f2e653b965b39de3_preview_featured.jpg)
+
 ---
+
+### SpanMount
 
 ![Dexter HD Tool Interface](https://cdn.thingiverse.com/renders/00/05/09/0f/7f/8fc3f282d7f24598f2e653b965b39de3_preview_featured.jpg)
 
 End effectors slid onto the tool interface over that diamond shaped rail in the center. The two small holes on the right hold a servo in place, and the shaft of the servo is centered over that large single hole on the right. On the servo shaft, a part called the "SpanDriver" ( [STL](https://www.thingiverse.com/download:5594001) ) is attached and comes up through that hole to make contact with the end effector. This can be made to slide into a slot in a part of the end effector to make it move. 
 
+### Challenge
+
+Design an end effector for Dexter that does something useful. e.g. hold a pen, hold a microscope, hold a camera and a laser line. 
+
 ---
 
-## Week 3 Day 3: Designing / debugging your end effector
 
-
-## Week 3 Day 4: Intro to Machine Vision
+## Week 3 Day 3: Intro to Machine Vision
 (we will also continue to debug and print end effectors)
 
 Believe it or not, Javascript in the browser is more than fast enough to do machine vision [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html). Your computers may not have webcams, but you can use still pictures as sources to do images processing. 
@@ -669,7 +674,7 @@ OR
 get the average of all pixels in gray, then is the number more or less than 128?
 We could use this as a "lights on in the room" detector,
 the very simplest machine vision.
-Then the nest day we can move on to the fancier stuff:
+Then the next day we can move on to the fancier stuff:
 blob detection, object detection using the "difference of 2 pictures"
 a background and a "with object in it" algorithm that
 you and I discussed way back when. We can call the DDE
@@ -681,6 +686,18 @@ fn that does this.
 
 ---
 
+## Week 3 Day 4: Machine Vision Difference
+
+### Group Challenge 1
+Make a DDE job that takes two pictures (camera frames) and finds the difference of them. 
+
+### Group Challenge 2
+Using two pictures of the same scene where one picture has a laser line, and the other doesn't, find the distance to the objects in the picture which the laser line strikes, given the height of the camera above the laser line.
+
+### Group Challenge 3
+Recode the above in raw Javascript avoiding libraries (if possible) to run in the browser on a Smartphone using the onboard camera, and triggering the laser line manually. 
+
+---
 
 ## Week 3 Day 5: Printing / Machine Vision examples
 
