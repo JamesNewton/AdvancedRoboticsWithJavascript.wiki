@@ -24,3 +24,4 @@ For more on this critical topic, see: [AISafety](AISafety)
 
 ## Interesting links:
 - https://www.amazon.com/Stuff-Matters-Exploring-Marvelous-Materials/dp/0544236041
+- https://blog.bitsrc.io/a-beginners-guide-to-regular-expressions-regex-in-javascript-9c58feb27eb4 "A programmer has a problem and thinks, 'I know! I'll use regular expressions'. Now they have two problems."
