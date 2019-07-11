@@ -659,7 +659,7 @@ To improve the amount of light we collect from each point, we can use a lens. Wh
 
 Between all the pixels and colors, each image includes a stunning amount of data. Quite often, we don't need all that to get our work done, and having too much information slows us down. So we can modify the images to remove unneeded data. We can also modify the pictures to highlight important data. 
 
-### The concept of contrast,
+The concept of contrast,
 The concept (high level) of SIMPLIFY to derive value ie
 REMOVE data until you get to the very minimal amount that
 you need to get a job done (we don't need, color, heck
@@ -667,12 +667,15 @@ we don't even need gray scale, we just need b&w.
 Then we can 'read a pixel value (and get back "true or false" (while or black).
 And then we've done our first "ANALYSIS" (ie machine vision.)
 I like getting just ONE BIT out of picture,
-ie ghet th b & w from teh center pixel
+ie get the b & w from the center pixel
 OR
 get the average of all pixels in gray, then is the number more or less than 128?
 We could use this as a "lights on in the room" detector,
 the very simplest machine vision.
 
+---
+
+### Simplify Image Data
 In DDE, we can open a picture and convert it from color to grey. To see this in DDE, save your work, File / New, then Insert / Machine vision / Show Grey. Evaluate the program and Choose picture, then press "Show Image" to see both the original and the modified version. Close the dialog and look at the code. 
 
 Modify the program to convert the picture to black and white, instead of just Grey. 
@@ -701,22 +704,23 @@ This web page explains how structured light from a laser line can be used to ver
 http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/actlite.htm
 
 Basically, it uses a laser line to illuminate an object, but it turns the line on and off to easily find the difference:<br>
- <IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan3.jpg">
-<IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan4.jpg">
-<IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan5.jpg">
+ <IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan3.jpg"><IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan4.jpg"><IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan5.jpg">
 
-### Group Challenge 1
+### Challenge 1
 Make a DDE job that takes two pictures (camera frames) and finds the difference of them. 
 
-### Group Challenge 2
+### Challenge 2
 Using two pictures of the same scene where one picture has a laser line, and the other doesn't, find the distance to the objects in the picture which the laser line strikes, given the height of the camera above the laser line.
 
 ---
 
 ## Week 3 Day 5: Printing / Machine Vision examples
 
-### Group Challenge 3
-Recode the above in raw Javascript avoiding libraries (if possible) to run in the browser on a Smartphone using the onboard camera, and triggering the laser line manually. 
+### Challenge: Draw with Dexter
+Finish printing and test the pen holders, programming the arm to write a message or draw a picture.
+
+### Challenge: Distance Detection
+Use the image processing to detect the laser line without subtracting. E.g. Detect red only in the picture and only above a threshold to filter out everything but the laser line. 
 
 ---
 
