@@ -639,11 +639,15 @@ Believe it or not, Javascript in the browser is more than fast enough to do mach
 
 ---
 
+### Physics of Light
+
 To be effective in developing methods for machine vision, we must understand the physics of light. Light travels in straight lines. If we want to find out how much light is coming to us from any point out in the room, we can use a light sensor. But the sensor will have light from many points hit it. We can put the sensor at the end of a tube, so that only the light from where we point the tube is recorded. Don't be confused... light is coming from that point and going off in many different directions, but only one ray comes from that point, and manages to go all the way down the tube to our sensor. All the other rays of light from that point are wasted; we don't sense them. 
 
 We could move the tube around to see light from all the different points and so build up an image. Each tube and sensor measuring one point of light from the world would generate a single **pic**ture **el**ement aka pixel. ("Pickel" was taken, "Pictel" was hard to say.) We could have many sensors and many tubes, but it turns out we can simplify that by having an array of sensors behind a barrier with a small point in the center. Then _only_ the light from points at the top will fall on sensors at the bottom. Our sensors can be made smaller and smaller to increase resolution, but they must be very sensitive. Again, that point is the source of many rays of light, but only one makes it through the pinhole to the sensor.
 
 ---
+
+### Pin Hole vs Lens
 
 <img src="https://raw.githubusercontent.com/JamesNewton/AdvancedRoboticsWithJavascript/master/docs/pinhole-vs-lens.png">
 
@@ -651,15 +655,9 @@ To improve the amount of light we collect from each point, we can use a lens. Wh
 
 ---
 
+## Week 3 Day 4: Machine Vision Difference
+
 Between all the pixels and colors, each image includes a stunning amount of data. Quite often, we don't need all that to get our work done, and having too much information slows us down. So we can modify the images to remove unneeded data. We can also modify the pictures to highlight important data. 
-
-What's color?
-
-In DDE, we can open a picture and convert it from color to grey. To see this in DDE, save your work, File / New, then Insert / Machine vision / Show Grey. Evaluate the program and Choose picture, then press "Show Image" to see both the original and the modified version. Close the dialog and look at the code. 
-
-Modify the program to convert the picture to black and white, instead of just Grey. Post your program in your github repo. 
-
----
 
 ### The concept of contrast,
 The concept (high level) of SIMPLIFY to derive value ie
@@ -674,19 +672,38 @@ OR
 get the average of all pixels in gray, then is the number more or less than 128?
 We could use this as a "lights on in the room" detector,
 the very simplest machine vision.
-Then the next day we can move on to the fancier stuff:
-blob detection, object detection using the "difference of 2 pictures"
+
+In DDE, we can open a picture and convert it from color to grey. To see this in DDE, save your work, File / New, then Insert / Machine vision / Show Grey. Evaluate the program and Choose picture, then press "Show Image" to see both the original and the modified version. Close the dialog and look at the code. 
+
+Modify the program to convert the picture to black and white, instead of just Grey. 
+Hint: <a href="https://docs.opencv.org/3.4/d7/d1b/group__imgproc__misc.html#gae8a4a146d1ca78c626a53577199e9c57">
+<tt>cv.threshold(gray_mat, bw_mat, 128, 255, cv.THRESH_BINARY)</tt></a>
+Post your program in your github repo. 
+
+---
+
+### DDE Machine Vision Examples
+
+- Insert / Machine Vision / Blob Detection, Read through the program.
+
+- Insert / Machine Vision / Face Recognition, Read through the program.
+
+---
+
+### Structured Light
+
+Object detection using the "difference of 2 pictures" 
 a background and a "with object in it" algorithm that
 you and I discussed way back when. We can call the DDE
 fn that does this.
 
----
+This web page explains how structured light from a laser line can be used to very quickly find the range to an object across a path.<br>
+http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/actlite.htm
 
-- DDE Machine Vision Examples
-
----
-
-## Week 3 Day 4: Machine Vision Difference
+Basically, it uses a laser line to illuminate an object, but it turns the line on and off to easily find the difference:<br>
+ <IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan3.jpg">
+<IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan4.jpg">
+<IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan5.jpg">
 
 ### Group Challenge 1
 Make a DDE job that takes two pictures (camera frames) and finds the difference of them. 
@@ -694,29 +711,29 @@ Make a DDE job that takes two pictures (camera frames) and finds the difference 
 ### Group Challenge 2
 Using two pictures of the same scene where one picture has a laser line, and the other doesn't, find the distance to the objects in the picture which the laser line strikes, given the height of the camera above the laser line.
 
-### Group Challenge 3
-Recode the above in raw Javascript avoiding libraries (if possible) to run in the browser on a Smartphone using the onboard camera, and triggering the laser line manually. 
-
 ---
 
 ## Week 3 Day 5: Printing / Machine Vision examples
+
+### Group Challenge 3
+Recode the above in raw Javascript avoiding libraries (if possible) to run in the browser on a Smartphone using the onboard camera, and triggering the laser line manually. 
 
 ---
 
 
 # Week 4
 
-## Week 4 Day 1: Define the problem to be solved (how the arm needs to move)
+## Week 4 Day 1: Build the Bot
 
 ---
 
 
-## Week 4 Day 2: First version of the job
+## Week 4 Day 2: Add sensors to the Bot
 
 ---
 
 
-## Week 4 Day 3: Debug the Job
+## Week 4 Day 3: Add Javascript to Navigate
 
 ---
 
@@ -726,7 +743,7 @@ Recode the above in raw Javascript avoiding libraries (if possible) to run in th
 ---
 
 
-## Day 5: Presentations and demos
+## Week 4 Day 5: Presentations and demos
 
 ---
 
