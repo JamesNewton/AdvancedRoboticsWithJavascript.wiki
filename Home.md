@@ -695,11 +695,6 @@ Post your program in your github repo.
 
 ### Structured Light
 
-Object detection using the "difference of 2 pictures" 
-a background and a "with object in it" algorithm that
-you and I discussed way back when. We can call the DDE
-fn that does this.
-
 This web page explains how structured light from a laser line can be used to very quickly find the range to an object across a path.<br>
 http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/actlite.htm
 
