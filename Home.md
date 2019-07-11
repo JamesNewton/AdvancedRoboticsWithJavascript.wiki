@@ -706,10 +706,10 @@ http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/actlite.htm
 Basically, it uses a laser line to illuminate an object, but it turns the line on and off to easily find the difference:<br>
  <IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan3.jpg"><IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan4.jpg"><IMG SRC="http://techref.massmind.org/techref/com/cyberg8t/www/http/pendragn/scan5.jpg">
 
-### Challenge 1
+#### Challenge 1
 Make a DDE job that takes two pictures (camera frames) and finds the difference of them. 
 
-### Challenge 2
+#### Challenge 2
 Using two pictures of the same scene where one picture has a laser line, and the other doesn't, find the distance to the objects in the picture which the laser line strikes, given the height of the camera above the laser line.
 
 ---
