@@ -637,6 +637,9 @@ Design an end effector for Dexter that does something useful. e.g. hold a pen, h
 
 Believe it or not, Javascript in the browser is more than fast enough to do machine vision [OpenCV.js](https://docs.opencv.org/3.4/d5/d10/tutorial_js_root.html). Your computers may not have webcams, but you can use still pictures as sources to do images processing. 
 
+FYI, the actual library of Javascript code, can be included in a web page via:<br>
+`<script src="https://docs.opencv.org/master/opencv.js"></script>` It's "only" 8.8MB... 
+
 ---
 
 ### Physics of Light
