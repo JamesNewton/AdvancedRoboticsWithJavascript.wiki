@@ -727,6 +727,21 @@ Use the image processing to detect the laser line without subtracting. E.g. Dete
 
 ## Week 4 Day 1: Build the Bot
 
+### Bot Body
+
+- Two bits of laser cut cardboard, one marble castor, and one short white zip tie. 
+- - Clean out the holes of the castor holder as needed with your small phillips screwdriver and a rotating / drilling motion.
+- - Clear any remaining cutouts from the cardboard parts. Press from the white side to the brown side along the edge of the cut with your fingernail until they are clear. For the smaller holes / slots, press them out with the end of the screwdriver.
+- - Bend the cardboard parts along the dotted lines, keeping the white surface on the outside.
+- - Align the nose (part with two large circles cut out) at an angle with the slanted side of the other half. 
+- - Insert a small white zip tie through the slot on each side and pull it tight. This can be... fiddly. P.S. It looks better if the "head" of the zip tie is on the inside of the bot. 
+- - Place one tab of the marble castor on the slot on the bottom, and insert a small white zip tie through that, and through the slot on the front, then back around through the notch on the front to tie those all three together. 
+- - Add a short black zip tie through one of the tabs on the back of the castor, through the matching hole in the bottom, over to the other hole, and back through the other tab. Make sure you close it around the outside of the castor, not over the marble.
+
+
+
+[ESP-8266](http://techref.massmind.org/techref/esp-8266.htm) [Kit](https://www.addicore.com/CardboardSumoBot-p/ad494.htm) [Schematic](https://uc11cb5c35d517f143848fc34696.dl.dropboxusercontent.com/cd/0/inline2/AkpBefDkNJuFQ1OVTyszO5BnoQr1hTD5BQE2gD-RyGWTKROgHprRrgua7jmAkbbYgXiNmyhYccJ81gqkhCeQOdEli-yA3oJwRao2X1MdlPt00WMmV7tOmjpX_ghg0Z9qbsYi-hFxynteJH4THaLBlwHhyrLkXI1znV1eDxvLSytcScno6zsYZwRKnZ00iF_d87dmaQx8GoaBzOqNjzDO6f1iL2kAKVPZJIphiH8XbsFYzPrr7UC-BgF7X5ezisD1MNfmHzoWthDzae9x6zvpWm7kJYmcSX82lBLRQNNy6D_iOBOhXmqpdxcD_yFDBEOYpQGRz5Yn_fMKhpazFGOn2aHB/file#) [Source](https://github.com/JamesNewton/BattleBot-Control/tree/patch-2)
+
 ---
 
 
