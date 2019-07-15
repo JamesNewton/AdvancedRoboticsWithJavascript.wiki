@@ -725,22 +725,73 @@ Use the image processing to detect the laser line without subtracting. E.g. Dete
 
 # Week 4
 
-## Week 4 Day 1: Build the Bot
+Bots, asides, and challenges
+
+---
+
+## Week 4 Day 1: the Bot
+
+![](https://user-images.githubusercontent.com/419392/61190621-0f8eef00-a654-11e9-9400-9e342138d809.png)
+
+[ESP-8266](http://techref.massmind.org/techref/esp-8266.htm) [Kit](https://www.addicore.com/CardboardSumoBot-p/ad494.htm) [Schematic](https://uc11cb5c35d517f143848fc34696.dl.dropboxusercontent.com/cd/0/inline2/AkpBefDkNJuFQ1OVTyszO5BnoQr1hTD5BQE2gD-RyGWTKROgHprRrgua7jmAkbbYgXiNmyhYccJ81gqkhCeQOdEli-yA3oJwRao2X1MdlPt00WMmV7tOmjpX_ghg0Z9qbsYi-hFxynteJH4THaLBlwHhyrLkXI1znV1eDxvLSytcScno6zsYZwRKnZ00iF_d87dmaQx8GoaBzOqNjzDO6f1iL2kAKVPZJIphiH8XbsFYzPrr7UC-BgF7X5ezisD1MNfmHzoWthDzae9x6zvpWm7kJYmcSX82lBLRQNNy6D_iOBOhXmqpdxcD_yFDBEOYpQGRz5Yn_fMKhpazFGOn2aHB/file#) [Source](https://github.com/JamesNewton/BattleBot-Control/tree/patch-2)
+
+---
+
+### Data Flow between Bot and PC
+https://user-images.githubusercontent.com/419392/61191317-c9d72400-a65d-11e9-881e-cb07c6a444ba.png
+
+---
 
 ### Bot Body
 
-- Two bits of laser cut cardboard, one marble castor, and one short white zip tie. 
-- - Clean out the holes of the castor holder as needed with your small phillips screwdriver and a rotating / drilling motion.
-- - Clear any remaining cutouts from the cardboard parts. Press from the white side to the brown side along the edge of the cut with your fingernail until they are clear. For the smaller holes / slots, press them out with the end of the screwdriver.
-- - Bend the cardboard parts along the dotted lines, keeping the white surface on the outside.
-- - Align the nose (part with two large circles cut out) at an angle with the slanted side of the other half. 
-- - Insert a small white zip tie through the slot on each side and pull it tight. This can be... fiddly. P.S. It looks better if the "head" of the zip tie is on the inside of the bot. 
-- - Place one tab of the marble castor on the slot on the bottom, and insert a small white zip tie through that, and through the slot on the front, then back around through the notch on the front to tie those all three together. 
-- - Add a short black zip tie through one of the tabs on the back of the castor, through the matching hole in the bottom, over to the other hole, and back through the other tab. Make sure you close it around the outside of the castor, not over the marble.
+With: Two bits of laser cut cardboard, one marble castor, and 3 short white zip ties and 1 short black zip tie. <br>
+Using: A small screwdriver and bias cutters.
+- Clean out the holes of the castor holder as needed with your small phillips screwdriver and a rotating / drilling motion.
+- Clear any remaining cutouts from the cardboard parts. Press from the white side to the brown side along the edge of the cut with your fingernail until they are clear. For the smaller holes / slots, press them out with the end of the screwdriver.
+- Bend the cardboard parts along the dotted lines, keeping the white surface on the outside.
+- Align the nose (part with two large circles cut out) at an angle with the slanted side of the other half. 
+- Insert a small white zip tie through the slot on each side and pull it tight. This can be... fiddly. P.S. It looks better if the "head" of the zip tie is on the inside of the bot. 
+- Place one tab of the marble castor on the slot on the bottom, and insert a small white zip tie through that, and through the slot on the front, then back around through the notch on the front to tie those all three together. 
+- Add a short black zip tie through one of the tabs on the back of the castor, through the matching hole in the bottom, over to the other hole, and back through the other tab. Make sure you close it around the outside of the castor, not over the marble.
+- Snip off the ends of all the zip ties, HOLDING THEM so they don't go flying off! Keep the ends and use two of them to pin the top to the back of the sides. 
 
+---
 
+### Electronics
+With: a Boffin PCB, Battery Pack, 4 AA batteries<br>
+Using: Small phillips screwdriver
+- Unscrew both screws on the blue terminal block so there is space for the wires between the metal block and metal spring.
+- Screw the BLACK wire to the "GND" terminal, and the RED wire to the "+5" terminal (note: It's not actually gonna get +5 volts, but 1.6 volts * 4 batteries is close enough). 
+- Make sure the switch on the battery case is OFF
+- Insert the 4 AA batteries, with the spring against the flat end and the nub against the nub end. 
+- Show it to someone to make sure you have it right, place the PCB on a non-metalic surface, and turn the switch on. You should see a blinking green light after a brief flash of the blue light. 
+- Assuming that went well, put the sticker from your PCB bag on the bottom of your bot body, and see if you can connect to the WiFi name on the sticker. 
 
-[ESP-8266](http://techref.massmind.org/techref/esp-8266.htm) [Kit](https://www.addicore.com/CardboardSumoBot-p/ad494.htm) [Schematic](https://uc11cb5c35d517f143848fc34696.dl.dropboxusercontent.com/cd/0/inline2/AkpBefDkNJuFQ1OVTyszO5BnoQr1hTD5BQE2gD-RyGWTKROgHprRrgua7jmAkbbYgXiNmyhYccJ81gqkhCeQOdEli-yA3oJwRao2X1MdlPt00WMmV7tOmjpX_ghg0Z9qbsYi-hFxynteJH4THaLBlwHhyrLkXI1znV1eDxvLSytcScno6zsYZwRKnZ00iF_d87dmaQx8GoaBzOqNjzDO6f1iL2kAKVPZJIphiH8XbsFYzPrr7UC-BgF7X5ezisD1MNfmHzoWthDzae9x6zvpWm7kJYmcSX82lBLRQNNy6D_iOBOhXmqpdxcD_yFDBEOYpQGRz5Yn_fMKhpazFGOn2aHB/file#) [Source](https://github.com/JamesNewton/BattleBot-Control/tree/patch-2)
+---
+
+### Motors
+With: 2 Servo Motors, 2 Wheels, 2 large black strap ties<br>
+Using: Small phillips screwdriver
+- Make sure the battery pack is turned OFF
+- The servo wires are brown, red, orange. The brown is "GND", the orange is "I/O" (and the red is "5V" but it's in the middle so hard to get that'n on wrong, ay?). Make sure you have them the right way 'round and then connect one to "D1" and other to "D2" on the PCB.
+- Turn the power on. The wheels should jerk, then settle down to not moving. There is a tiny adjustment screw inside the back of the servo to zero it out if it keeps moving. Connect and notice which way they turn when you move the onscreen "joystick" so you can decide which should be right and which left. Power off to save battery.
+- Using a large black strap tie, secure each motor in place. Notice that you can make the axle be a bit closer to the front or the back depending on which way you lay the motor down. 
+- Screw a wheel onto each motor. Make sure the wheel is all the way on the shaft, and use the screw from the wheel package to hold it in place. Tighten it down while holding the wheel so the motor doesn't spin.
+
+---
+
+### Drive
+Power on the bot, connect, and drive it around. Have a sumo battle with anyone else who's bot is ready. "Chaos erupts" 
+
+**Challenge 1:** Since we have some extra motors, figure out where to connect one and how to control it. What weapon could you control with that?
+
+---
+
+### Editor
+
+Use the gear icon to open the EDIT function. (Note: It takes a bit to load, and works a LOT better on a laptop than it does on a cell). 
+
+**Challenge 2:**
 
 ---
 
