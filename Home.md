@@ -731,7 +731,7 @@ Bots, asides, and challenges
 
 ## Week 4 Day 1: the Bot
 
-![](https://user-images.githubusercontent.com/419392/61190621-0f8eef00-a654-11e9-9400-9e342138d809.png)
+<img src="https://user-images.githubusercontent.com/419392/61190621-0f8eef00-a654-11e9-9400-9e342138d809.png" height="50%" width="50%">
 
 [ESP-8266](http://techref.massmind.org/techref/esp-8266.htm) [Kit](https://www.addicore.com/CardboardSumoBot-p/ad494.htm) [Schematic](https://uc11cb5c35d517f143848fc34696.dl.dropboxusercontent.com/cd/0/inline2/AkpBefDkNJuFQ1OVTyszO5BnoQr1hTD5BQE2gD-RyGWTKROgHprRrgua7jmAkbbYgXiNmyhYccJ81gqkhCeQOdEli-yA3oJwRao2X1MdlPt00WMmV7tOmjpX_ghg0Z9qbsYi-hFxynteJH4THaLBlwHhyrLkXI1znV1eDxvLSytcScno6zsYZwRKnZ00iF_d87dmaQx8GoaBzOqNjzDO6f1iL2kAKVPZJIphiH8XbsFYzPrr7UC-BgF7X5ezisD1MNfmHzoWthDzae9x6zvpWm7kJYmcSX82lBLRQNNy6D_iOBOhXmqpdxcD_yFDBEOYpQGRz5Yn_fMKhpazFGOn2aHB/file#) [Source](https://github.com/JamesNewton/BattleBot-Control/tree/patch-2)
 
@@ -756,6 +756,24 @@ With: 2 laser cut parts, one marble castor, 3 short white and 1 short black zip 
 
 ---
 
+### Arduino Simulation in TinkerCAD
+
+https://www.youtube.com/watch?v=yyG0koj9nNY
+
+- Go to https://www.tinkercad.com 
+- Sign in with Google account (or whatever)
+- Click "Circuits" on the left
+- Click "Create new circuit"
+- Change "Components" to "Arduino" under "Starters"
+- Scroll down and drag the "Servo" starter into the work area on the left.
+- Click "Code" on the toolbar near the right
+- Change the "Blocks" pull down to "Blocks + Text"
+- Click "Start Simulation" Notice that if you click any of the line numbers, the program will pause and you can step through it and hover to see variable values.
+
+**Challenge 1:** Change the program to move between 45 and 90 degrees. For credit: Hit "Share", "Invite people", "Copy" and then post it to an issue on the class Repo.
+
+---
+
 ### Electronics
 With: a Boffin PCB, Battery Pack, 4 AA batteries<br>
 Using: Small phillips screwdriver
@@ -763,8 +781,28 @@ Using: Small phillips screwdriver
 - Screw the BLACK wire to the "GND" terminal, and the RED wire to the "+5" terminal (note: It's not actually gonna get +5 volts, but 1.6 volts * 4 batteries is close enough). 
 - Make sure the switch on the battery case is OFF
 - Insert the 4 AA batteries, with the spring against the flat end and the nub against the nub end. 
-- Show it to someone to make sure you have it right, place the PCB on a non-metalic surface, and turn the switch on. You should see a blinking green light after a brief flash of the blue light. 
+- Show it to someone to make sure you have it right, place the PCB on a non-metallic surface, and turn the switch on. You should see a blinking green light after a brief flash of the blue light. 
 - Assuming that went well, put the sticker from your PCB bag on the bottom of your bot body, and see if you can connect to the WiFi name on the sticker. 
+
+---
+
+### Servos
+The shaft of a servo will move to a position that matches the width of the pulse it is sent. A pulse of 1mS will rotate the shaft all the way in one direction, and a pulse of 2mS will move to the other end. A 1.5mS pulse will center the shaft. You can send a pulse about 50 times a second. But the Arduino system does all that for you.
+
+What's in a servo?<br>
+https://www.youtube.com/watch?v=ZZhuD78BLDk
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Micro_servo.jpg/320px-Micro_servo.jpg">
+
+---
+
+### Connection
+To connect a servo, you need three pins:
+1. Ground (brown or black wire)
+2. Power (5 to 6 volts, on the red or center wire)
+3. Pulses from a GPIO pin on the Arduino. (usually a yellow or orange wire)
+
+<img src="https://static.rcgroups.net/forums/attachments/3/4/6/5/1/a821838-98-servo.jpg">
 
 ---
 
@@ -782,7 +820,7 @@ Using: Small phillips screwdriver
 ### Drive
 Power on the bot, connect, and drive it around. Have a sumo battle with anyone else who's bot is ready. "Chaos erupts" 
 
-**Challenge 1:** Since we have some extra motors, figure out where to connect one and how to control it. What weapon could you control with that?
+**Challenge 2:** Since we have some extra motors, figure out where to connect one and how to control it. What weapon could you control with that? Post your ideas in an issue on the class repo.
 
 ---
 
@@ -792,17 +830,71 @@ Use the gear icon to open the EDIT function. (Note: It takes a bit to load, and 
 
 <img src="https://user-images.githubusercontent.com/419392/61190149-76a8a580-a64c-11e9-9cc8-645bc6d0641d.png" height="50%" width="50%">
 
-**Challenge 2:** Make your bot do a "dance" every time the web page loads. 
+**Challenge 3:** Change the name of your bot. For credit: On the class repo, raise and issue and document the steps required. Hint: This is a "digging through the doc's" thing. Points deducted if you yell out "I got it!"
+
+**Challenge 4:** Extra credit: Make your bot do a "dance" every time the web page loads. 
 
 ---
 
 
 ## Week 4 Day 2: Add sensors to the Bot
 
+### PING
+
+A "PING" sensor works by sending out a burst of ultrasound and listening for the echo when it bounces off of an object. It pings the obstacles with ultrasound, then listens for the echo. Because it's an electronic device, it can hear really quick echos and detect objects far closer than "across the canyon". This is very close to what bats do to "see" at night; it's called or "echolocation".  Lazzaro Spallanzani figured out this was happening in 1794,  Paul Langevin tried to use it to detect submarines in 1917, 'cause Das U-Boats was _kill'n_ us, and Polaroid used them to autofocus their cameras in 1986. Those Polaroid sensors _sucked!_ Today's PING sensors are much better, but:
+- Very low resolution (cm depth, 30 or 40 degree wide)
+- Unreliable (drop outs, noise)
+- Slow (a few readings per second)
+
+Hard to beat for a quick range sensor.
+
 ---
 
+### Arduino Simulation in TinkerCAD
+
+https://www.youtube.com/watch?v=yyG0koj9nNY
+
+- Go to https://www.tinkercad.com 
+- Sign in with Google account (or whatever)
+- Click "Circuits" on the left
+- Click "Create new circuit"
+- Change "Components" to "Arduino" under "Starters"
+- Scroll down and drag the "Ultrasonic Range Finder" starter into the work area on the left.
+- Click "Code" on the toolbar near the right
+- Change the "Blocks" pull down to "Blocks + Text"
+- At the bottom, click "Serial Monitor"
+- Click "Start Simulation" Notice that an object appears next to the PING sensor an you can move it around to see the result. Hint: Graph is cool. 
+
+**Challenge:** Change the circuit to add a servo, and make the servo turn when the object gets closer. For credit: Hit "Share", "Invite people", "Copy" and then post it to an issue on the class Repo.
+
+---
+
+### White boards and Breadboarding
+
+Breadboards are a common way to quickly connect electronic components. They consist of rows and columns of metal strips with flexible "fingers" which will spread and clamp around the component leads when they are inserted into their hole. Each numbered row is connected together, but divided into two sides. e.g. row 1, pins a-e are connected, and row 1 pins f-j are connected but a-e is not connected to f-j. The columns on the sides are connected all the way down, with a column for power (red, "+") and a column for ground (blue, "-").
+
+<img src="https://user-images.githubusercontent.com/419392/61191905-86cc7f00-a664-11e9-9843-f1237e457a6d.png" height="50%" width="50%">
+
+[Basic Electronics](https://docs.google.com/presentation/d/1N8QU_nvncLyMWQBdmQ6qwQ2fABqwm14_6vrB6YAv-jI)
+
+---
+
+### Connect the PING:
+Using a white board, 4 conductors torn from the female to male cables, and a PING sensor.
+- Connect the "VCC" pin to "D7" - "5V" (or D5-5V)
+- Connect "Trigger" to "D7" - "I/O"
+- Connect "Echo" to "D5" - "I/O"
+- Connect "GND" to "D7" - "GND" (or D5-GND)
+
+Place the parts back in the bot, fire it up, connect and see if you have range to the nearest object showing up on the driving page.
+
+**Challenge 1:** Just for fun: Attempt to navigate down a row in the classroom without looking at the bot. Use only the ping data.
+
+---
 
 ## Week 4 Day 3: Add Javascript to Navigate
+
+Code review of bundle.js
 
 ---
 
