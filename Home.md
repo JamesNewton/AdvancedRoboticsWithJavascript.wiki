@@ -744,13 +744,12 @@ Bots, asides, and challenges
 
 ### Bot Body
 
-With: Two bits of laser cut cardboard, one marble castor, and 3 short white zip ties and 1 short black zip tie. <br>
-Using: A small screwdriver and bias cutters.
+With: 2 laser cut parts, one marble castor, 3 short white and 1 short black zip ties. 
 - Clean out the holes of the castor holder as needed with your small phillips screwdriver and a rotating / drilling motion.
 - Clear any remaining cutouts from the cardboard parts. Press from the white side to the brown side along the edge of the cut with your fingernail until they are clear. For the smaller holes / slots, press them out with the end of the screwdriver.
-- Bend the cardboard parts along the dotted lines, keeping the white surface on the outside.
-- Align the nose (part with two large circles cut out) at an angle with the slanted side of the other half. 
-- Insert a small white zip tie through the slot on each side and pull it tight. This can be... fiddly. P.S. It looks better if the "head" of the zip tie is on the inside of the bot. 
+- Bend the cardboard along the dotted lines, keep white surface on the outside.
+- Align nose (has two large circle cut outs) at an angle with the slanted edge of the other part. 
+- Insert a small white zip tie through the slot on each side and pull it tight. P.S. It looks better if the "head" of the zip tie is on the inside of the bot. 
 - Place one tab of the marble castor on the slot on the bottom, and insert a small white zip tie through that, and through the slot on the front, then back around through the notch on the front to tie those all three together. 
 - Add a short black zip tie through one of the tabs on the back of the castor, through the matching hole in the bottom, over to the other hole, and back through the other tab. Make sure you close it around the outside of the castor, not over the marble.
 - Snip off the ends of all the zip ties, HOLDING THEM so they don't go flying off! Keep the ends and use two of them to pin the top to the back of the sides. 
@@ -791,7 +790,9 @@ Power on the bot, connect, and drive it around. Have a sumo battle with anyone e
 
 Use the gear icon to open the EDIT function. (Note: It takes a bit to load, and works a LOT better on a laptop than it does on a cell). 
 
-**Challenge 2:**
+<img src="https://user-images.githubusercontent.com/419392/61190149-76a8a580-a64c-11e9-9cc8-645bc6d0641d.png" height="50%" width="50%">
+
+**Challenge 2:** Make your bot do a "dance" every time the web page loads. 
 
 ---
 
