@@ -751,7 +751,7 @@ With: 2 laser cut parts, one marble castor, 3 short white and 1 short black zip 
 - Align nose (has two large circle cut outs) at an angle with the slanted edge of the other part. 
 - Insert a small white zip tie through the slot on each side and pull it tight. P.S. It looks better if the "head" of the zip tie is on the inside of the bot. 
 - Place one tab of the marble castor on the slot on the bottom, and insert a small white zip tie through that, and through the slot on the front, then back around through the notch on the front to tie those all three together. 
-- Add a short black zip tie through one of the tabs on the back of the castor, through the matching hole in the bottom, over to the other hole, and back through the other tab. Make sure you close it around the outside of the castor, not over the marble.
+- Add a short white zip tie through one of the tabs on the back of the castor, through the matching hole in the bottom, over to the other hole, and back through the other tab. Make sure you close it around the outside of the castor, not over the marble.
 - Snip off the ends of all the zip ties, HOLDING THEM so they don't go flying off! Keep the ends and use two of them to pin the top to the back of the sides. 
 
 ---
