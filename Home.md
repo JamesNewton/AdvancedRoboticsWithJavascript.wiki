@@ -738,7 +738,7 @@ Bots, asides, and challenges
 ---
 
 ### Data Flow between Bot and PC
-https://user-images.githubusercontent.com/419392/61191317-c9d72400-a65d-11e9-881e-cb07c6a444ba.png
+![](https://user-images.githubusercontent.com/419392/61191317-c9d72400-a65d-11e9-881e-cb07c6a444ba.png)
 
 ---
 
