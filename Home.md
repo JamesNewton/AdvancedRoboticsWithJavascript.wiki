@@ -891,7 +891,7 @@ Using a white board, 4 conductors torn from the female to male cables, and a PIN
 - Connect "Echo" to "D5" - "I/O"
 - Connect "GND" to "D7" - "GND" (or D5-GND)
 
-Place the parts back in the bot, fire it up, connect and see if you have range to the nearest object showing up on the driving page.
+Place the parts back in the bot, fire it up, connect and see if you have range to the nearest object showing up on the driving page. Troubleshoot.
 
 **Challenge 1:** Just for fun: Attempt to navigate down a row in the classroom without looking at the bot. Use only the ping data.
 
@@ -899,7 +899,7 @@ Place the parts back in the bot, fire it up, connect and see if you have range t
 
 ### React to Distance Automatically
 
-Edit the robot.js file loop to add this at the start.
+Edit the robot.js file, find the loop and add this at the loop start.
 ````javascript
   var dist = infoBox.botStatus.cm
   if (dist === undefined || dist < 3 || dist > 200) dist = 200
