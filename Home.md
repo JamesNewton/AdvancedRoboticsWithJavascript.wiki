@@ -897,6 +897,20 @@ Place the parts back in the bot, fire it up, connect and see if you have range t
 
 ---
 
+### React to Distance Automatically
+
+Edit the robot.js file loop to add this at the start.
+````javascript
+  var dist = infoBox.botStatus.cm
+  if (dist === undefined || dist < 3 || dist > 200) dist = 200
+  var avoid = (200 - dist) * 0.0008
+  // handle driving //
+  var speed = driveStick.y
+  var rotation = driveStick.x + avoid
+  arcadeDrive.setSpeedAndRotation(speed, rotation)
+````
+Refresh the control page and try to drive the robot into something. Note: This only works when driving.
+
 ## Week 4 Day 3: Add Javascript to Navigate
 
 Code review of bundle.js
