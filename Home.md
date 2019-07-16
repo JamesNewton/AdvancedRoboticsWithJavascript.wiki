@@ -911,9 +911,19 @@ Edit the robot.js file, find the loop and add this at the loop start.
 ````
 Refresh the control page and try to drive the robot into something. Note: This only works when driving.
 
+---
+
 ## Week 4 Day 3: Add Javascript to Navigate
 
-Code review of bundle.js
+Code review of bundle.js and robot.js. 
+
+Challenge: Add a "self driving" button that sets a interval, uses the sensor data to navigate, and drives forward automatically.
+
+---
+
+### Laser Line Detection in a Smartphone Browser
+
+https://jsfiddle.net/yomb27eu/5/
 
 ---
 
