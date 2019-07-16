@@ -738,7 +738,7 @@ Bots, asides, and challenges
 ---
 
 ### Data Flow between Bot and PC
-![](https://user-images.githubusercontent.com/419392/61191317-c9d72400-a65d-11e9-881e-cb07c6a444ba.png)
+![](https://user-images.githubusercontent.com/419392/61235633-ce95e980-a6ea-11e9-8020-6c56978c0d14.png)
 
 ---
 
@@ -757,6 +757,7 @@ With: 2 laser cut parts, one marble castor, 3 short white and 1 short black zip 
 ---
 
 ### Arduino Simulation in TinkerCAD
+What is the Control board doing in the bot? It's got an [ESP-8266](http://techref.massmind.org/techref/esp-8266.htm) which has WiFi, and is programmable via the Arduino IDE. And it's on an Addicore.com [RoboBoffin](https://www.addicore.com/ProductDetails.asp?ProductCode=AD495) which provides easy access to plug in RC Servos. So how do we program an Arduino to move Servos?
 
 https://www.youtube.com/watch?v=yyG0koj9nNY
 
@@ -782,12 +783,16 @@ Using: Small phillips screwdriver
 - Make sure the switch on the battery case is OFF
 - Insert the 4 AA batteries, with the spring against the flat end and the nub against the nub end. 
 - Show it to someone to make sure you have it right, place the PCB on a non-metallic surface, and turn the switch on. You should see a blinking green light after a brief flash of the blue light. 
-- Assuming that went well, put the sticker from your PCB bag on the bottom of your bot body, and see if you can connect to the WiFi name on the sticker. 
+- Assuming that went well, put the sticker from your PCB bag on the bottom of your bot body, and see if you can connect to the WiFi name on the sticker. After connecting, it will error that you have no internet access; this is normal. Open your browser and go to 192.168.4.1
 
 ---
 
 ### Servos
-The shaft of a servo will move to a position that matches the width of the pulse it is sent. A pulse of 1mS will rotate the shaft all the way in one direction, and a pulse of 2mS will move to the other end. A 1.5mS pulse will center the shaft. You can send a pulse about 50 times a second. But the Arduino system does all that for you.
+Servo motors take 3 wires, a ground, a power, and a "control". The control determines how the servo will move. It uses "pulse width modulation". For this servo, pulse widths vary between 1 ms wide and 2 ms wide.
+- A 1.5ms pulse moves it to the center position.
+- A 1 ms pulse moves the servo all the way clockwise.
+- A 2ms pulse move the servo all the way counterclockwise.
+- A 1.75 pulse moves it half way counterclockwise, etc.
 
 What's in a servo?<br>
 https://www.youtube.com/watch?v=ZZhuD78BLDk
