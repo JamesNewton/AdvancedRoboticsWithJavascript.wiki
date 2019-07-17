@@ -921,11 +921,17 @@ Challenge: Add a "self driving" button that sets a interval, uses the sensor dat
 
 ---
 
-### Laser Line Detection in a Smartphone Browser
+### Image subtraction in a Smartphone Browser
 
 https://jsfiddle.net/yomb27eu/5/
 
 ---
+
+### Image subtraction and Area Summation in a Smartphone Browser
+
+https://jsfiddle.net/w3dgLpbx/4/
+
+Challenge: Edit Robot.js to add a SetInterval which calls the above code and uses the summaries to drive the car forward, left and right.
 
 
 ## Week 4 Day 4: Run the job and fine tune
