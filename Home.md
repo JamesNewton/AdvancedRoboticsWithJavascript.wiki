@@ -925,11 +925,15 @@ Challenge: Add a "self driving" button that sets a interval, uses the sensor dat
 
 https://jsfiddle.net/yomb27eu/5/
 
+Add /embedded/#Result to view in SmartPhone
+
 ---
 
 ### Image subtraction and Area Summation in a Smartphone Browser
 
 https://jsfiddle.net/w3dgLpbx/4/
+
+Add /embedded/#Result to view in SmartPhone
 
 Challenge: Edit Robot.js to add a SetInterval which calls the above code and uses the summaries to drive the car forward, left and right.
 
