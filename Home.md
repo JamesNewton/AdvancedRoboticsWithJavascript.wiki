@@ -937,8 +937,15 @@ Add /embedded/#Result to view in SmartPhone
 
 Challenge: Edit Robot.js to add a SetInterval which calls the above code and uses the summaries to drive the car forward, left and right.
 
+---
 
-## Week 4 Day 4: Run the job and fine tune
+## Week 4 Day 4: Figure out our presentation
+
+- OpenJSCad end effector and car
+- DDE / Dexter drawing DXF files
+- Kinematics / other DDE samples
+- Bot's w/sensors (if we get them working)
+- Image processing, structured light with laser line
 
 ---
 
