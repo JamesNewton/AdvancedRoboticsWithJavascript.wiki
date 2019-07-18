@@ -929,6 +929,7 @@ Add /embedded/#Result to view in SmartPhone.
 
 Note: If that doesn't work, try this:<br>
 https://googlechrome.github.io/samples/image-capture/grab-frame-take-photo.html
+<br>It's [another way of accessing the camera.](https://w3c.github.io/mediacapture-image/index.html)
 
 ---
 
