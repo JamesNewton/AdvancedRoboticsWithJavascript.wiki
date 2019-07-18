@@ -931,6 +931,11 @@ Note: If that doesn't work, try this:<br>
 https://googlechrome.github.io/samples/image-capture/grab-frame-take-photo.html
 <br>It's [another way of accessing the camera.](https://w3c.github.io/mediacapture-image/index.html)
 
+Note: Chrome (and soon other browsers) will not allow access to the Camera from any page that was not loaded over an https: connection. Since the bot can't support https, [you need to tell Chrome to trust it anyway](https://medium.com/@Carmichaelize/enabling-the-microphone-camera-in-chrome-for-local-unsecure-origins-9c90c3149339) by:
+- Navigate to [chrome://flags/#unsafely-treat-insecure-origin-as-secure](chrome://flags/#unsafely-treat-insecure-origin-as-secure)
+- Add "http://192.168.4.1"
+- Close Chrome and restart it.
+
 ---
 
 ### Image subtraction and Area Summation in a Smartphone Browser
