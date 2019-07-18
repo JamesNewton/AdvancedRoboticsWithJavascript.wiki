@@ -925,7 +925,10 @@ Challenge: Add a "self driving" button that sets a interval, uses the sensor dat
 
 https://jsfiddle.net/yomb27eu/5/
 
-Add /embedded/#Result to view in SmartPhone
+Add /embedded/#Result to view in SmartPhone.
+
+Note: If that doesn't work, try this:<br>
+https://googlechrome.github.io/samples/image-capture/grab-frame-take-photo.html
 
 ---
 
