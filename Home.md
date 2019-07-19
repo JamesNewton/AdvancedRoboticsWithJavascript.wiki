@@ -964,7 +964,6 @@ Challenge: Edit Robot.js to add a SetInterval which calls the above code and use
 
 ---
 
-
 ## Underlying Themes
 This course focuses on Robotics. But you could think of Robotics as the MOTIVATING force
 to learn many other topics, such as Math, Physics, Economics, User Interface and Programming.
@@ -977,9 +976,11 @@ We hope to get students excited about some of those subjects.
 
 ---
 
+4F: Fail, Fast, First, Fix!
 
 ## See also:
 - https://github.com/getify/You-Dont-Know-JS Complete set of very good books on Javascript, free online.
 - https://www.udacity.com/course/object-oriented-javascript--ud711
 - https://www.pluralsight.com/guides/introduction-to-asynchronous-javascript More about Javascript being non-blocking or asynchronous.
-- https://skillsmatter.com/skillscasts/12157-introduction-to-openjscad
+- https://skillsmatter.com/skillscasts/12157-introduction-to-openjscad Coding reality (for things that need to scale in complex ways)
+- http://hdrobotic.com/open-source You can build a Dexter
