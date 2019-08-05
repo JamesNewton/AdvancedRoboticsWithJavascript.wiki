@@ -396,6 +396,29 @@ Though powerful, this flexibility comes at the cost of complexity. Using JavaScr
 
 ---
 
+## Sample DDE Job
+
+````javascript
+new Job({name: "my_job", //name for the button to start the job
+    do_list: [ //array of Instructions for robots or Control
+        Dexter.move_to([0, 0.5, 0.075]),
+        //Fixed at "Eval" button push
+        Control.wait_until(2), //controls the job
+        Human.enter_number({task: "How far?"}),
+        //Fixed at "Eval" but changes user_data at run time
+        function() { //re-evaluated after "my_job" button push
+            let a2 = Math.min(this.user_data.a_number,30)
+            return [ //must "return" any instructions to do_list
+                Dexter.move_to([0, a2, 0, 0, 0]),
+                Dexter.move_to([0, -a2, 0, 0, 0])
+                ] //return single instruction or array 
+            }, //could also call a named function
+         ] // end of do_list
+     }) // end of job "my_job"
+````
+
+---
+
 ## Debugging Javascript
 1. Understand the code
 - bad documentation. Bad docs are a bug and they cause bugs! Report / fix bad documentation. Including your own comments in your code.
