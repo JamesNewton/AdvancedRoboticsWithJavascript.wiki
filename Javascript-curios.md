@@ -10,6 +10,8 @@ You can try these in the console of your browser while in debug mode, or eval th
 
 **`[]+[]` returns `""`.** So 2 empty arrays become an empty string. This is because the "+" operator only knows how to work on two things: Numbers and strings. So when you hand it something else, it tries to convert it to a string. An empty array gets converted to an empty string, and two of them concatenated together are still empty. 
 
+**('b' + 'a' + + 'a' + 'a').toLowerCase()** Can you figure out what that evaluates to? Try it in the debug console. (Press Ctrl + Shift + I, and enter it into the console, press enter)
+
 **value vs reference** variables have values. Some types of variables have a value which is a reference to another thing, which might have a name or not. For example: `x = 10` sets the value of x to 10. No worries. `y = x` sets y to the value x currently holds, so y is also 10. If we say `y = 20` then y is now 20, but x is still 10. No surprises.
 
 Lets try again with something less "primitive". `x = {value: 10}` sets the value of x to an address which references a new object, {} makes block objects, containing a label "value" which has the value 10. x.value is 10, but x "is" {value:10} or at least points to the thing that is. Now, `y = x` will show `y.value == 10` and y points to this {value:10} thing. But if we do `y.value = 20` and then look at x.value, we will find it has now become 20. Why? Because "thing" was only made once. Both x and y only pointed to it. There was only ever one .value and we changed it's value via y. We did NOT change y. 
