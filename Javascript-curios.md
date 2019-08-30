@@ -84,6 +84,14 @@ console.log(x[y]);
 ````
 Nope, it prints out `z`. Why? Well, you have to think about the type of the variables. `{}` makes an object. And `[key]` creates an entry with the string representation of the key. For example, `x['y']='y'` actually does what you expect; x becomes `{x:'x', y:'y'}`. But take a look at `console.log(y.toString());`; that is what is being used to create the key: `[Object object]` because y is an object, and that is how Javascript converts objects to strings. So what x actually becomes is `{x:"x","[object Object]":"y"}` Note that you have to put `[Object object]` in quotes because it has a space in the middle, but the result is the same. So that is an object with a key of 'x' which has a value of 'x' and a key of '[Object object]' which has a value of 'y'. Now, when you do the `x[z] = 'z';` you are replacing the '[Object object]' keys value. So the result of that is `{x:"x","[object Object]":"z"}`
 
+Guess the output of `const a = [4, 3, 2].push(1)`. You might think it's an error because you can't modify a const. e.g. `const a = 1; a = 2;` generates an "Assignment to a constant variable" error. You might think it's `[4,3,2]` (if the error were ignored) or `[4,3,2,1]` (if you could push to a const array). You might think its `undefined` because let, const, or var don't return anything. <br>
+Nope: It's `4`. And a is now [4,3,2,1]. 
+- JavaScript CAN push to a const array. Because const locs the value, NOT the attributes of a variable. Arrays are objects. Pushing a new value modifies the attributes of the array; the value of the array is the pointer to the memory where the array "values" (attributes) are stored. You can't `a = 2` for example. 
+- `.push(1)` gets called after the array is assigned to a. const gets finished first. 
+- `.push(n)` returns the _length_ of the array. note: .pop() returns the value, not the length.
+
+JavaScript makes a lot more sense when you realize that EVERYTHING is an object. Their prototypes make them act differently, but they are still objects. e.g. an array is just an object with a `.__proto__` attribute which includes an `Array()` constructor, a `.push` method, and so on. And that arrays `.__proto__` has a `.__proto__` with a constructor of `Object()` and all the object methods. 
+
 ***
 
 ### Challenges
