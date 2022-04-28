@@ -565,7 +565,7 @@ Goals:
 
 ---
 
-## Week 3 Day 1: Javascript to make physical objects: OpenJSCAD.org
+## Week 3 Day 1: Javascript to make physical objects: OpenJSCAD.com
 
 3D printing is changing the world. In the past, making a low cost plastic part was stupidly expensive. Now we can print almost anything we want in a few hours while we do something else. The most difficult part is envisioning the part and describing it to the computer. _"Until you can teach a subject, you do not truly understand it."_
 
@@ -587,15 +587,15 @@ There are many ways to get the design of a physical object into a computer. Most
 <a href="https://www.google.com/search?q=3d+print+fails&rlz=1C1CHBF_enUS755US755&source=lnms&tbm=isch&sa=X&ved=0ahUKEwjxg4XgoKPjAhWB-VQKHZ1iAtkQ_AUIECgB&biw=1416&bih=749&dpr=1.13">3d print fails</a>
 ---
 
-### OpenJSCAD.org "Programming Reality"
-http://www.OpenJSCAD.org Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
+### OpenJSCAD.com "Programming Reality"
+https://openjscad.com/ Leveraging our understanding of Javascript to build new end effectors in the browser. Approved student designs can be 3D printed at the library or by instructor / staff.
 - **Primitives** (`square()`, `cube()`, `circle()`, `cylinder()`, `sphere()`) _Note: square and cube should really be rectangle and cuboid as the sides don't have to be the same length_
 - **Transformations** (`translate()`, `rotate()`, `scale()`) Parameter is typically `[X,Y,Z]` e.g. `const ellipse = circle().scale([1,2,1])` or `const log = cylinder().rotate([0,90,0])`
 - **Combinations** (`union() {shapes, ...}`, `difference() {starting_shape, subtracted_shape, ...}`, `intersection() {shapes...}`)
 
 ---
 
-### OpenJSCAD.org: Parametric
+### OpenJSCAD.com: Parametric
 - **Parameters** You can setup a "control panel" to easily change things via sliders, input fields, etc... by adding a function called `getParameterDefinitions` as follows:
 
 ````
@@ -617,15 +617,15 @@ function main(params) {
 
 ---
 
-### OpenJsCad.org: Examples
+### OpenJsCad.com: Examples
 All of this is at:<br>
-https://openjscad.org/dokuwiki/doku.php?id=jscad_quick_reference
+https://en.wikibooks.org/wiki/OpenJSCAD_User_Guide#OpenJSCAD_Programming_Guide
 <br>As we go through the examples, DO type them in and see what they do. Instead of just `const rect = square()` change the return statement to return the item. e.g. `return rect`.
 
 In your github repo, create an object and link it in the ReadMe.md file like this: <br>
-https://openjscad.org/#https://raw.githubusercontent.com/ _yourUserName_ / _yourRepoName_ /master/ _yourFileName_ .jscad
+https://openjscad.com/#https://raw.githubusercontent.com/ _yourUserName_ / _yourRepoName_ /master/ _yourFileName_ .jscad
 <br>e.g.<br>
-https://openjscad.org/#https://raw.githubusercontent.com/JamesNewton/HybridDiskEncoder/master/encoderdisk.jscad
+https://openjscad.com/#https://raw.githubusercontent.com/JamesNewton/HybridDiskEncoder/master/encoderdisk.jscad
 <br>actually opens this file for editing<br>
 https://github.com/JamesNewton/HybridDiskEncoder/blob/master/encoderdisk.jscad
 
